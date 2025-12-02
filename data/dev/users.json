@@ -1,0 +1,31 @@
+{
+  "admin": {
+    "username": "admin@nethealth.com",
+    "firstName": "Admin",
+    "lastName": "User",
+    "role": "Administrator"
+  },
+  "clinician": {
+    "username": "clinician@nethealth.com",
+    "firstName": "Dr. Sarah",
+    "lastName": "Johnson",
+    "role": "Clinician",
+    "npi": "1234567890"
+  },
+  "patients": [
+    {
+      "mrn": "MRN-001",
+      "firstName": "John",
+      "lastName": "Doe",
+      "dob": "1980-01-15",
+      "gender": "Male"
+    },
+    {
+      "mrn": "MRN-002",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "dob": "1992-05-22",
+      "gender": "Female"
+    }
+  ]
+}

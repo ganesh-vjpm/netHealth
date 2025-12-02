@@ -1,0 +1,66 @@
+// spec: specs/Clinical Assessment Documents/assessment.md
+// seed: tests/seed.spec.ts
+
+import { test, expect } from '@playwright/test';
+import { RandomUtils } from '../../../utils/randomUtils';
+import { Redoc } from '../../../pages/redoc';
+
+test.describe('Assessment Document - Mandatory Fields Smoke Test @oldDoc', () => {
+  
+  test('Save mandatory fields and verify in Document Viewer', async ({ page }) => {
+    const patientFName = RandomUtils.generateFirstName();
+    const patientLName = RandomUtils.generateLastName();
+    const patientFullName = patientLName + ', ' + patientFName;
+    const primaryTherapist = '1Provider, 1Test';
+
+    test.setTimeout(180000);
+    const redoc = new Redoc(page);
+
+    await redoc.login('mganesh', 'Simplify!123');
+    await redoc.patientCreation(patientFName, patientLName);
+    await redoc.startVisit(primaryTherapist);
+
+    await page.waitForTimeout(3000);
+    const linkFound = await page.evaluate(() => {
+      const docLink = Array.from(document.querySelectorAll('a')).find(el => el.textContent === 'Assessment');
+      if (docLink) {
+        docLink.click();
+        return true;
+      }
+      return false;
+    });
+    console.log('Document link found and clicked:', linkFound);
+    await page.waitForTimeout(2000);
+
+    const iframe = page.frameLocator('iframe').first();
+    await page.waitForTimeout(2000);
+    console.log('Document iframe loaded');
+
+    console.log('Clicking Save button...');
+    await page.click("//button[@id='btnWorkflowSave']");
+    await page.waitForTimeout(5000);
+    
+    await expect(page.locator("//a[text()='Assessment']/../..//i[contains(@class,'fa-check')]")).toBeVisible();
+    console.log('✓ Document saved successfully (check icon visible)');
+
+    const searchIcon = page.locator(`xpath=//a[text()='Assessment']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`);
+    await searchIcon.click();
+
+    await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
+    
+    const page1Promise = page.waitForEvent('popup');
+    const page1 = await page1Promise;
+    await page1.waitForLoadState('load');
+    await page1.waitForTimeout(3000);
+    await expect(page1.locator("//h2[@id='ctl02_headerDocumentName' and text()='Assessment']")).toBeVisible();
+    await expect(page1.locator("//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "']")).toBeVisible();
+    await expect(page1.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
+    console.log('✓ Patient details verified in Document Viewer');
+
+    await page1.close();
+    await redoc.deletePatient(patientFName, patientLName);
+
+    console.log('✅ Test completed successfully!');
+    await redoc.redocLogout();
+  });
+});
