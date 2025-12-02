@@ -1,0 +1,16 @@
+{
+  "admin": {
+    "username": "",
+    "firstName": "Admin",
+    "lastName": "User",
+    "role": "Administrator"
+  },
+  "clinician": {
+    "username": "",
+    "firstName": "Dr. Sarah",
+    "lastName": "Johnson",
+    "role": "Clinician",
+    "npi": "1234567890"
+  },
+  "patients": []
+}

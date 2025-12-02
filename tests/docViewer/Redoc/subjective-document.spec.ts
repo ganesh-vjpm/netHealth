@@ -1,0 +1,65 @@
+// spec: specs/Medical History & Documentation/subjective.md
+
+import { test, expect } from '@playwright/test';
+import { RandomUtils } from '../../../utils/randomUtils';
+import { Redoc } from '../../../pages/redoc';
+
+test.describe('Subjective Document - Mandatory Fields Smoke Test @newDoc', () => {
+  
+  test('Save mandatory fields and verify in Document Viewer', async ({ page }) => {
+    const patientFName = RandomUtils.generateFirstName();
+    const patientLName = RandomUtils.generateLastName();
+    const patientFullName = patientLName + ', ' + patientFName;
+    const primaryTherapist = '1Provider, 1Test';
+
+    test.setTimeout(180000);
+    const redoc = new Redoc(page);
+
+    await redoc.login('mganesh', 'Simplify!123');
+    await redoc.patientCreation(patientFName, patientLName);
+    await redoc.startVisit(primaryTherapist);
+
+    await page.waitForTimeout(3000);
+    const linkFound = await page.evaluate(() => {
+      const docLink = Array.from(document.querySelectorAll('a')).find(el => 
+        el.textContent.trim() === 'Subjective'
+      );
+      if (docLink) {
+        docLink.click();
+        return true;
+      }
+      return false;
+    });
+    console.log('Document link found and clicked:', linkFound);
+    await page.waitForTimeout(2000);
+
+    await expect(page.locator("//div[@class='editor-inline subjective-doc']/h3[text()='Subjective']")).toBeVisible();
+
+    console.log('Clicking Save button...');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.waitForTimeout(5000);
+    
+    const checkIcon = page.locator(`xpath=//a[text()='Subjective']/../..//i[@class="vertdoc-menu-icon fa fa-check"]`);
+    await expect(checkIcon).toBeVisible({ timeout: 15000 });
+    console.log('✓ Document saved successfully');
+
+    const searchIcon = page.locator(`xpath=//a[text()='Subjective']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`);
+    await searchIcon.click();
+    await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
+    
+    const page1Promise = page.waitForEvent('popup');
+    const page1 = await page1Promise;
+    await page1.waitForLoadState('load');
+    await page1.waitForTimeout(3000);
+    
+    await expect(page1.locator("//h4[contains(@class,'border-bottom') and normalize-space(.)='Subjective Details']")).toBeVisible();
+    await expect(page1.locator("//strong[text()='Patient Name']/../span[text()='" + patientFullName + "']")).toBeVisible();
+    await expect(page1.locator("//strong[text()='Primary Therapist']/../span[text()='" + primaryTherapist + "']")).toBeVisible();
+  
+    console.log('✓ Patient name verified in Document Viewer');
+    await page1.close();
+    await redoc.deletePatient(patientFName, patientLName);
+    console.log('✅ Test completed successfully!');
+    await redoc.redocLogout();
+  });
+});

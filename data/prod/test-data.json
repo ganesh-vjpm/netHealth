@@ -1,0 +1,16 @@
+{
+  "encounterNotes": {
+    "valid": {
+      "chiefComplaint": "Routine follow-up",
+      "diagnosis": "Type 2 Diabetes Mellitus",
+      "treatment": "Continue current medication regimen"
+    }
+  },
+  "appointments": {
+    "valid": {
+      "type": "Follow-up",
+      "duration": 30,
+      "location": "Main Clinic"
+    }
+  }
+}
