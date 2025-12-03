@@ -14,23 +14,14 @@ test.describe('Arrival Info Document - Mandatory Fields Smoke Test @newDoc', () 
 
     test.setTimeout(180000);
     const redoc = new Redoc(page);
-
     await redoc.login('mganesh', 'Simplify!123');
+
     await redoc.patientCreation(patientFName, patientLName);
     await redoc.startVisit(primaryTherapist);
 
     await page.waitForTimeout(3000);
-    const linkFound = await page.evaluate(() => {
-      const docLink = Array.from(document.querySelectorAll('a')).find((el: any) => 
-        el.textContent?.trim() === 'Arrival Info'
-      ) as any;
-      if (docLink) {
-        docLink.click();
-        return true;
-      }
-      return false;
-    });
-    console.log('Document link found and clicked:', linkFound);
+    await page.click("//a[text()='Arrival Information']");
+
     await page.waitForTimeout(2000);
 
     await expect(page.locator("//div[@class='editor-inline']/h3[text()='Arrival Info']")).toBeVisible();
@@ -39,11 +30,11 @@ test.describe('Arrival Info Document - Mandatory Fields Smoke Test @newDoc', () 
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.waitForTimeout(5000);
     
-    const checkIcon = page.locator(`xpath=//a[text()='Arrival Info']/../..//i[@class="vertdoc-menu-icon fa fa-check"]`);
+    const checkIcon = page.locator(`//a[text()='Arrival Information']/../..//i[@class="vertdoc-menu-icon fa fa-check"]`);
     await expect(checkIcon).toBeVisible({ timeout: 15000 });
     console.log('✓ Document saved successfully');
 
-    const searchIcon = page.locator(`xpath=//a[text()='Arrival Info']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`);
+    const searchIcon = page.locator(`xpath=//a[text()='Arrival Information']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`);
     await searchIcon.click();
     await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
     

@@ -17,7 +17,7 @@ test.describe('Adult Language Evaluation Document - Mandatory Fields Smoke Test 
     test.setTimeout(180000); // 3 minutes
     const redoc = new Redoc(page);
 
-    // 1-3. Launch the XFIT application and navigate
+    // 1-3. Launch the XFIT application and navigate (already authenticated via storageState)
     await redoc.login('mganesh', 'Simplify!123');
     
     // 4. Create a Patient

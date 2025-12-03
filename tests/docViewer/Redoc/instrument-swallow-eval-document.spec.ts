@@ -19,6 +19,7 @@ test.describe('Instrumental Swallowing Evaluation Document - Mandatory Fields Sm
 
     // 1. Launch the XFIT application and navigate (already authenticated via storageState)
     await redoc.login('mganesh', 'Simplify!123');
+
     
     // 2-4. Create a Patient
     await redoc.patientCreation(patientFName, patientLName);

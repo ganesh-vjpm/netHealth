@@ -15,8 +15,8 @@ test.describe('Cognitive Evaluation Document - Mandatory Fields Smoke Test @newD
 
     test.setTimeout(180000);
     const redoc = new Redoc(page);
-
     await redoc.login('mganesh', 'Simplify!123');
+
     await redoc.patientCreation(patientFName, patientLName);
     await redoc.startVisit(primaryTherapist);
 
