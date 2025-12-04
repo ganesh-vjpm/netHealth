@@ -35,16 +35,24 @@ async function setupAuth(userType: string, credentials: { username: string; pass
 
   try {
     // Navigate to login page
-    await page.goto(envConfig.baseURL + '/login');
+    await page.goto(envConfig.baseURL);
 
-    // Perform login - CUSTOMIZE THESE SELECTORS FOR YOUR APP
-    await page.getByLabel('Username').fill(credentials.username);
-    await page.getByLabel('Password').fill(credentials.password);
+    // Step 1: Enter username and password
+    await page.getByRole('textbox', { name: 'Username:' }).fill(credentials.username);
+    await page.getByRole('textbox', { name: 'Password:' }).fill(credentials.password);
     await page.getByRole('button', { name: 'Login' }).click();
 
-    // Wait for successful login (customize this selector)
-    await page.waitForURL('**/dashboard', { timeout: 30000 });
-    await page.waitForLoadState('networkidle');
+    // Step 2: Select facility and complete login
+    const facilityDropdown = page.getByRole('combobox', { name: 'Facility:' });
+    await facilityDropdown.waitFor({ state: 'visible', timeout: 10000 });
+    await facilityDropdown.selectOption('SQA');
+    await page.getByRole('button', { name: 'Login' }).click();
+
+    // Wait for successful login - wait for the main app to load
+    // Check for the Add button or patient search which indicates successful login
+    await page.waitForTimeout(5000);
+    const addButton = page.locator('a').filter({ hasText: /^Add$/ });
+    await addButton.waitFor({ state: 'visible', timeout: 30000 });
 
     // Save authentication state
     await context.storageState({ path: authFile });

@@ -3,6 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { RandomUtils } from '../../../utils/randomUtils';
 import { Redoc } from '../../../pages/redoc';
+import devConfig from '../../../config/dev.config';
 
 test.describe('Patient History Document - Mandatory Fields Smoke Test @newDoc', () => {
   
@@ -14,8 +15,10 @@ test.describe('Patient History Document - Mandatory Fields Smoke Test @newDoc', 
 
     test.setTimeout(180000);
     const redoc = new Redoc(page);
+    // 1-3. Launch the XFIT application and navigate (already authenticated via storageState)
+    await page.goto(devConfig.baseURL);
+    await page.waitForTimeout(3000);
 
-    await redoc.login('mganesh', 'Simplify!123');
     await redoc.patientCreation(patientFName, patientLName);
     await redoc.startVisit(primaryTherapist);
 
