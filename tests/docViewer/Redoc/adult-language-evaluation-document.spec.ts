@@ -4,6 +4,7 @@
 import { test, expect } from '@playwright/test';
 import { RandomUtils } from '../../../utils/randomUtils';
 import { Redoc } from '../../../pages/redoc';
+import devConfig from '../../../config/dev.config';
 
 test.describe('Adult Language Evaluation Document - Mandatory Fields Smoke Test @newDoc', () => {
   
@@ -18,7 +19,8 @@ test.describe('Adult Language Evaluation Document - Mandatory Fields Smoke Test 
     const redoc = new Redoc(page);
 
     // 1-3. Launch the XFIT application and navigate (already authenticated via storageState)
-    await redoc.login('mganesh', 'Simplify!123');
+        await page.goto(devConfig.baseURL);
+        await page.waitForTimeout(3000);
     
     // 4. Create a Patient
     await redoc.patientCreation(patientFName, patientLName);

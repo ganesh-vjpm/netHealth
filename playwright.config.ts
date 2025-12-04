@@ -71,7 +71,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         storageState: 'auth/clinician-auth.json', // Default auth state
       },
-      dependencies: ['setup'],
+      // dependencies: ['setup'], // Commented out for VS Code Testing module compatibility
     },
 
     // Firefox - Desktop
@@ -81,7 +81,7 @@ export default defineConfig({
         ...devices['Desktop Firefox'],
         storageState: 'auth/clinician-auth.json',
       },
-      dependencies: ['setup'],
+      // dependencies: ['setup'],
     },
 
     // WebKit - Desktop
@@ -91,7 +91,7 @@ export default defineConfig({
         ...devices['Desktop Safari'],
         storageState: 'auth/clinician-auth.json',
       },
-      dependencies: ['setup'],
+      // dependencies: ['setup'],
     },
 
     // Mobile Chrome
@@ -101,7 +101,7 @@ export default defineConfig({
         ...devices['Pixel 5'],
         storageState: 'auth/clinician-auth.json',
       },
-      dependencies: ['setup'],
+      // dependencies: ['setup'],
     },
 
     // Mobile Safari
@@ -111,7 +111,7 @@ export default defineConfig({
         ...devices['iPhone 13'],
         storageState: 'auth/clinician-auth.json',
       },
-      dependencies: ['setup'],
+      // dependencies: ['setup'],
     },
 
     // API Testing project (no browser needed)
@@ -126,31 +126,43 @@ export default defineConfig({
     // Tagged test projects
     {
       name: 'smoke',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        ...devices['Desktop Chrome'],
+        storageState: 'auth/clinician-auth.json',
+      },
       grep: /@smoke/,
-      dependencies: ['setup'],
+      // dependencies: ['setup'],
     },
 
     {
       name: 'regression',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        ...devices['Desktop Chrome'],
+        storageState: 'auth/clinician-auth.json',
+      },
       grep: /@regression/,
       grepInvert: /@smoke/, // Exclude smoke tests
-      dependencies: ['setup'],
+      // dependencies: ['setup'],
     },
 
     {
       name: 'critical',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        ...devices['Desktop Chrome'],
+        storageState: 'auth/clinician-auth.json',
+      },
       grep: /@critical/,
-      dependencies: ['setup'],
+      // dependencies: ['setup'],
     },
 
     {
       name: 'ai-generated',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        ...devices['Desktop Chrome'],
+        storageState: 'auth/clinician-auth.json',
+      },
       grep: /@ai-generated/,
-      dependencies: ['setup'],
+      // dependencies: ['setup'],
     },
   ],
 
