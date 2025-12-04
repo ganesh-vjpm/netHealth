@@ -6,6 +6,8 @@ test-results/
 playwright-report/
 playwright/.cache/
 screenshots/
+allure-results/
+allure-report/
 
 # # Environment variables
 # .env
