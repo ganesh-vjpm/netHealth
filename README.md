@@ -129,12 +129,42 @@ npm run codegen          # Open Playwright Codegen
 
 After test execution, view reports:
 
+### Playwright HTML Report
 ```bash
-npm run report           # Open HTML report
+npm run report           # Open Playwright HTML report
 ```
 
+### Allure Reports
+
+Allure provides rich, interactive test reports with detailed analytics.
+
+#### Generate and Open Allure Report
+```bash
+npm run report:allure    # Generate and open Allure report in browser
+```
+
+#### Generate Report Only (without opening)
+```bash
+npm run report:allure:generate   # Generate report to allure-report/
+```
+
+#### Open Existing Report
+```bash
+npm run report:allure:open       # Open previously generated report
+```
+
+#### Allure Report Features
+- **Dashboard**: Overview of test execution with pass/fail statistics
+- **Suites**: Tests organized by test suites and categories
+- **Timeline**: Visual timeline of test execution
+- **Behaviors**: Tests grouped by features and stories
+- **Categories**: Automatic categorization of failures
+- **Graphs**: Trend analysis and history charts
+
 Reports are generated in:
-- `playwright-report/` - HTML reports
+- `playwright-report/` - Playwright HTML reports
+- `allure-results/` - Allure raw results (JSON)
+- `allure-report/` - Allure HTML reports
 - `test-results/` - JSON and JUnit XML reports
 
 ## 🎭 Test Tags
