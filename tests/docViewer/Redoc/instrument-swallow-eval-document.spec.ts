@@ -94,6 +94,5 @@ test.describe('Instrumental Swallowing Evaluation Document - Mandatory Fields Sm
     console.log('✅ Test completed successfully!');
 
     // Logout
-    await redoc.redocLogout();
   });
 });

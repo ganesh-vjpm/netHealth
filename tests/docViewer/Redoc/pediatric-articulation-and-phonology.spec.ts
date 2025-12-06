@@ -67,6 +67,5 @@ test.describe('Pediatric Articulation And Phonology Document - Mandatory Fields 
     await page1.close();
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

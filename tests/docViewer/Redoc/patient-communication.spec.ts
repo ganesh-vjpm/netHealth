@@ -68,6 +68,5 @@ test.describe('Patient Communication Document - Mandatory Fields Smoke Test @old
     await page1.close();
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

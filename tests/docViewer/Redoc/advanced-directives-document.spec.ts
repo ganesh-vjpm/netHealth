@@ -93,6 +93,5 @@ test.describe('Advanced Directives Document - Mandatory Fields Smoke Test @newDo
     await redoc.deletePatient(patientFName, patientLName);
 
     console.log('✅ Test completed successfully!');
-await redoc.redocLogout();
   });
 });

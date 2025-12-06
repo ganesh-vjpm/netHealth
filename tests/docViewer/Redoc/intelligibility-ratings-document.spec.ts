@@ -65,6 +65,5 @@ test.describe('Intelligibility Ratings Document - Mandatory Fields Smoke Test @n
     await page1.close();
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

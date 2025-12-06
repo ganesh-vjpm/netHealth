@@ -67,6 +67,5 @@ test.describe('Modified Falls Efficacy Scale Document - Mandatory Fields Smoke T
     await page1.close();
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

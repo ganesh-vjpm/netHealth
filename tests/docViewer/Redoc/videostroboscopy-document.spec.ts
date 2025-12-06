@@ -67,6 +67,5 @@ test.describe('Videostroboscopy Document - Mandatory Fields Smoke Test @newDoc',
     await page1.close();
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });
