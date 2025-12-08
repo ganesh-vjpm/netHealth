@@ -92,6 +92,5 @@ test.describe('Clinical Swallowing Evaluation Document - Mandatory Fields Smoke 
     console.log('✅ Test completed successfully!');
 
     // Logout
-    await redoc.redocLogout();
   });
 });

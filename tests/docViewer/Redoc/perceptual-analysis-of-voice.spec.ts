@@ -67,6 +67,5 @@ test.describe('Perceptual Analysis Of Voice Document - Mandatory Fields Smoke Te
     await page1.close();
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

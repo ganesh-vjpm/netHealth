@@ -135,7 +135,5 @@ test.describe('Activities Balance Confidence Document - Mandatory Fields Smoke T
 
     console.log('✅ Test completed successfully!');
 
-    // Logout
-    await redoc.redocLogout();
   });
 });

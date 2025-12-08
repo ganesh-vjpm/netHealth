@@ -66,6 +66,5 @@ test.describe('Cognitive Evaluation Document - Mandatory Fields Smoke Test @newD
     await redoc.deletePatient(patientFName, patientLName);
 
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

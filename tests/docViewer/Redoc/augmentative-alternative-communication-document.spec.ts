@@ -65,6 +65,5 @@ test.describe('Augmentative and Alternative Communication Document - Mandatory F
     await redoc.deletePatient(patientFName, patientLName);
 
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

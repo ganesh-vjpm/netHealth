@@ -67,6 +67,5 @@ test.describe('Berg Balance Scale Document - Mandatory Fields Smoke Test @oldDoc
     await redoc.deletePatient(patientFName, patientLName);
 
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

@@ -67,6 +67,5 @@ test.describe('Fall Risk Assessment Document - Mandatory Fields Smoke Test @oldD
     await redoc.deletePatient(patientFName, patientLName);
 
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

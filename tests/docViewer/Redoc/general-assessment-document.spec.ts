@@ -66,6 +66,5 @@ test.describe('General Assessment Document - Mandatory Fields Smoke Test @newDoc
     await redoc.deletePatient(patientFName, patientLName);
 
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

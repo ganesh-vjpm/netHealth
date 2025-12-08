@@ -67,6 +67,5 @@ test.describe('Custom Form 1 Document - Mandatory Fields Smoke Test @oldDoc', ()
     await page1.close();
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

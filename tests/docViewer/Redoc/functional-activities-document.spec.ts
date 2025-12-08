@@ -65,6 +65,5 @@ test.describe('Functional Activities Document - Mandatory Fields Smoke Test @new
     await page1.close();
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });

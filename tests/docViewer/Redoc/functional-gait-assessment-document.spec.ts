@@ -66,6 +66,5 @@ test.describe('Functional Gait Assessment Document - Mandatory Fields Smoke Test
     await redoc.deletePatient(patientFName, patientLName);
 
     console.log('✅ Test completed successfully!');
-    await redoc.redocLogout();
   });
 });
