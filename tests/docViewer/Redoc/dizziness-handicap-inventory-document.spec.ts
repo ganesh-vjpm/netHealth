@@ -22,6 +22,11 @@ test.describe('Dizziness Handicap Inventory Document - Mandatory Fields Smoke Te
 
     await redoc.patientCreation(patientFName, patientLName);
     await redoc.startVisit(primaryTherapist);
+    try {
+      await page.click("//a[@class='collapse-arrow collapse-icon']/i[@class='fa fa-angle-double-right']", { timeout: 2000 });
+    } catch (e) {
+      console.log("Collapse arrow not found, skipping click.");
+    }
 
     await page.waitForTimeout(3000);
     const linkFound = await page.evaluate(() => {

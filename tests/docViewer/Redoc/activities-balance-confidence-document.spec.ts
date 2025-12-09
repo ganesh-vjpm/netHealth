@@ -30,6 +30,11 @@ test.describe('Activities Balance Confidence Document - Mandatory Fields Smoke T
 
     // 7. Navigate to Activities Balance Confidence document using evaluate to find the link
     await page.waitForTimeout(3000);
+    try {
+      await page.click("//a[@class='collapse-arrow collapse-icon']/i[@class='fa fa-angle-double-right']", { timeout: 2000 });
+    } catch (e) {
+      console.log("Collapse arrow not found, skipping click.");
+    }
     await page.click("//a[text()='Activities-specific Balance Confidence Scale']");
     await page.waitForTimeout(2000);
 
