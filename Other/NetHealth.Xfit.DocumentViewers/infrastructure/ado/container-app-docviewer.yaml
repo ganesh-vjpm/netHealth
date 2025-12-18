@@ -1,0 +1,92 @@
+properties:
+  configuration:
+    activeRevisionsMode: Single
+    ingress:
+      allowInsecure: false
+      exposedPort: 0
+      external: true
+      targetPort: 8080
+      traffic:
+      - latestRevision: true
+        weight: 100
+      transport: Auto
+    maxInactiveRevisions: 100
+    registries: 
+    - identity: ''
+      passwordSecretRef: acrcred
+      server: onenethealth.azurecr.io
+      username: onenethealth
+    secrets:
+    - name: acrcred
+      value: #{acrPassword}#
+    - name: new-relic-license-key
+      value: #{NEW_RELIC_LICENSE_KEY}#
+  template:
+    containers:
+    - env:
+      - name: NEW_RELIC_LICENSE_KEY
+        secretRef: new-relic-license-key
+      - name: NEW_RELIC_APP_NAME
+        value: #{newRelicAppName}#
+      - name: VaultUri
+        value: #{vaultUri}#
+      - name: ProxyPath
+        value: #{proxyPath}#
+      - name: ASPNETCORE_ENVIRONMENT
+        value: #{ASPNETCORE_ENVIRONMENT}#
+      - name: DOTNET_ENVIRONMENT
+        value: #{DOTNET_ENVIRONMENT}#
+      - name: DocViewersConfig__ViewPath
+        value: #{viewPath}#
+      - name: DocViewersConfig__ClinicianLabel
+        value: #{clinicianLabel}#
+      - name: DocViewersConfig__SecondClinicianLabel
+        value:  #{secondClinicianLabel}#
+      - name: DocViewersConfig__ComponentofCareLabel
+        value:  #{cocLabel}#
+      - name: DocViewersConfig__CacheName
+        value:  #{cacheName}#
+      - name: DocViewersConfig__ExternalUrl
+        value: #{externalUrl}#
+      - name: DocViewersConfig__BlobFunctionsUrl
+        value: #{blobFunctionsUrl}#
+
+      # all of the CS_* environment variables are for Crowdstrike
+      - name: CS_AZURE_TENANT
+        value: #{CS_AZURE_TENANT}#
+      - name: CS_AZURE_SUBSCRIPTION
+        value: #{AZURE_SUBSCRIPTION_ID}#
+      - name: CS_AZURE_RESOURCE_GROUP
+        value: #{containerAppResourceGroup}# 
+      - name: CS_CLOUD_SERVICE
+        value: ACA 
+      - name: CS_APP_NAME
+        value: xfit #more like a product line name
+      - name: CS_CONTAINER
+        value: #{newRelicAppName}# #Re-using newrelic app name so that the app is named the same in CrowdStrike and New Relic
+      
+      image: #{imageName}#
+      name: #{containerName}#
+      probes:
+      - failureThreshold: 3
+        httpGet:
+          path: /api/HealthCheck/Ping
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 1
+        periodSeconds: 10
+        timeoutSeconds: 1
+        type: Liveness
+      resources:
+        cpu: #{cpu}#
+        ephemeralStorage: #{ephemeralStorage}#
+        memory: #{memory}#
+    scale:
+      maxReplicas: #{maxReplicas}#
+      minReplicas: 1
+  workloadProfileName: Consumption
+tags:
+  ManagedBy: Terraform
+  Product: #{product}#
+  env: #{terraformEnvironment}#
+  service: #{containerName}#

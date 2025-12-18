@@ -1,0 +1,683 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model TreatmentDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<style>
+    .viewerTreatment .viewerTreatmentSection {
+        padding-top: 10px;
+    }
+
+        .viewerTreatment .viewerTreatmentSection .tableEducationArea {
+            width: 100%;
+            padding-left: 15px;
+            border-bottom: 1px solid;
+        }
+
+            .viewerTreatment .viewerTreatmentSection .tableEducationArea thead td {
+                text-align: left;
+                font-weight: bold;
+                padding-bottom: 10px;
+            }
+
+            .viewerTreatment .viewerTreatmentSection .tableEducationArea tbody td {
+                padding-right: 10px;
+                padding-bottom: 10px;
+            }
+
+        .viewerTreatment .viewerTreatmentSection table {
+            width: 100%;
+            padding-left: 15px;
+        }
+
+        .viewerTreatment .viewerTreatmentSection .viewerTreatmentSectionHeading {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+    .divPTAOTASection {
+        padding: 0 0 5px 15px !important;
+    }
+
+    .PTAOTAMinutes {
+        float: right;
+    }
+
+    .viewerTable tbody > tr > td:nth-child(1) {
+        font-weight: bold;
+        padding-left: 10px;
+        padding-right: 10px;
+        max-width: 200px;
+    }
+</style>
+
+<div class="viewerTreatment">
+    @if (Model.CoTreatment.HasValue)
+    {
+        <table class="viewerTable">
+            <tr>
+                <td><strong>@Model.CoTreatedLabelText</strong></td>
+                <td>@Html.DisplayYesNo(Model.CoTreatment)</td>
+            </tr>
+        </table>
+    }
+
+    @if (Model.ShowTreatmentActivitiesSection)
+    {
+        <div class="viewerTreatmentSection">
+            <span class="viewerTreatmentSectionHeading">Treatment Activities</span>
+            @if (Model.TreatmentActivities?.Any() == true)
+            {
+                @foreach (var activity in Model.TreatmentActivities)
+                {
+                    <partial name="Treatment/_TreatmentActivityModel" model="activity" />
+                }
+            }
+        </div>
+    }
+
+    @if (Model.ShowExercisesSection)
+    {
+        <div class="viewerTreatmentSection">
+            <span class="viewerTreatmentSectionHeading">Exercise & Other Interventions</span>
+
+            @if (Model.ExerciseCpt4CodeGroupAssistant?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.AssistantDisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.ExerciseCpt4CodeGroupAssistant" />
+                </div>
+            }
+
+            @if (Model.ExerciseCpt4CodeGroup?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.DisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.ExerciseCpt4CodeGroup" />
+                </div>
+            }
+
+            @if (Model.Exercises?.Any() == true)
+            {
+                <table class="w-75">
+                    <tr>
+                        <td style="font-weight: bold;">Exercise/Intervention</td>
+                        @if (Model.ShowSideColumns)
+                        {
+                            <td style="font-weight: bold;">Side(s)</td>
+                        }
+                        <td style="font-weight: bold; padding-left: 5px">Parameters</td>
+                        <td style="font-weight: bold; text-align: right;">Sets/</td>
+                        <td style="font-weight: bold; text-align: left">Reps</td>
+                        <td style="font-weight: bold; padding-left: 5px">Therapy Setting</td>
+                    </tr>
+                    @foreach (var exercise in Model.Exercises.Where(e => !e.ShowOnReport.HasValue || e.ShowOnReport.Value))
+                    {
+                        <tr>
+                            <td>@exercise.ExerciseText</td>
+                            @if (Model.ShowSideColumns)
+                            {
+                                <td>
+                                    @exercise.SideText
+                                </td>
+                            }
+                            <td style="padding-left: 5px">
+                                @if (!string.IsNullOrWhiteSpace(exercise.Parameters))
+                                {
+                                    @exercise.Parameters
+                                }
+                            </td>
+                            <td style="text-align: right;">
+                                @if (exercise.Sets.HasValue)
+                                {
+                                    @exercise.Sets.Value
+                    
+                                    <span>/</span>
+                                }
+                            </td>
+                            <td style="text-align: left;">
+                                @if (exercise.Reps.HasValue)
+                                {
+                                    @exercise.Reps.Value
+                                }
+                            </td>
+                            <td style="padding-left: 5px">
+                                @exercise.TherapySettingText
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.ExerciseComments))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Exercise/Intervention Comments</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.ExerciseComments, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+        </div>
+    }
+
+    @if (Model.ShowFunctionalTrainingSection)
+    {
+        <div class="viewerTreatmentSection">
+            <span class="viewerTreatmentSectionHeading">Functional Training</span>
+
+            @if (Model.FunctionalTrainingCpt4CodeGroupAssistant?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.AssistantDisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.FunctionalTrainingCpt4CodeGroupAssistant" />
+                </div>
+            }
+
+            @if (Model.FunctionalTrainingCpt4CodeGroup?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.DisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.FunctionalTrainingCpt4CodeGroup" />
+                </div>
+            }
+
+            @if (Model.ShowFunctionalTrainingFocus)
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Functional Training Focus</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.Raw(Model.FunctionalTrainingFocusText)
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.FunctionalTrainingComments))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Functional Training Comments</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.FunctionalTrainingComments, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+        </div>
+    }
+
+    @if (Model.ShowManualTherapySection)
+    {
+        <div class="viewerTreatmentSection">
+            <span class="viewerTreatmentSectionHeading">Manual Therapy</span>
+
+            @if (Model.ManualTherapyCpt4CodeGroupAssistant?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.AssistantDisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.ManualTherapyCpt4CodeGroupAssistant" />
+                </div>
+            }
+
+            @if (Model.ManualTherapyCpt4CodeGroup?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.DisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.ManualTherapyCpt4CodeGroup" />
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.SoftTissueDeepTissueMobilization))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Soft Tissue/Deep Tissue Mobilization</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.SoftTissueDeepTissueMobilization, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.MyofascialRelease))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Myofascial Release</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.MyofascialRelease, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.JointMobilization))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Joint Mobilization</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.JointMobilization, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.PositionalReleaseTherapy))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Positional Release Therapy</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.PositionalReleaseTherapy, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.MuscleEnergy))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Muscle Energy</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.MuscleEnergy, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.CraniosacralTherapy))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Craniosacral Therapy</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.CraniosacralTherapy, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.DryNeedling))
+            {
+                <table>
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Dry Needling</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.DryNeedling, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+        </div>
+    }
+
+    @if (Model.ShowModalitiesSection)
+    {
+        <div class="viewerTreatmentSection">
+            <span class="viewerTreatmentSectionHeading">Modality</span>
+
+            @if (Model.ModalitiesCpt4CodeGroupAssistant?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.AssistantDisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.ModalitiesCpt4CodeGroupAssistant" />
+                </div>
+            }
+
+            @if (Model.ModalitiesCpt4CodeGroup?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.DisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.ModalitiesCpt4CodeGroup" />
+                </div>
+            }
+
+            @if (Model.Modalities?.Any() == true)
+            {
+                <table class="w-75">
+                    <tr>
+                        <td style="font-weight: bold;">Modality</td>
+                        @if (Model.ShowSideColumns)
+                        {
+                            <td style="font-weight: bold; min-width: 60px; padding-left: 10px">Side(s)</td>
+                        }
+                        <td style="font-weight: bold;">Parameters</td>
+                        <td style="font-weight: bold;">Tolerance/Response</td>
+                    </tr>
+                    @foreach (var modality in Model.Modalities)
+                    {
+                        <tr>
+                            <td>@modality.ModalitiesText</td>
+                            @if (Model.ShowSideColumns)
+                            {
+                                <td style="min-width: 60px; padding-left: 10px">
+                                    @modality.SideText
+                                </td>
+                            }
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(modality.LocationsDuration))
+                                {
+                                    @Html.DisplayFor(m => modality.LocationsDuration, "Multiline", new { HideLabel = true })
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(modality.ToleranceResponse))
+                                {
+                                    @Html.DisplayFor(m => modality.ToleranceResponse, "Multiline", new { HideLabel = true })
+                                }
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.ModalityComments))
+            {
+                <table class="w-75">
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Modality Comments</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.ModalityComments, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+        </div>
+    }
+
+    @if (Model.ShowEducationSection)
+    {
+        <div class="viewerTreatmentSection">
+            <span class="viewerTreatmentSectionHeading">Education<br /></span>
+
+            @if (Model.EducationCpt4CodeGroupAssistant?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.AssistantDisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.EducationCpt4CodeGroupAssistant" />
+                </div>
+            }
+
+            @if (Model.EducationCpt4CodeGroup?.Cpt4CodeModels?.Any() == true)
+            {
+                <div class="divPTAOTASection">
+                    <span>@Model.DisciplineLabelText</span>
+                    <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.EducationCpt4CodeGroup" />
+                </div>
+            }
+
+            @if (Model.ShowEducationTable)
+            {
+                <table style="width: 75%;">
+                    <tr>
+                        <td><strong>Education Topics:</strong></td>
+                        <td><strong>Recipient:</strong></td>
+                    </tr>
+                    @if (!string.IsNullOrWhiteSpace(Model.AssistiveDeviceUseText))
+                    {
+                        <tr>
+                            <td>Assistive Device Use</td>
+                            <td>@Model.AssistiveDeviceUseText</td>
+                        </tr>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.DiseaseProcessProgressionText))
+                    {
+                        <tr>
+                            <td>Disease Process Progression</td>
+                            <td>@Model.DiseaseProcessProgressionText</td>
+                        </tr>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.HomeExerciseProgramText))
+                    {
+                        <tr>
+                            <td>Home Exercise Program</td>
+                            <td>@Model.HomeExerciseProgramText</td>
+                        </tr>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.OrthoticSplineCareAndUseText))
+                    {
+                        <tr>
+                            <td>Orthotic/Spline Care and Use</td>
+                            <td>@Model.OrthoticSplineCareAndUseText</td>
+                        </tr>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.PainManagementTechniquesText))
+                    {
+                        <tr>
+                            <td>Pain Management Techniques</td>
+                            <td>@Model.PainManagementTechniquesText</td>
+                        </tr>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.ProstheticCareAndUseText))
+                    {
+                        <tr>
+                            <td>Prosthetic Care and Use</td>
+                            <td>@Model.ProstheticCareAndUseText</td>
+                        </tr>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.SafetyMeasuresText))
+                    {
+                        <tr>
+                            <td>Safety Measures</td>
+                            <td>@Model.SafetyMeasuresText</td>
+                        </tr>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.OtherEducationTopicText))
+                    {
+                        <tr>
+                            <td>@(!string.IsNullOrWhiteSpace(Model.OtherEducationTopic) ? Model.OtherEducationTopic : "Other")</td>
+                            <td>@Model.OtherEducationTopicText</td>
+                        </tr>
+                    }
+                </table>
+            }
+
+            @if (Model.ShowEducationAreas)
+            {
+                @if (Model.EducationCognitionArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>Cognition</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.EducationCognitionArea" />
+                    </div>
+                }
+
+                @if (Model.EducationLanguageArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>Language</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.EducationLanguageArea" />
+                    </div>
+                }
+
+                @if (Model.EducationSpeechArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>Speech</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.EducationSpeechArea" />
+                    </div>
+                }
+
+                @if (Model.EducationSwallowingArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>Swallowing</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.EducationSwallowingArea" />
+                    </div>
+                }
+
+                @if (Model.EducationVoiceArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>Voice</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.EducationVoiceArea" />
+                    </div>
+                }
+
+                @if (Model.EducationGeneralArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>General Topics</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.EducationGeneralArea" />
+                    </div>
+                }
+
+                @if (Model.EducationSLClArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>Speech/Language/Cognitive</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.EducationSLClArea" />
+                    </div>
+                }
+
+                @if (Model.EducationSFVArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>Swallowing/Feeding/Voice</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.EducationSFVArea" />
+                    </div>
+                }
+
+                @if (Model.PtOtEducationArea?.Any() == true)
+                {
+                    <div class="tableEducationArea">
+                        <strong>Education</strong>
+                        <partial name="Treatment/_TreatmentEducationModelList" model="Model.PtOtEducationArea" />
+                    </div>
+                }
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.EducationDetailComments))
+            {
+                <table class="w-75">
+                    <tr>
+                        <td style="padding-right: 5px; font-weight: bold;">Education Comments</td>
+                    </tr>
+                    <tr>
+                        <td style="padding-right: 5px;">
+                            @Html.DisplayFor(m => m.EducationDetailComments, "Multiline", new { HideLabel = true })
+                        </td>
+                    </tr>
+                </table>
+            }
+        </div>
+    }
+
+    @if (Model.ShowHomeProgramsSection)
+    {
+        <div class="viewerTreatmentSection">
+            <span class="viewerTreatmentSectionHeading">Home Programs/Assignments Given</span>
+            <table>
+                <tr>
+                    <td>
+                        @Html.DisplayFor(m => m.HomeProgramsAssignmentsGivenComments, "Multiline", new { HideLabel = true })
+                    </td>
+                </tr>
+            </table>
+        </div>
+    }
+
+    @if (Model.GoalAgreements?.Any() == true)
+    {
+        <table>
+            <tr>
+                <td>
+                    <b>Treatment plan was reviewed with:</b>
+                    @Model.ReviewedWithList
+                </td>
+            </tr>
+            @foreach (var goal in Model.GoalAgreements)
+            {
+                @if (!string.IsNullOrWhiteSpace(goal.Status) && !string.IsNullOrWhiteSpace(goal.ReviewedWith))
+                {
+                    <tr>
+                        <td>
+                            <span>Goal agreement was </span>
+                            <span>@goal.Status </span>
+                            <span>from the </span>
+                            <span>@goal.ReviewedWith.</span>
+                        </td>
+                    </tr>
+                }
+            }
+        </table>
+    }
+
+    @if (Model.ShowTreatmentSummarySection)
+    {
+        <div class="viewerTreatmentSection">
+            <table class="viewerTable w-75">
+                @if (!string.IsNullOrWhiteSpace(Model.GoalAgreementComments))
+                {
+                    <tr>
+                        <td><strong>Treatment Plan and Goal Agreement Comments:</strong></td>
+                        <td>@Html.DisplayFor(m => m.GoalAgreementComments, "Mutliline", new { HideLabel = true })</td>
+                    </tr>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.PatientReturnedTo))
+                {
+                    <tr>
+                        <td><strong>Patient returned to:</strong></td>
+                        <td>@Html.GetOtherValue(m => m.PatientReturnedTo, Model.PatientReturnedToOther)</td>
+                    </tr>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.PatientLeftWith))
+                {
+                    <tr>
+                        <td><strong>Patient Left with:</strong></td>
+                        <td>@Model.PatientLeftWith</td>
+                    </tr>
+                }
+                @if (Model.NeedsWithinReach.HasValue)
+                {
+                    <tr>
+                        <td><strong>Needs within reach:</strong></td>
+                        <td>@Html.DisplayYesNo(Model.NeedsWithinReach)</td>
+                    </tr>
+                }
+                @if (Model.NurseInformedStatus.HasValue)
+                {
+                    <tr>
+                        <td><strong>Nurse informed status:</strong></td>
+                        <td>@Html.DisplayYesNo(Model.NurseInformedStatus)</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    }
+</div> 

@@ -1,0 +1,102 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@model AbuseScreeningAssessmentDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+}
+
+<div class="row">
+    <div class="col">     
+        @await Html.PartialAsync("_InformationObtainedFrom", Model)
+        <div class="mb-3">        
+            @if (Model.Properties.HasSetting(FacilitySettingsKeys.MU_REPORTS))
+            {
+                 @if (!string.IsNullOrWhiteSpace(Model.ScreeningTool))
+                {
+                    <div class="pb-1">
+                        @Html.DisplayFor(m => m.ScreeningTool)
+                    </div>
+                }
+                
+                @if (!string.IsNullOrWhiteSpace(Model.PQRSMeasure181PatientNotEligibleForAbuseScreening))
+                {
+                    <div class="pb-3">
+                         @Html.DisplayFor(m => m.PQRSMeasure181PatientNotEligibleForAbuseScreening)
+                     </div>
+                }   
+            }
+            @if (Model.Assessments != null && Model.Assessments.Any())
+            {
+                @foreach (var assessment in Model.Assessments)
+                {
+                    <div class="mb-3">              
+                      <h6>@assessment.GroupName</h6>  
+                        @if (assessment.Questions != null && assessment.Questions.Any())
+                        {
+                            @foreach (var question in assessment.Questions)
+                            {
+                                @if (question.Response.HasValue)
+                                {
+                                <div class="row mb-2">
+                                    <div class="col-9 text-top-wrap">
+                                        <span>@Html.Raw("• " + question.Question)</span>
+                                    </div>
+                                    <div class="col-3 text-top-wrap">
+                                        <strong>@(question.Response.Value ? "Yes" : "No")</strong>
+                                        @if (!string.IsNullOrWhiteSpace(question.ResponseText))
+                                        {
+                                            @: - @question.ResponseText
+                                        }                                                 
+                                     </div>
+                                </div>
+                                }
+                            }
+                        }
+                    </div>
+                }
+            }
+            <h6>Follow Up/Referral</h6>              
+              @if (Model.FollowUpNotDocumented.HasValue)
+                {
+                    <div class="row mb-2">
+                            <div class="col-9 text-top-wrap">
+                                @Html.DisplayNameFor(m => m.FollowUpNotDocumented):
+                            </div>
+                            <div class="col-3 text-top-wrap">
+                                    <strong>@(Model.FollowUpNotDocumented.Value ? "Yes" : "No")</strong>
+                                    @if (!string.IsNullOrWhiteSpace(Model.FollowUpNotDocumentedReason))
+                                    {
+                                        @: - @Model.FollowUpNotDocumentedReason
+                                    }
+                            </div>
+                    </div>
+                }
+
+            @if (Model.Responses != null && Model.Responses.Any())
+            {
+                @foreach (var response in Model.Responses)
+                {
+                    @if (response.Selected)
+                    {
+                        <div class="row mb-2">                          
+                                <div class="col-9 text-top-wrap">
+                                    <span>• @response.Response</span>
+                                </div>
+                                <div class="col-3 text-top-wrap">
+                                    @if (!string.IsNullOrWhiteSpace(response.ResponseText))
+                                    {
+                                        @response.ResponseText
+                                    }
+                                </div>                        
+                        </div>
+                    }
+                }
+            }
+        </div>
+    </div>
+</div> 

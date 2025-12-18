@@ -1,0 +1,28 @@
+@model List<TreatmentEducationModel>
+
+@if (Model?.Any() == true)
+{
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered w-75">
+            <thead>
+                <tr>
+                    <th style="width: 25%;"></th>
+                    <th style="width: 25%;">Recipient</th>
+                    <th style="width: 25%;">Mode of Presentation</th>
+                    <th style="width: 25%;">Response to Education</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var education in Model)
+                {
+                    <tr>
+                        <td>@education.ItemNameText</td>
+                        <td>@education.RecipientsText</td>
+                        <td>@education.ModesText</td>
+                        <td>@education.ResponsesText</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

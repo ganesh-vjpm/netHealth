@@ -1,0 +1,43 @@
+﻿@model GoalsContentModel
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+
+<div class="px-3">
+   @if ((Model.IsGoalModified.HasValue && Model.IsGoalModified.Value && Model.PrintUnmodified.HasValue && Model.PrintUnmodified.Value)
+    || (Model.GoalDescription.HasValue() && Model.Print.HasValue && Model.Print.Value))
+    {
+        <strong>@(Model.GoalNumber + ". ")</strong>
+        @if (Model.IsGoalModified.HasValue && Model.IsGoalModified.Value && Model.PrintUnmodified.HasValue && Model.PrintUnmodified.Value)
+         {
+            @Html.GetWillText(Model.UnmodifiedPatientWill.HasValue && Model.UnmodifiedPatientWill.Value,Model.UnmodifiedCaregiverWill.HasValue && Model.UnmodifiedCaregiverWill.Value,Model.UnmodifiedClinicianWill.HasValue && Model.UnmodifiedClinicianWill.Value)
+            @Model.FormatGoalDescription(Model.UnmodifiedName, (int?)ViewData["Version"])
+            @if (Model.UnmodifiedGoalDate.HasValue && Model.UnmodifiedGoalDate != DateTime.MinValue)
+            {
+                @($" by { Model.UnmodifiedGoalDate.ToShortDateString() }" + " - Modified");
+            }
+             @(".")
+             <br>
+         }
+        @if (Model.GoalDescription.HasValue() && Model.Print.HasValue && Model.Print.Value)
+        {
+        
+            @Html.GetWillText(Model.PatientWill,Model.CaregiverWill,Model.ClinicianWill)
+            @Html.Raw(Model.FormatGoalDescription(Model.GoalDescription, (int?)ViewData["Version"]))
+            @if (Model.GoalDate.HasValue && Model.GoalDate != DateTime.MinValue)
+            {
+                @($" by {Model.GoalDate.ToShortDateString()}")
+            }
+            @if (Model.IsGoalModified.HasValue && Model.IsGoalModified.Value && Model.PrintUnmodified.HasValue && Model.PrintUnmodified.Value)
+            {
+                @(" - Revised")
+            }
+            @(".")
+        }
+        <div class="px-3"> 
+              @if (Model.GoalComment.HasValue() && Model.Print.HasValue && Model.Print.Value)
+              @Html.DisplayFor(m=>m.GoalComment,"Multiline")
+        </div>
+    }
+</div>
+
+

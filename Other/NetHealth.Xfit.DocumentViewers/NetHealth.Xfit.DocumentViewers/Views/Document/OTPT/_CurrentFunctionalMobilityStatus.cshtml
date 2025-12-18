@@ -1,0 +1,159 @@
+﻿@model CurrentFunctionalMobilityStatusModel
+@using NetHealth.WoundExpert.ExtensionMethods;
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+
+    <h6 class="mb-2 border-bottom">Current Functional Mobility Status</h6>
+    <div class="row px-4 mb-2">
+        <div class="col">
+            @if (Model.CurrentFunctionalMobility.Count > 0)
+            {
+                <div class="pb-1">
+                    <span class="fw-bold">Current Functional Mobility </span>
+                    @Html.FormatOptionListBase(Model.CurrentFunctionalMobility)
+                </div>
+            }
+
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Bed Mobility"))
+            {
+                <div class="row">
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.BedMobility)
+                   </div>
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.BedMobilityTransferRequirements)
+                  </div>
+                </div>
+            }
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Supine/Sit"))
+            {
+                <div class="row">
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.SupineTransfer)
+                  </div>
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.SupineTransferRequirements)
+                  </div>
+                </div>
+            }
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Sit/Stand"))
+            {
+                 <div class="row">
+                   <div class="col-4">
+                    @Html.DisplayFor(m => m.StandTransfer)
+                   </div>
+                   <div class="col-4">
+                    @Html.DisplayFor(m => m.StandTransferRequirements)
+                   </div>
+                </div>
+            }
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Bed/Chair"))
+            {
+                <div class="row">
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.BedChairTransfer)
+                  </div>
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.BedChairTransferRequirements)
+                  </div>
+                </div>
+            }
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Toilet"))
+            {
+                <div class="row">
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.ToiletTransfer)
+                  </div>
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.ToiletTransferRequirements)
+                  </div>
+                </div>
+            }
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Shower"))
+            {
+                <div class="row">
+                  <div class="col-4">
+                     @Html.DisplayFor(m => m.ShowerTransfer)
+                  </div>
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.ShowerTransferRequirements)
+                  </div>
+                </div>
+            }
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Tub"))
+            {
+                <div class="row">
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.TubTransfer)
+                  </div>
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.TubTransferRequirements)
+                  </div>
+                </div>
+            }
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Stairs"))
+            {
+                <div class="row">
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.StairsTransfer)
+                  </div>
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.StairsTransferRequirements)
+                  </div>
+                </div>
+            }
+            @if (Model.CurrentFunctionalMobility.Exists(item => item.OptionText == "Car"))
+            {
+                <div class="row">
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.CarTransfer)
+                  </div>
+                  <div class="col-4">
+                    @Html.DisplayFor(m => m.CarTransferRequirements)
+                  </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.GaitTransfer) || Model.GaitDistance.HasValue || Model.GaitObservation.Count > 0)
+            {
+                @if (!string.IsNullOrWhiteSpace(Model.GaitTransfer))
+                {
+                    <div class="pb-1">
+                        @Html.DisplayFor(m => m.GaitTransfer)
+                    </div>
+                }
+                @if (Model.GaitDistance.HasValue)
+                {
+                    <div class="pb-1">
+                        <span class="fw-bold">Distance (ft): </span>@Model.GaitDistance
+                    </div>
+                }
+                @if (Model.GaitObservation.Count > 0)
+                {
+                    <div class="pb-1">
+                        <span class="fw-bold">Gait Observation: </span>
+                        @Html.FormatOptionListBase(Model.GaitObservation)
+                    </div>
+                }
+            }
+
+            @if (Model.GaitAmbulationDevice.Count > 0)
+            {
+                <div class="pb-1">
+                    <span class="fw-bold">Gait Ambulation Device: </span>
+                    @Html.FormatOptionListBase(Model.GaitAmbulationDevice)
+                </div>
+            }
+
+            @if (Model.OrthoticsProsthetics.Count > 0)
+            {
+                <div class="pb-1">
+                    <span class="fw-bold">Orthotics/Prosthetics: </span>
+                    @Html.FormatOptionListBase(Model.OrthoticsProsthetics)
+                </div>
+            }
+
+        <div>@Html.DisplayFor(m => m.FunctionalMobilityEquipmentComments, "Multiline")</div>
+         
+        </div>
+    </div>
+

@@ -1,0 +1,49 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model AdvancedDirectivesDocumentModel
+
+@{ 
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+}
+
+@* MU Reports Section - Conditionally shown based on facility setting *@
+@if (Model.HasCurrentFacilitySetting(FacilitySettingsKeys.MU_REPORTS))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Advanced Care Plan</h5>
+            
+            @* Unable to Discuss Advanced Care Plan *@
+            @if(Model.PQRSMeasure47UnableToDiscussPlan)
+            {
+              @Html.DisplayFor(m => m.PQRSMeasure47UnableToDiscussPlan)
+              @Html.DisplayFor(m => m.PQRSMeasure47UnableToDiscussPlanAnswer)
+            }
+            
+            @* Advanced Care Plan Discussed *@
+            @Html.DisplayFor(m => m.PQRSMeasure47PlanDiscussed)
+            @Html.DisplayFor(m => m.PQRSMeasure47PlanDiscussedAnswer)
+            
+            @* Surrogate Decision Maker *@
+            @Html.DisplayFor(m => m.SurrogateName)
+            
+            @* Advanced Care Plan Declined *@
+            @Html.DisplayFor(m => m.AdvancedCarePlanDeclined)
+        </div>
+    </div>
+}
+
+@* Advanced Directives and Instructions Section *@
+@if (!string.IsNullOrWhiteSpace(Model.AdvancedDirectiveItemsDisplay))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Advanced Directives and Instructions</h5>
+            @Html.DisplayFor(m => m.AdvancedDirectiveItemsDisplay)
+        </div>
+    </div>
+} 

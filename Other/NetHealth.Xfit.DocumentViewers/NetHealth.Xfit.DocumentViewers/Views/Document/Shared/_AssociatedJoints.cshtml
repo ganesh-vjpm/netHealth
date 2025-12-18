@@ -1,0 +1,70 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.Domain.Models.Documents.Shared
+@model AssociatedJointsViewModel
+
+<div class="mb-3">
+    <h6 class="font-weight-bold mb-2">Associated Joint(s) Screened</h6>
+    <div class="pl-3">
+        @foreach (var joint in Model.AssociatedJoints)
+        {
+            <div class="mb-1">
+                @{
+                    string labelText = "";
+                    if (joint.ScreeningResult.HasValue)
+                    {
+                        var jointDisplayName = Model.JointDisplayName ?? "joint";
+                        switch (joint.ScreeningResult.Value)
+                        {
+                            case 1:
+                                labelText = joint.AssociatedJointText + " joint was screened and no deficits found.";
+                                break;
+                            case 2:
+                                labelText = joint.AssociatedJointText + " joint was screened. Findings are not determined to be contributing to " + jointDisplayName.ToLower() + " concerns at this time.";
+                                break;
+                            case 3:
+                                labelText = joint.AssociatedJointText + " joint was screened and found to be outside of normal limits.";
+                                break;
+                            default: 
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        labelText = joint.AssociatedJointText + " was selected but no screening result was selected.";
+                    }
+                }
+                @labelText
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ScreeningComments))
+    {
+        <div class="mt-2 pl-3">
+            <div>
+                <div><span class="font-weight-bold">Screening Comments:</span></div>
+                <div>@Html.Raw(Formatting.Sanitize(Formatting.ReplaceLineBreaksForHTML(Model.ScreeningComments)))</div>
+            </div>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.Observations))
+    {
+        <div class="mt-2 pl-3">
+            <div>
+                <div><span class="font-weight-bold">Observations:</span></div>
+                <div>@Html.Raw(Formatting.Sanitize(Formatting.ReplaceLineBreaksForHTML(Model.Observations)))</div>
+            </div>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.Palpation))
+    {
+        <div class="mt-2 pl-3">
+            <div>
+                <div><span class="font-weight-bold">Palpation:</span></div>
+                <div>@Html.Raw(Formatting.Sanitize(Formatting.ReplaceLineBreaksForHTML(Model.Palpation)))</div>
+            </div>
+        </div>
+    }
+</div>

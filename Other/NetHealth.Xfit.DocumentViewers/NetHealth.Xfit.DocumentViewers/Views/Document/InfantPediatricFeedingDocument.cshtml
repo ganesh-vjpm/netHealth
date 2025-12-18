@@ -1,0 +1,729 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model InfantPediatricFeedingDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<style>
+    .strong {
+        font-weight: bold;
+    }
+
+    h3.ContentGroupTitle {
+        margin-bottom: 0;
+    }
+
+    table.fullWidth {
+        width: 100%;
+    }
+
+    table.borderCollapse {
+        border-collapse: collapse;
+    }
+
+        table.borderCollapse td {
+            padding: 0.15em;
+        }
+
+    table .headerCell {
+        font-weight: bold;
+    }
+
+    table .valignMid {
+        vertical-align: middle;
+    }
+
+    table .borderAll {
+        border: 1px solid black;
+    }
+
+    table .borderNone {
+        border: none;
+        border-top: none;
+        border-bottom: none;
+        border-left: none;
+        border-right: none;
+    }
+
+    table .spacer-small {
+        min-width: 0.5em;
+    }
+
+    table .spacer-medium {
+        min-width: 1.0em;
+    }
+
+    table .spacer-large {
+        min-width: 2.0em;
+    }
+</style>
+
+<div class="document_InfantPediatricFeeding editor-inline">
+
+    @* ENTERAL FEEDING SECTION *@
+    @if (Model.ShowEnteralFeedingSection)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Enteral Feeding</h5>
+
+                @* TPN Row *@
+                @if (Model.HasTpnDates)
+                {
+                    <div class="row align-items-center">
+                        <div class="col-1 fw-bold">TPN</div>
+                        @if (Model.HasTpnStartDate)
+                        {
+                            <div class="col-2 fw-bold">Start Date:</div>
+                            <div class="col-2">@Html.DisplayValueOnlySpan(m => m.TpnStartDate)</div>
+                        }
+                        @if (Model.HasTpnEndDate)
+                        {
+                            <div class="col-2 fw-bold">End Date:</div>
+                            <div class="col-2">@Html.DisplayValueOnlySpan(m => m.TpnEndDate)</div>
+                        }
+                        <div class="col"></div>
+                    </div>
+                }
+
+                @* Enteral Nutrition Row *@
+                @if (Model.EnteralFeedingEnteralNutrition?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.EnteralFeedingEnteralNutrition):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.EnteralFeedingEnteralNutrition)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Type of Feeding Rows *@
+                @if (Model.HasTypeOfFeeding)
+                {
+                    <div class="row align-items-center mt-2">
+                        <div class="col-2 fw-bold">Type of Feeding</div>
+                        <div class="col-10"></div>
+                    </div>
+                    <div class="row align-items-center">
+                        @if (Model.HasBolus)
+                        {
+                            <div class="col-2 fw-bold">Bolus:</div>
+                            <div class="col-2">@Html.DisplayYesNoText(m => m.BolusFeeding)</div>
+                        }
+                        @if (Model.HasContinuous)
+                        {
+                            <div class="col-2 fw-bold">Continuous drip:</div>
+                            <div class="col-2">@Html.DisplayYesNoText(m => m.ContinuousDripFeeding)</div>
+                        }
+                        <div class="col"></div>
+                    </div>
+                }
+
+                @* Rate and Schedule Rows *@
+                @if (Model.HasRateOrScheduleOrNightTime)
+                {
+                    @if (Model.HasRate)
+                    {
+                        <div class="row mt-3">
+                            <div class="col-2 fw-bold">Rate:</div>
+                            <div class="col-3">@Html.DisplayValueOnlySpan(m => m.Rate)</div>
+                        </div>
+                    }
+                    @if (Model.HasNightTime || Model.HasSchedule)
+                    {
+                        <div class="row mt-3">
+                            @if (Model.HasNightTime)
+                            {
+                                <div class="col-2 fw-bold">Night Time:</div>
+                                <div class="col-3">@Html.DisplayYesNoText(m => m.NightTime)</div>
+                            }
+                            @if (Model.HasSchedule)
+                            {
+                                <div class="col-2 fw-bold">Schedule:</div>
+                                <div class="col-3">@Html.DisplayValueOnlySpan(m => m.Schedule)</div>
+                            }
+                        </div>
+                    }
+                }
+
+                @* Position and Behaviors Row *@
+                @if (Model.EnteralFeedingPositionDuringFeeding?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.EnteralFeedingPositionDuringFeeding):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.EnteralFeedingPositionDuringFeeding)</div>
+                        </div>
+                    </div>
+                }
+                @if (Model.EnteralFeedingAssociatedBehaviors?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.EnteralFeedingAssociatedBehaviors):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.EnteralFeedingAssociatedBehaviors)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Comments Row *@
+                <div class="row pt-3">
+                    <div class="col-12">
+                        @Html.DisplayFor(m => m.EnteralFeedingComments, "Multiline")
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* BREAST FEEDING SECTION *@
+    @if (Model.ShowBreastFeedingSection)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Breast Feeding</h5>
+
+                @* Minutes Spent Per Breast Row *@
+                @if (Model.HasBreastFeedingMinutesOrShields)
+                {
+                    <div class="row align-items-center">
+                        <div class="col-3 fw-bold">Minutes Spent Per Breast:</div>
+                        <div class="col-9"></div>
+                    </div>
+                    @if (Model.HasMinutesRight || Model.HasNippleShieldRight)
+                    {
+                        <div class="row align-items-center">
+                            @if (Model.HasMinutesRight)
+                            {
+                                <div class="col-1 fw-bold">Right:</div>
+                                <div class="col-2">@Html.DisplayValueOnlySpan(m => m.MinutesSpentRight)</div>
+                            }
+                            @if (Model.HasNippleShieldRight)
+                            {
+                                <div class="col-2 fw-bold">Nipple Shield:</div>
+                                <div class="col-2">@Html.DisplayYesNoText(m => m.NippleShieldRight)</div>
+                            }
+                            <div class="col"></div>
+                        </div>
+                    }
+                    @if (Model.HasMinutesLeft || Model.HasNippleShieldLeft)
+                    {
+                        <div class="row align-items-center">
+                            @if (Model.HasMinutesLeft)
+                            {
+                                <div class="col-1 fw-bold">Left:</div>
+                                <div class="col-2">@Html.DisplayValueOnlySpan(m => m.MinutesSpentLeft)</div>
+                            }
+                            @if (Model.HasNippleShieldLeft)
+                            {
+                                <div class="col-2 fw-bold">Nipple Shield:</div>
+                                <div class="col-2">@Html.DisplayYesNoText(m => m.NippleShieldLeft)</div>
+                            }
+                            <div class="col"></div>
+                        </div>
+                    }
+                }
+
+                @* Position During Feeding Row *@
+                @if (Model.BreastFeedingPositionDuringFeeding?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.BreastFeedingPositionDuringFeeding):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.BreastFeedingPositionDuringFeeding)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Presentation Row *@
+                @Html.DisplayFor(m => m.PresentationBreast)
+                @Html.DisplayFor(m => m.PerceptionOfProductionBreast)
+                @Html.DisplayFor(m => m.PerceivedChallenges)
+
+                @* Infant's Response During Feeding Row *@
+                @if (Model.BreastFeedingInfantResponseDuringFeeding?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.BreastFeedingInfantResponseDuringFeeding):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.BreastFeedingInfantResponseDuringFeeding)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Associated Behaviors Row *@
+                @if (Model.BreastFeedingAssociatedBehaviors?.Any() == true)
+                {
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.BreastFeedingAssociatedBehaviors):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.BreastFeedingAssociatedBehaviors)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Did Not Breastfeed Row *@
+                @if (Model.DidNotBreastfeed == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-3 fw-bold">Did not breastfeed:</div>
+                        <div class="col-9">@Html.DisplayYesNoText(m => m.DidNotBreastfeed)</div>
+                    </div>
+                }
+
+                @* Comments Row *@
+                <div class="row pt-3">
+                    <div class="col-12">
+                        @Html.DisplayFor(m => m.BreastFeedingComments, "Multiline")
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* BOTTLE FEEDING SECTION *@
+    @if (Model.ShowBottleFeedingSection)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Bottle Feeding</h5>
+
+                @* Intake Per Feeding Row *@
+                @if (Model.HasBottleIntake)
+                {
+                    <div class="row align-items-center">
+                        <div class="col-3 fw-bold">Intake Per Feeding:</div>
+                        @if (Model.HasIntakeOz)
+                        {
+                            <div class="col-2">@Html.DisplayValueWithUnitIfNotEmpty(m => m.IntakePerFeedingOzBottle, "oz")</div>
+                        }
+                        @if (Model.HasIntakeCc)
+                        {
+                            <div class="col-2">@Html.DisplayValueWithUnitIfNotEmpty(m => m.IntakePerFeedingCcBottle, "cc")</div>
+                        }
+                        <div class="col"></div>
+                    </div>
+                }
+
+                @* Duration and Feedings Per Day Rows *@
+                @if (Model.DurationOfFeeding.HasValue)
+                {
+                    <div class="row align-items-center mt-2">
+                        <div class="col-2 fw-bold">Duration of Feeding:</div>
+                        <div class="col-2">@Html.DisplayValueOnlySpan(m => m.DurationOfFeeding)</div>
+                        <div class="col-8"></div>
+                    </div>
+                }
+                @if (Model.FeedingsPerDay.HasValue)
+                {
+                    <div class="row align-items-center">
+                        <div class="col-2 fw-bold">Feedings Per Day:</div>
+                        <div class="col-2">@Html.DisplayValueOnlySpan(m => m.FeedingsPerDay)</div>
+                        <div class="col-8"></div>
+                    </div>
+                }
+
+                @* Nipple Row *@
+                @if (Model.BottleFeedingNipple?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.BottleFeedingNipple):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.BottleFeedingNipple)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Feeders Row *@
+                @if (Model.HasFeeders)
+                {
+                    <div class="row align-items-center mt-2">
+                        <div class="col-1 fw-bold">Feeders:</div>
+                        @if (Model.HasFeederMom)
+                        {
+
+                            <div class="col-1">Mom:</div>
+                            <div class="col-1">@Html.DisplayYesNoText(m => m.FeederMom)</div>
+                        }
+                        @if (Model.HasFeederDad)
+                        {
+                            <div class="col-1">Dad:</div>
+                            <div class="col-1">@Html.DisplayYesNoText(m => m.FeederDad)</div>
+                        }
+                        @if (Model.HasFeederSibling)
+                        {
+                            <div class="col-1">Sibling:</div>
+                            <div class="col-1">@Html.DisplayYesNoText(m => m.FeederSibling)</div>
+                        }
+                        @if (Model.HasFeederOther)
+                        {
+                            <div class="col-1">Other Caregiver:</div>
+                            <div class="col-1">@Html.DisplayYesNoText(m => m.FeederOther)</div>
+                        }
+                        @if (Model.HasFeederOtherName)
+                        {
+                            <div class="col-2">@Html.DisplayValueOnlySpan(m => m.FeederOtherName)</div>
+                        }
+                        <div class="col"></div>
+                    </div>
+                }
+
+                @* Position For Feedings Row *@
+                @if (Model.BottleFeedingPositionDuringfeeding?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.BottleFeedingPositionDuringfeeding):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.BottleFeedingPositionDuringfeeding)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Infant's Response During Bottle Feeding Row *@
+                @if (Model.BottleFeedingInfantResponseDuringFeeding?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.BottleFeedingInfantResponseDuringFeeding):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.BottleFeedingInfantResponseDuringFeeding)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Associated Behaviors Row *@
+                @if (Model.BottleFeedingAssociatedBehaviors?.Any() == true)
+                {
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.BottleFeedingAssociatedBehaviors):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.BottleFeedingAssociatedBehaviors)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Comments Row *@
+                <div class="row pt-3">
+                    <div class="col-12">
+                        @Html.DisplayFor(m => m.BottleFeedingComments, "Multiline")
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* CUP/STRAW DRINKING SECTION *@
+    @if (Model.ShowCupStrawDrinkingSection)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Cup/Straw Drinking</h5>
+
+                @* Amount of Intake Row *@
+                @if (Model.HasCupIntake)
+                {
+                    <div class="row align-items-center">
+                        <div class="col-2 fw-bold">Amount of Intake:</div>
+                        @if (Model.HasIntakeOzCup)
+                        {
+                            <div class="col-3">@Html.DisplayValueWithUnitIfNotEmpty(m => m.IntakePerFeedingOzCupStraw, "oz per day")</div>
+                        }
+                        @if (Model.HasIntakeCcCup)
+                        {
+                            <div class="col-3">@Html.DisplayValueWithUnitIfNotEmpty(m => m.IntakePerFeedingCcCupStraw, "cc per day")</div>
+                        }
+                        <div class="col"></div>
+                    </div>
+                }
+
+                @* Presentation Row *@
+                @if (Model.CupStrawDrinkingPresentation?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.CupStrawDrinkingPresentation):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.CupStrawDrinkingPresentation)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Contents Row *@
+                @if (Model.CupStrawDrinkingContents?.Any() == true)
+                {
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.CupStrawDrinkingContents):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.CupStrawDrinkingContents)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Position During Feeding Row *@
+                @if (Model.CupStrawDrinkingPositionDuringFeeding?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.CupStrawDrinkingPositionDuringFeeding):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.CupStrawDrinkingPositionDuringFeeding)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Associated Behaviors Row *@
+                @if (Model.CupStrawDrinkingAssociatedbehaviors?.Any() == true)
+                {
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.CupStrawDrinkingAssociatedbehaviors):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.CupStrawDrinkingAssociatedbehaviors)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Comments Row *@
+                <div class="row pt-3">
+                    <div class="col-12">
+                        @Html.DisplayFor(m => m.CupStrawComments, "Multiline")
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* SOLID FOOD INTAKE SECTION *@
+    @if (Model.ShowSolidFoodIntakeSection)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Solid Food Intake</h5>
+
+                @* Servings per day Header and Values *@
+                @if (Model.HasAnyServings)
+                {
+                    <div class="row">
+                        <div class="col-12 fw-bold">Servings per day:</div>
+                    </div>
+
+                    @if (Model.HasBabyFoods || Model.HasPureedTable || Model.HasMashedTable)
+                    {
+                        <div class="row align-items-center">
+                            @if (Model.HasBabyFoods)
+                            {
+                                <div class="col-4">Baby Foods Stage 1 2 3: @Html.DisplayValueOnlySpan(m => m.ServingsPerDayBabyFoods)</div>
+                            }
+                            @if (Model.HasPureedTable)
+                            {
+                                <div class="col-4">Pureed Table Foods: @Html.DisplayValueOnlySpan(m => m.ServingsPerDayPureedTable)</div>
+                            }
+                            @if (Model.HasMashedTable)
+                            {
+                                <div class="col-4">Mashed Table Foods: @Html.DisplayValueOnlySpan(m => m.ServingsPerDayMashedTable)</div>
+                            }
+                            <div class="col"></div>
+                        </div>
+                    }
+                    @if (Model.HasEasyDissolve || Model.HasSoftSolids || Model.HasHardSolids)
+                    {
+                        <div class="row align-items-center">
+                            @if (Model.HasEasyDissolve)
+                            {
+                                <div class="col-4">Easily Dissolvable/Munchable Solids: @Html.DisplayValueOnlySpan(m => m.ServingsPerDayEasyDissolve)</div>
+                            }
+                            @if (Model.HasSoftSolids)
+                            {
+                                <div class="col-4">Soft Solids/Mechanical Soft: @Html.DisplayValueOnlySpan(m => m.ServingsPerDaySoftSolids)</div>
+                            }
+                            @if (Model.HasHardSolids)
+                            {
+                                <div class="col-4">Hard/Firm Solids: @Html.DisplayValueOnlySpan(m => m.ServingsPerDayHardSolids)</div>
+                            }
+                            <div class="col"></div>
+                        </div>
+                    }
+                    @if (Model.HasToughSolids || Model.HasOtherSolids)
+                    {
+                        <div class="row align-items-center">
+                            @if (Model.HasToughSolids)
+                            {
+                                <div class="col-4">Tough Solids: @Html.DisplayValueOnlySpan(m => m.ServingsPerDayToughSolids)</div>
+                            }
+                            @if (Model.HasOtherSolids)
+                            {
+                                <div class="col-4">Other: @Html.DisplayValueOnlySpan(m => m.ServingsPerDayOther)</div>
+                            }
+                            <div class="col"></div>
+                        </div>
+                    }
+                }
+
+                @* Food Repertoire Section *@
+                @if (Model.HasAnyRepertoire)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12 fw-bold">Food Repertoire:</div>
+                    </div>
+                    @if (Model.HasFruits)
+                    {
+                        <div class="row align-items-center">
+                            <div class="col-2">Fruits: @Html.DisplayValueOnlySpan(m => m.FoodRepertoireFruits)</div>
+                            <div class="col-10"></div>
+                        </div>
+                    }
+                    @if (Model.HasVeg)
+                    {
+                        <div class="row align-items-center">
+                            <div class="col-2">Vegetables: @Html.DisplayValueOnlySpan(m => m.FoodRepertoireVeg)</div>
+                            <div class="col-10"></div>
+                        </div>
+                    }
+                    @if (Model.HasDairy)
+                    {
+                        <div class="row align-items-center">
+                            <div class="col-2">Dairy: @Html.DisplayValueOnlySpan(m => m.FoodRepertoireDairy)</div>
+                            <div class="col-10"></div>
+                        </div>
+                    }
+                    @if (Model.HasGrains)
+                    {
+                        <div class="row align-items-center">
+                            <div class="col-2">Grains: @Html.DisplayValueOnlySpan(m => m.FoodRepertoireGrains)</div>
+                            <div class="col-10"></div>
+                        </div>
+                    }
+                    @if (Model.HasMeats)
+                    {
+                        <div class="row align-items-center">
+                            <div class="col-2">Meats: @Html.DisplayValueOnlySpan(m => m.FoodRepertoireMeats)</div>
+                            <div class="col-10"></div>
+                        </div>
+                    }
+                }
+
+                @* Length of average meal times *@
+                @if (!string.IsNullOrWhiteSpace(Model.LengthOfAvgMeal))
+                {
+                    <div class="row align-items-center mt-2">
+                        <div class="col-3 fw-bold">Length of average meal times:</div>
+                        <div class="col-9">@Html.DisplayValueOnlySpan(m => m.LengthOfAvgMeal)</div>
+                    </div>
+                }
+
+                @* Multi-Select Lists *@
+                @if (Model.HasFeedingMethodsOrEquipment)
+                {
+                    @if (Model.HasFeedingMethods)
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="fw-bold">@Html.DisplayNameFor(m => m.SolidFoodIntakeFeedingMethods):</div>
+                                <div>@Html.DisplayOptionListAnswersPerLine(Model.SolidFoodIntakeFeedingMethods)</div>
+                            </div>
+                        </div>
+                    }
+                    @if (Model.HasAdaptiveEquipment)
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="fw-bold">@Html.DisplayNameFor(m => m.SolidFoodIntakeAdaptiveEquipment):</div>
+                                <div>@Html.DisplayOptionListAnswersPerLine(Model.SolidFoodIntakeAdaptiveEquipment)</div>
+                            </div>
+                        </div>
+                    }
+                }
+
+                @if (Model.SolidFoodIntakePositionDuringFeeding?.Any() == true)
+                {
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.SolidFoodIntakePositionDuringFeeding):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.SolidFoodIntakePositionDuringFeeding)</div>
+                        </div>
+                    </div>
+                }
+
+                @* Food Favorites Section *@
+                @if (Model.HasAnyFavorites)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12 fw-bold">Food Favorites</div>
+                    </div>
+                    @if (Model.HasFavFruits)
+                    {
+                        <div class="row">
+                            <div class="col-2 font-weight-bold">Fruits:</div>
+                            <div class="col-10">@Html.DisplayValueOnlySpan(m => m.FoodFavoritesFruits)</div>
+                        </div>
+                    }
+                    @if (Model.HasFavVeg)
+                    {
+                        <div class="row">
+                            <div class="col-2 font-weight-bold">Vegetables:</div>
+                            <div class="col-10">@Html.DisplayValueOnlySpan(m => m.FoodFavoritesVeg)</div>
+                        </div>
+                    }
+                    @if (Model.HasFavDairy)
+                    {
+                        <div class="row">
+                            <div class="col-2 font-weight-bold">Dairy:</div>
+                            <div class="col-10">@Html.DisplayValueOnlySpan(m => m.FoodFavoritesDairy)</div>
+                        </div>
+                    }
+                    @if (Model.HasFavGrains)
+                    {
+                        <div class="row">
+                            <div class="col-2 font-weight-bold">Grains:</div>
+                            <div class="col-10">@Html.DisplayValueOnlySpan(m => m.FoodFavoritesGrains)</div>
+                        </div>
+                    }
+                    @if (Model.HasFavMeats)
+                    {
+                        <div class="row">
+                            <div class="col-2 font-weight-bold">Meats:</div>
+                            <div class="col-10">@Html.DisplayValueOnlySpan(m => m.FoodFavoritesMeats)</div>
+                        </div>
+                    }
+                }
+
+                @* Additional Properties *@
+                @if (Model.SolidFoodIntakeTemperaturePreference?.Any() == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="fw-bold">@Html.DisplayNameFor(m => m.SolidFoodIntakeTemperaturePreference):</div>
+                            <div>@Html.DisplayOptionListAnswersPerLine(Model.SolidFoodIntakeTemperaturePreference)</div>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.FoodTextureAversion))
+                {
+                    <div class="row align-items-center mt-2">
+                        <div class="col-3 fw-bold">Food/Texture Aversions:</div>
+                        <div class="col-9">@Html.DisplayValueOnlySpan(m => m.FoodTextureAversion)</div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(Model.MealTimeBehaviors))
+                {
+                    <div class="row align-items-center">
+                        <div class="col-3 fw-bold">Meal Time Behaviors: </div>
+                        <div class="col-9">@Html.DisplayValueOnlySpan(m => m.MealTimeBehaviors)</div>
+                    </div>
+                }
+
+                @* Comments Row *@
+                <div class="row pt-3">
+                    <div class="col-12">
+                        @Html.DisplayFor(m => m.SolidFoodComments, "Multiline")
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+</div> 

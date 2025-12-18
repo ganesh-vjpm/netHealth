@@ -1,0 +1,33 @@
+resources:
+  pipelines:
+  - pipeline: DocumentViewersServiceBuild
+    source: DocumentViewersProdBuild #this is the name of the build pipeline and will need to be updates if/when the build pipeline is renamed
+    branch: release/*
+    trigger:
+      branches:
+        include:
+        - release/*
+  repositories:
+  - repository: templates
+    type: git
+    name: platform-delivery-coe/ado-shared-templates
+    ref: refs/tags/xfit-azure-deploy-v1
+
+# This is a git code change trigger, and we don't want to deploy on git changes.
+# We want to deploy on resource (pipeline build) changes
+trigger: none
+
+variables:
+- group: Container registry onenethealth
+- group: CrowdStrikeFalconImage
+# # <<-- Local Variables -->>
+- name: ImageBuild.BuildNumber
+  value: $(resources.pipeline.DocumentViewersServiceBuild.runName)
+- name: imageName
+  value: onenethealth.azurecr.io/nethealth.xfit.documentviewers.production:$(ImageBuild.BuildNumber)
+
+stages:
+# these templates don't take any parameters, they have all vars and everything hardcoded in them. 
+# they are split out for readability rather than reusability 
+- template: template/stage/stage_docviewer.yaml
+- template: template/stage/prod_docviewer.yaml

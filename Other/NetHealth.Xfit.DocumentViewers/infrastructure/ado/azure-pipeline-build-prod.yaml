@@ -1,0 +1,117 @@
+trigger:
+  branches:
+    include:
+    - release/*
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: platform-delivery-coe/ado-shared-templates
+      ref: refs/heads/main
+
+variables:
+# <<-- ADO Library variable group -->>
+- group: 'Container registry onenethealth'
+- group: CrowdStrikeFalconImage
+# <<-- Local Variables -->>
+- name: BuildParameters.solution
+  value: '**/NetHealth.Xfit.DocumentViewers.sln'
+- name: StartUpProjectFolder
+  value: 'NetHealth.Xfit.DocumentViewers'
+- name: DockerfileName
+  value: Linux.Dockerfile
+- name: BuildConfiguration
+  value: Release
+- name: containerRepositoryName
+  value: $[lower(variables['Build.Repository.Name'])]
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+- stage: BuildPush
+  displayName: 'Build and Push Container'
+  jobs:
+  - job: Build
+    displayName: 'Build, test, and perform code analysis'
+    pool:
+      vmImage: ubuntu-latest
+    workspace:
+      clean: resources
+    steps:
+    - checkout: self
+    - task: DotNetCoreCLI@2
+      displayName: dotnet nuget restore
+      inputs:
+        command: 'restore'
+        projects: '$(BuildParameters.solution)'
+        feedsToUse: 'config'
+        nugetConfigPath: '$(Build.SourcesDirectory)/NuGet.config'
+    - task: DotNetCoreCLI@2
+      displayName: Build app
+      inputs:
+        command: build
+        projects: '$(BuildParameters.solution)'
+        arguments: -c $(BuildConfiguration) --no-restore
+    - task: Docker@2
+      displayName: Docker Login
+      inputs:
+        containerRegistry: 'ACR_onenethealth'
+        command: login
+    - task: DotNetCoreCLI@2
+      displayName: Publish
+      inputs:
+        command: publish
+        publishWebProjects: false
+        projects: $(StartUpProjectFolder)/*.csproj
+        arguments: --no-build --no-restore -c $(BuildConfiguration) -o $(StartUpProjectFolder)/publish
+        zipAfterPublish: false
+        modifyOutputPath: false
+    - task: Docker@2
+      displayName: Build Docker image
+      inputs:
+        containerRegistry: 'ACR_onenethealth'
+        repository: '$(containerRepositoryName).production-no-falcon'
+        command: 'build'
+        Dockerfile: '$(StartUpProjectFolder)/$(DockerfileName)'
+        buildContext: '$(StartUpProjectFolder)/publish'
+        tags: |
+          $(Build.BuildNumber)
+          latest
+    - script: >
+        docker run --user 0:0
+        -v $(DOCKER_CONFIG)
+        -v /var/run/docker.sock:/var/run/docker.sock
+        --rm $(containerRegistry)/$(FALCON_containerRepositoryName):latest
+        falconutil patch-image cmd
+        --source-image-uri $(containerRegistry)/$(containerRepositoryName).production-no-falcon:$(Build.BuildNumber) 
+        --target-image-uri $(containerRegistry)/$(containerRepositoryName).production:$(Build.BuildNumber)
+        --falcon-image-uri $(containerRegistry)/$(FALCON_containerRepositoryName):latest
+        --cid $(FALCON_CID)
+        --image-pull-policy IfNotPresent
+      displayName: Inject Crowdstrike Falcon Sensor
+      env:
+        FALCON_CID: $(FALCON_CID)
+    - script: |
+        docker tag $(containerRegistry)/$(containerRepositoryName).production:$(Build.BuildNumber) $(containerRegistry)/$(containerRepositoryName).production:latest
+      displayName: Tag injected image as latest
+    - task: Docker@2
+      displayName: Push Docker image
+      inputs:
+        containerRegistry: 'ACR_onenethealth'
+        repository: '$(containerRepositoryName).production'
+        command: 'push'
+        tags: |
+          $(Build.BuildNumber)
+          latest
+
+#trivy & trufflehog scan
+
+- template: stages/security/code-scan.yml@templates
+  parameters:
+    dependsOnStage: BuildPush
+- template: stages/security/security_image_scan.yml@templates
+  parameters:
+    dependsOnStage: BuildPush
+    dockerImageToScan: $(containerRegistry)/$(containerRepositoryName).production:$(Build.BuildNumber)
+    containerRegistryServiceConnectionName : 'ACR_onenethealth'

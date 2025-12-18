@@ -1,0 +1,21 @@
+﻿@model List<CustomQuestionModel>
+
+<div id=CustomQuestions>
+    @foreach (var group in @Model.Where(q => !string.IsNullOrWhiteSpace(q.Answer)).GroupBy(c => c.GroupName))
+    {
+        <div class="mt-2">
+            <h5 class="border-bottom">
+                @group.Key
+            </h5>
+            @foreach (var question in group)
+            {
+                <div class="row py-0">
+                    <div class="col-sm-12 pb-1">
+                        <strong>@question.Question: </strong>
+                        <span> @question.Answer</span>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

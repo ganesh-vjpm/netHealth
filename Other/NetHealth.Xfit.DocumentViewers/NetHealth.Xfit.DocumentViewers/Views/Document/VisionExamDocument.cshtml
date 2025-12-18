@@ -1,0 +1,270 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Domain
+@inject IClinicianService _clinicianService
+@model VisionExamDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+
+    var clinicianName = await _clinicianService.GetClinicianFormalName(Model.Examiner);
+}
+
+<div class="row">
+    <div class="col-12">
+        <h4 class="mb-3">Vision Exam</h4>
+
+        <!-- General Section -->
+        <div class="row mb-3">
+            <div class="col-md-3">
+                @Html.DisplayFor(m => m.TestDate)
+            </div>
+            <div class="col-md-3">
+                @Html.DisplayFor(m => m.PatientAge)
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <strong>Examiner:</strong> @Html.DisplayValueOnlySpan(clinicianName)
+            </div>
+            <div class="col-md-3">
+                @Html.DisplayFor(m => m.ChangeRx)
+            </div>
+            <div class="col-md-3">
+                @Html.DisplayFor(m => m.PatientReferred)
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                @Html.DisplayFor(m => m.BaselineTest)
+            </div>
+        </div>
+
+        <!-- Vision Test Results (Uncorrected) Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h6 class="mb-2 fw-bold">Vision Test Results (Uncorrected)</h6>
+
+                <!-- Far Point Row -->
+                <div class="row mb-2">
+                    <div class="col-md-2">
+                        <strong>Far Point</strong>
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.FarPointUncorrectedBothEyesText)
+                        <strong>Depth: </strong> @Html.DisplayValueOnlySpan(m => m.FarPointUncorrectedDepth)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.FarPointUncorrectedLeftText)
+                        <strong>Vertical: </strong> @Html.DisplayValueOnlySpan(m => m.FarPointUncorrectedVertical)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.FarPointUncorrectedRightText)
+                        <strong>Lateral: </strong> @Html.DisplayValueOnlySpan(m => m.FarPointUncorrectedLateral)
+                    </div>
+                </div>
+
+                <!-- Near Point Row -->
+                <div class="row mb-2">
+                    <div class="col-md-2">
+                        <strong>Near Point</strong>
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.NearPointUncorrectedBothEyesText)
+                        <strong>Lateral: </strong> @Html.DisplayValueOnlySpan(m => m.NearPointUncorrectedLateral)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.NearPointUncorrectedLeftText)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.NearPointUncorrectedRightText)
+                    </div>
+                </div>
+
+                <!-- Peripheral Row -->
+                <div class="row mb-2">
+                    <div class="col-md-2">
+                        <strong>Peripheral</strong>
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Left: </strong> @Html.DisplayValueOnlySpan(m => m.PeripheralUncorrectedLeft)
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Nasal: </strong> @Html.DisplayValueOnlySpan(m => m.PeripheralUncorrectedNasalLeft)
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-md-2">
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Right: </strong> @Html.DisplayValueOnlySpan(m => m.PeripheralUncorrectedRight)
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Nasal: </strong> @Html.DisplayValueOnlySpan(m => m.PeripheralUncorrectedNasalRight)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glasses Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h6 class="mb-2 fw-bold">Glasses</h6>
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>Type: </strong> @Html.DisplayValueOnlySpan(Model.TypeText)
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayFor(m => m.WearingGlasses)
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        @Html.DisplayFor(m => m.WearingContacts)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision Test Results (Corrected) Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h6 class="mb-2 fw-bold">Vision Test Results (Corrected)</h6>
+
+                <!-- Far Point Row -->
+                <div class="row mb-2">
+                    <div class="col-md-2">
+                        <strong>Far Point</strong>
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.FarPointCorrectedBothEyesText)
+                        <strong>Depth: </strong> @Html.DisplayValueOnlySpan(m => m.FarPointCorrectedDepth)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.FarPointCorrectedLeftText)
+                        <strong>Vertical: </strong> @Html.DisplayValueOnlySpan(m => m.FarPointCorrectedVertical)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.FarPointCorrectedRightText)
+                        <strong>Lateral: </strong> @Html.DisplayValueOnlySpan(m => m.FarPointCorrectedLateral)
+                    </div>
+                </div>
+
+                <!-- Near Point Row -->
+                <div class="row mb-2">
+                    <div class="col-md-2">
+                        <strong>Near Point</strong>
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.NearPointCorrectedBothEyesText)
+                        <strong>Lateral: </strong> @Html.DisplayValueOnlySpan(m => m.NearPointCorrectedLateral)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.NearPointCorrectedLeftText)
+                    </div>
+                    <div class="col-md-2">
+                        @Html.DisplayFor(m => m.NearPointCorrectedRightText)
+                    </div>
+                </div>
+
+                <!-- Peripheral Row -->
+                <div class="row mb-2">
+                    <div class="col-md-2">
+                        <strong>Peripheral</strong>
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Left: </strong> @Html.DisplayValueOnlySpan(m => m.PeripheralCorrectedLeft)
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Nasal: </strong> @Html.DisplayValueOnlySpan(m => m.PeripheralCorrectedNasalLeft)
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-md-2">
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Right: </strong> @Html.DisplayValueOnlySpan(m => m.PeripheralCorrectedRight)
+                    </div>
+                    <div class="col-md-2">
+                        <strong>Nasal: </strong> @Html.DisplayValueOnlySpan(m => m.PeripheralCorrectedNasalRight)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Blindness Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h6 class="mb-2 fw-bold">Color Blindness</h6>
+                <div class="row mb-2">
+                    <div class="col-md-6">
+                        <strong>Color Test Used: </strong> @Html.DisplayValueOnlySpan(Model.ColorTestUsedText)
+                    </div>
+                </div>
+
+                @if (Model.ShowColorPlatesMissed)
+                {
+                    <div class="row mb-2">
+                        <div class="col-md-2">
+                            <strong>Color Plates Missed</strong>
+                        </div>
+                        <div class="col-md-1">@Html.DisplayFor(m => m.ColorPlatesMissedA)</div>
+                        <div class="col-md-1">@Html.DisplayFor(m => m.ColorPlatesMissedB)</div>
+                        <div class="col-md-1">@Html.DisplayFor(m => m.ColorPlatesMissedC)</div>
+                        <div class="col-md-1">@Html.DisplayFor(m => m.ColorPlatesMissedD)</div>
+                        <div class="col-md-1">@Html.DisplayFor(m => m.ColorPlatesMissedE)</div>
+                        <div class="col-md-1">@Html.DisplayFor(m => m.ColorPlatesMissedF)</div>
+                    </div>
+                }
+
+                @if (Model.ShowIshiharaColorTest)
+                {
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            @Html.DisplayFor(m => m.IshiharaColorTestText)
+                        </div>
+                    </div>
+                }
+
+                @if (Model.ShowFamsworthMunsell100HueTest)
+                {
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            @Html.DisplayFor(m => m.FamsworthMunsell100HueTestText)
+                        </div>
+                    </div>
+                }
+
+                @if (Model.ShowFamsworthMunsellDichotomousD15Test)
+                {
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            @Html.DisplayFor(m => m.FamsworthMunsellDichotomousD15TestText)
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h6 class="mb-2 fw-bold">Results</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Results: </strong> @Html.DisplayValueOnlySpan(Model.ResultsText)
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Next Due:</strong> @Html.DisplayValueOnlySpan(m => m.NextDue)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,15 @@
+﻿
+@{
+}
+
+@model string
+
+
+@if (string.IsNullOrEmpty(Model))
+{
+    <span>No Value</span>
+}
+else {
+    @Html.DisplayNameForModel()
+<span>@Model</span> 
+}

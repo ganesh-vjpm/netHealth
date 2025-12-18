@@ -1,0 +1,74 @@
+﻿@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.Domain.Interfaces
+@using NetHealth.Xfit.DocumentViewers.Domain.Models
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@inject IImageService _imageService
+@model IPhotoDocument
+
+@{
+    List<ImageModel> imageModels = new List<ImageModel>();
+
+    if (Model != null && Model.Photos?.Any() == true)
+    {
+        // Get the facility ID from the BaseDocumentModel if available
+        int facilityId = 0;
+        if (Model is BaseDocumentModel baseModel && baseModel.Properties != null)
+        {
+            facilityId = baseModel.Properties.FacilityID;
+        }
+
+        imageModels = await _imageService.GetDocumentImages(facilityId, Model.PhotoType, Model.Photos);
+    }
+}
+
+@if (imageModels.Any())
+{
+    <div class="photos-section mb-4">
+        <h5 class="mb-3">Photos</h5>
+
+        <div class="row">
+            @foreach (var imageModel in imageModels)
+            {
+                <div class="col-md-4 col-sm-6 mb-3">
+                    <div>
+                        @if (!string.IsNullOrWhiteSpace(imageModel.ThumbnailSource))
+                        {
+                            @if (Model.IsPdf)
+                            {
+                                <img src="@imageModel.ThumbnailSource"
+                                     alt="@imageModel.ImageId"
+                                     class="img-fluid rounded"
+                                     style="width: 100%; max-width: 210px; height: auto;" />
+                            }
+                            else
+                            {
+                                <a href="@imageModel.Source" target="_blank" title="@imageModel.ImageId">
+                                    <img src="@imageModel.ThumbnailSource"
+                                         alt="@imageModel.ImageId"
+                                         class="img-fluid rounded"
+                                         style="width: 100%; max-width: 210px; height: auto;" />
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            <img src="~/img/ImageFileNotFound.png" 
+                                 alt="Image not found" 
+                                 class="img-fluid rounded" 
+                                 style="width: 100%; max-width: 210px; height: auto;" />
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model?.PhotoUser?.ID.HasValue == true)
+        {
+            <div class="photo-info mt-3">
+                <small class="text-muted">
+                    <strong>Photo Uploaded By:</strong> @Model.PhotoUser.FormalName on @Model.PhotoDate.ToShortDateString()
+                </small>
+            </div>
+        }
+    </div>
+}

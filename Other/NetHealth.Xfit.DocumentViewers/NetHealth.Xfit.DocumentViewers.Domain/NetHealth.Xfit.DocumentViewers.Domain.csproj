@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <UserSecretsId>6a498f11-d13b-4206-8920-5f9d222576dd</UserSecretsId>
+	  <NoWarn>$(NoWarn);NU1605</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
+    <PackageReference Include="NetHealth.Caching" Version="1.0.3" />
+    <PackageReference Include="NetHealth.DocumentEntities" Version="1.0.260391" />
+    <PackageReference Include="NetHealth.Obfuscation" Version="2022.7.28.1" />
+    <PackageReference Include="NetHealth.Services.Common" Version="1.0.0.228708" />
+    <PackageReference Include="NetHealth.Xfit.Misc" Version="1.0.0.249399" />
+    <PackageReference Include="NetHealth.Services.EPrescriptionMessages" Version="1.0.84156" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+  </ItemGroup>
+
+</Project>

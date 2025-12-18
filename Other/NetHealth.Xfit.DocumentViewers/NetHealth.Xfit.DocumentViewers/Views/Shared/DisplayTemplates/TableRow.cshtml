@@ -1,0 +1,11 @@
+﻿@model string
+
+@if (!string.IsNullOrEmpty(Model))
+{
+    <td>
+        <strong>@Html.DisplayNameForModel()</strong>
+    </td>
+    <td>
+        <span>@Model</span>
+    </td>
+}

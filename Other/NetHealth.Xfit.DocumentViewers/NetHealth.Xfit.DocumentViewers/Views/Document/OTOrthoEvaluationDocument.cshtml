@@ -1,0 +1,60 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model OTOrthoEvaluationDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="container-fluid">
+    <!-- Complex Patient Care Needs Section -->
+    @if (Model.ComplexPatientCareNeedsSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_ComplexPatientCareNeeds.cshtml", Model.ComplexPatientCareNeedsSection);
+    }
+
+    <!-- Vitals/Pain Section -->
+    @if (Model.VitalsPainSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_VitalsPain.cshtml", Model.VitalsPainSection);
+    }
+
+    <!-- Functional Cognition and Communication Section -->
+    @if (Model.FunctionalCognitionAndCommunicationSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_FunctionalCognitionAndCommunication.cshtml", Model.FunctionalCognitionAndCommunicationSection);
+    }
+
+    <!-- Activities of Daily Living Section -->
+    @if (Model.ActivitiesOfDailyLivingSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_ActivitiesOfDailyLiving.cshtml", Model.ActivitiesOfDailyLivingSection);
+    }
+
+    <!-- Current Functional Mobility Status Section -->
+    @if (Model.CurrentFunctionalMobilityStatusSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_CurrentFunctionalMobilityStatus.cshtml", Model.CurrentFunctionalMobilityStatusSection);
+    }
+
+    <!-- Activity/Treatment Tolerance Section -->
+    @if (Model.ActivityTreatmentToleranceSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_ActivityTreatmentTolerance.cshtml", Model.ActivityTreatmentToleranceSection);
+    }
+
+    <!-- Extremity Function Section -->
+    @if (Model.ExtremityFunctionSectionExists)
+    {
+        ViewData["DocumentType"] = "OT";
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_ExtremityFunction.cshtml", Model.ExtremityFunctionSection);
+    } 
+
+    <!-- Postural Control Section -->
+    @if (Model.PosturalControlSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_PosturalControl.cshtml", Model.PosturalControlSection);
+    }
+</div>

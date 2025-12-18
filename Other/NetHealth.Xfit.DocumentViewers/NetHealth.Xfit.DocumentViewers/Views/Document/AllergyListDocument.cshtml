@@ -1,0 +1,73 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model AllergyListDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row">
+  <div class="col">
+    <!-- Allergies Section -->
+    @if (Model.AllergyItems?.Any() == true)
+    {
+      <div class="row mb-4">
+        <div class="col-12">
+          <h5 class="mb-3 border-bottom">Allergies</h5>
+          
+          @{
+            var activeAllergies = Model.AllergyItems.Where(a => a.Active == true).ToList();
+            var inactiveAllergies = Model.AllergyItems.Where(a => a.Active != true).ToList();
+          }
+          
+          @if (activeAllergies.Any())
+          {
+            <div class="pt-4">
+              <h6 class="mb-2 border-bottom">Active Allergies</h6>
+              @for (var i = 0; i < activeAllergies.Count; i++)
+              {
+                var allergy = activeAllergies[i];
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    @Html.DisplayFor(m => allergy.AllergyDescription)
+                    @Html.DisplayFor(m => allergy.Reaction)
+                  </div>
+                  <div class="col-md-6">
+                    @Html.DisplayFor(m => allergy.Severity)
+                    @Html.DisplayFor(m => allergy.ActiveDate)
+                  </div>
+                </div>
+              }
+            </div>
+          }
+          
+          @if (inactiveAllergies.Any())
+          {
+            <div class="pt-4">
+              <h6 class="mb-2 border-bottom">Inactive Allergies</h6>
+              @for (var i = 0; i < inactiveAllergies.Count; i++)
+              {
+                var allergy = inactiveAllergies[i];
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    @Html.DisplayFor(m => allergy.AllergyDescription)
+                    @Html.DisplayFor(m => allergy.Reaction)
+                  </div>
+                  <div class="col-md-6">
+                    @Html.DisplayFor(m => allergy.Severity)
+                    @Html.DisplayFor(m => allergy.ActiveDate)
+                    @Html.DisplayFor(m => allergy.InactiveDate)
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div> 

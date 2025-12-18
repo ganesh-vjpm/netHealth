@@ -1,0 +1,147 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model DischargeInfoDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="row">
+    @* Left Column - Discharge Details *@
+    <div class="col-md-6">
+        <h5 class="mb-3 border-bottom">Discharge Information Items</h5>
+        <div class="row mb-4">
+            <div class="col-12">
+                @Html.DisplayAs2ColumnFormat(m => m.DischargeCondition)
+                @Html.DisplayAs2ColumnFormat(m => m.AmbulatoryStatus)
+                @Html.DisplayAs2ColumnFormat(m => m.Destination)
+                @Html.DisplayAs2ColumnFormat(m => m.Transportation)
+                @Html.DisplayAs2ColumnFormat(m => m.DischargeAccompaniedBy)
+                @Html.DisplayAs2ColumnFormat(m => m.ScheduleFollowUp)
+                @Html.DisplayAs2ColumnFormat(m => m.ReceivedMedicationReport)
+
+                @if (Model.Properties.HasSetting(FacilitySettingsKeys.ClinicalSummary))
+                {
+                    @Html.DisplayAs2ColumnFormat(m => m.ClinicalSummaryDisplay)
+
+                    @* Clinical Summary Recipients *@
+                    @if (Model.ClinicalSummaryRecipients?.Count > 0)
+                    {
+                        <div class="pt-2">
+                            <table class="table table-sm mt-2">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 33%;">Form</th>
+                                        <th style="width: 33%;">Type</th>
+                                        <th style="width: 34%;">Recipient</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (var i = 0; i < Model.ClinicalSummaryRecipients.Count; i++)
+                                    {
+                                        var recipient = Model.ClinicalSummaryRecipients[i];
+                                        <tr>
+                                            <td>@recipient.DocumentForm</td>
+                                            <td>@recipient.RecipientType</td>
+                                            <td>@recipient.RecipientName</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    @* Right Column - Facility Notifications *@
+    <div class="col-md-6">
+        @* Facility Notification Section *@
+        <h5 class="mb-3 border-bottom">Facility Notification</h5>
+        <div class="row mb-4">
+            <div class="col-12">
+                @Html.DisplayAs2ColumnFormat(m => m.FacilityType)
+                @Html.DisplayAs2ColumnFormat(m => m.Telephoned)
+                @Html.DisplayAs2ColumnFormat(m => m.SpokeWith)
+                @Html.DisplayAs2ColumnFormat(m => m.OrdersFaxed)
+
+                @* Home Health Company - show based on FacilityTypeCode *@
+                @if (Model.ShouldShowHomeHealthCompany && Model.HomeHealth != null)
+                {
+                    <div class="pt-3">
+                        <strong><u>Home Health Company:</u></strong>
+                        <div>@Model.HomeHealthCompanyName</div>
+                        <div>@Model.HomeHealthAddressLine1</div>
+                        <div>@Model.HomeHealthAddressLine2</div>
+                        <div>@Model.HomeHealthCityStateZip</div>
+                        @if (!string.IsNullOrEmpty(Model.HomeHealthPhone))
+                        {
+                            <div><span class="font-weight-bold">Tel: </span>@Model.HomeHealthPhone</div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.HomeHealthFax))
+                        {
+                            <div><span class="font-weight-bold">Fax: </span>@Model.HomeHealthFax</div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.HomeHealthContactName))
+                        {
+                            <div><span class="font-weight-bold">Contact Name: </span>@Model.HomeHealthContactName</div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.HomeHealthContactPhone))
+                        {
+                            <div><span class="font-weight-bold">Contact Phone: </span>@Model.HomeHealthContactPhone</div>
+                        }
+                        @Html.DisplayFor(m => m.HomeHealthNurse)
+                    </div>
+                }
+            </div>
+        </div>
+
+        @* Additional Notification Section *@
+        @if (Model.ShouldShowAdditionalNotification)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h6 class="mb-2 font-weight-bold border-bottom">Additional Notification</h6>
+                    @Html.DisplayAs2ColumnFormat(m => m.AnFacilityType)
+                    @Html.DisplayAs2ColumnFormat(m => m.AnTelephoned)
+                    @Html.DisplayAs2ColumnFormat(m => m.AnSpokeWith)
+                    @Html.DisplayAs2ColumnFormat(m => m.AnOrdersFaxed)
+
+                    @* Additional Home Health Company - show based on AnFacilityTypeCode *@
+                    @if (Model.ShouldShowAnHomeHealthCompany && Model.HomeHealth != null)
+                    {
+                        <div class="pt-3">
+                            <strong><u>Home Health Company:</u></strong>
+                            <div>@Model.HomeHealthCompanyName</div>
+                            <div>@Model.HomeHealthAddressLine1</div>
+                            <div>@Model.HomeHealthAddressLine2</div>
+                            <div>@Model.HomeHealthCityStateZip</div>
+                            @if (!string.IsNullOrEmpty(Model.HomeHealthPhone))
+                            {
+                                <div><span class="font-weight-bold">Tel: </span>@Model.HomeHealthPhone</div>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.HomeHealthFax))
+                            {
+                                <div><span class="font-weight-bold">Fax: </span>@Model.HomeHealthFax</div>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.HomeHealthContactName))
+                            {
+                                <div><span class="font-weight-bold">Contact Name: </span>@Model.HomeHealthContactName</div>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.HomeHealthContactPhone))
+                            {
+                                <div><span class="font-weight-bold">Contact Phone: </span>@Model.HomeHealthContactPhone</div>
+                            }
+                            @Html.DisplayFor(m => m.HomeHealthNurse)
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div> 

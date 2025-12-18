@@ -1,0 +1,18 @@
+﻿@model  BaseDocumentModel
+
+<div class="my-3">
+    <div>
+        @if (Model.ShowSignatureHeader)
+        {
+            <h3 class="mb-3">Electronic Signature(s)</h3>
+        } 
+        <div>
+           <h4 class="mb-3 border-bottom">Electronic Signatures</h4>
+        </div>
+
+        @foreach (var signature in Model.Signatures)
+        {
+            await Html.RenderPartialAsync("_ElectronicSignature", signature, new ViewDataDictionary(ViewData) { { "ShowLicenseNumber", Model.ShowLicenseNumber } });
+        }
+    </div>
+</div>

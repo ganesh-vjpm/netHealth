@@ -1,0 +1,33 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model AurixEndOfStudyDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.Wound)
+     @Html.DisplayFor(m => m.IsSubjectCompleteStudy)
+     @Html.DisplayFor(m => m.IsSubjectWithdrewConsent)
+     @Html.DisplayFor(m => m.IsInvestigatorDecision)
+     @Html.DisplayFor(m => m.IsAdverseSeriousAdverseEvent)
+     @Html.DisplayFor(m => m.IsSubjectNotCompliant)
+     @Html.DisplayFor(m => m.IsDeath)
+     @Html.DisplayFor(m => m.IsOtherReason)
+     @Html.DisplayFor(m => m.OtherReasonForNotComepletedStudy)
+     @Html.DisplayFor(m => m.TEAE)
+     @Html.DisplayFor(m => m.TEAEDescription)
+     @Html.DisplayFor(m => m.TEAEStartDate)
+     @Html.DisplayFor(m => m.TEAEStopDate)
+     @Html.DisplayFor(m => m.TEAESerious)
+     @Html.DisplayFor(m => m.TEAEActionTaken)
+     @Html.DisplayFor(m => m.TEAEOutcome)
+     @Html.DisplayFor(m => m.TEAERelationship)
+     @Html.DisplayFor(m => m.PreliminaryOrderSent)
+     @Html.DisplayFor(m => m.AlreadySent)
+  </div>
+ </div> 

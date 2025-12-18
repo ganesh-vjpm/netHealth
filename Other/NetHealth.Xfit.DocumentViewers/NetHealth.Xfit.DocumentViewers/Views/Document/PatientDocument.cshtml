@@ -1,0 +1,268 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.Domain.Interfaces.Contracts
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure.Services
+@model PatientDocumentModel
+@inject IImageService imageService
+@inject IPatientService patientService
+@inject IPharmacyService pharmacyService
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="container-fluid p-0">
+    @* Patient Demographics Section *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Patient Demographics</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="mb-2 text-decoration-underline">Identification Information</h6>
+                    @Html.DisplayFor(m => m.PatientNumber)
+                    @if (Model.HasCurrentFacilitySetting(FacilitySettingsKeys.PatientCorporationNumber))
+                    {
+                        @Html.DisplayFor(m => m.CorporateNumber)
+                    }
+                    @Html.DisplayFor(m => m.Name)
+                    @Html.DisplayFor(m => m.PreviousName)
+                    @Html.DisplayFor(m => m.DateNameChanged)
+                    @Html.DisplayFor(m => m.PreferredName)
+                    @{
+                        var patientSsn = await patientService.GetPatientSSN(Model.Properties.DocumentID.Value);
+                        //add masking for ssn for first 5 digits
+                        if (!string.IsNullOrWhiteSpace(patientSsn) && patientSsn.Length == 9)
+                        {
+                            patientSsn = $"xxx-xx-{patientSsn.Substring(5, 4)}";
+                            @Html.DisplayValueWithLabelIfNotEmpty(m => patientSsn ?? "", "SSN")
+                        }
+                    }
+                    @Html.DisplayFor(m => m.DateOfBirth)
+                    @Html.DisplayFor(m => m.DateOfDeath)
+                    @Html.DisplayFor(m => m.CauseOfDeath)
+                    @Html.DisplayFor(m => m.GenderText)
+                    @Html.DisplayFor(m => m.EthnicityList)
+                    @Html.DisplayFor(m => m.SecondaryEthnicityList)
+                    @Html.DisplayFor(m => m.RaceList)
+                    @Html.DisplayFor(m => m.SecondaryRaceListDisplay)
+                    @Html.DisplayFor(m => m.Religion)
+                    @Html.DisplayFor(m => m.PreferredLanguage)
+                    @Html.DisplayFor(m => m.FatherFullName)
+                    @Html.DisplayFor(m => m.MotherMaidenName)
+                    @Html.DisplayFor(m => m.PreferredConfidentialCommunicationMethod)
+                    @Html.DisplayFor(m => m.TribalAffiliation)
+                    @Html.DisplayFor(m => m.Occupation)
+                    @Html.DisplayFor(m => m.OccupationIndustry)
+                    <div>
+                        <h6 class="mb-2 text-decoration-underline">Contact Information</h6>
+                        @Html.FormatAddress(Model.Address)
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.Address.County ?? "", "Primary County")
+                        @Html.FormatAddress(Model.SecondaryAddress, "Secondary Address")
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.SecondaryAddress.County ?? "", "Secondary County")
+                        @Html.FormatAddress(Model.PreviousAddress, "Previous Address")
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.PreviousAddress.County ?? "", "Previous County")
+                        @Html.FormatPhoneNumber(Model.PhoneNumber, "Phone")
+                        @Html.FormatPhoneNumber(Model.SecondaryPhoneNumber, "Secondary Phone")
+                        @Html.FormatPhoneNumber(Model.FaxNumber, "Fax Number")
+                        @Html.DisplayFor(m => m.EmailAddress)
+                        @if (Model.NoPatientEmailAddress)
+                        {
+                            @Html.DisplayNameFor(m => m.NoPatientEmailAddress)
+                        }
+                        @Html.DisplayFor(m => m.CareCenter)
+                        @Html.DisplayFor(m => m.Unit)
+                        @if (Model.HasCurrentFacilitySetting(FacilitySettingsKeys.PCC_INTEGRATION))
+                        {
+                            @Html.DisplayFor(m => m.Room)
+                            @Html.DisplayFor(m => m.Bed)
+                        }
+                        @Html.DisplayFor(m => m.HowHeard)
+                        @Html.DisplayFor(m => m.NewToHospital)
+                    </div>
+
+                </div>
+                <div class="col-md-6">
+                    @* photo image*@
+                    @if (!string.IsNullOrEmpty(Model.PhotoFileExtension))
+                    {
+                        var patientImageUrl = await imageService.GetDocumentImage(Model.Properties.FacilityID, Model.PhotoType, $"{Model.Properties.Patient.ID.Value}.{Model.PhotoFileExtension}");
+                        <div class="text-center" style="padding:50px;">
+                            <img src="@(patientImageUrl)" alt="Patient Photo" class="img-fluid rounded border" style="border-width:0px;width: 210px;" />
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Care Providers and Instructions Section *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Care Providers and Instructions</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.DisplayValueWithLabelIfNotEmpty(m => m.WoundCarePhysician.FormalName ?? "", "Wound Care Physician")
+                    @Html.DisplayValueWithLabelIfNotEmpty(m => m.ReferringPhysician.FormalName ?? "", "Referring Physician")
+                    @Html.DisplayValueWithLabelIfNotEmpty(m => m.PrimaryCarePhysician.FormalName ?? "", "Primary Care Physician")
+                    @Html.DisplayValueWithLabelIfNotEmpty(m => m.IPA ?? "", "IPA")
+                    @Html.DisplayValueWithLabelIfNotEmpty(m => m.MSO ?? "", "MSO")
+                    @if (Model.HasCurrentFacilitySetting(FacilitySettingsKeys.PrimaryPayer))
+                    {
+                        if (Model.PrimaryPayerCode.HasValue)
+                        {
+                            <div class="row">
+                         
+                                <div class="col-9">
+                                    <span class="fw-bold"> Primary Payer:</span>
+                                    @if (!string.IsNullOrWhiteSpace(Model.PrimaryPayerOtherText))
+                                    {
+                                        @Model.PrimaryPayerOtherText
+                                    }
+                                    else
+                                    {
+                                        var payer = await patientService.GetPrimaryPayer(Model.PrimaryPayerCode);
+                                        <span>@payer</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    @Html.DisplayValueWithLabelIfNotEmpty(m => m.CaseManager.FormalName ?? "", "Case Manager")
+                    @if (Model.HasCurrentFacilitySetting(FacilitySettingsKeys.WTNClient))
+                    {
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.PatientCareCoordinator.FormalName ?? "", "Patient Care Coordinator")
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.CallCenterStaff.FormalName ?? "", "Call Center Staff")
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.ExternalCaseManager.FormalName ?? "", "External Case Manager")
+                        @Html.DisplayFor(m => m.ClinicName)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.PharmacyNCPDPID) || Model.PharmacyID.HasValue || !string.IsNullOrWhiteSpace(Model.PharmacyName))
+                    {
+                        var pharmacyModel = new PharmacyModel();
+                        if (!string.IsNullOrWhiteSpace(Model.PharmacyNCPDPID))
+                        {
+                            pharmacyModel = await pharmacyService.GetPharmacy(Model.PharmacyNCPDPID, Model.PharmacyID);
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <span class="fw-bold align-top">Pharmacy:</span>
+                                </div>
+                                <div class="col-sm-9">
+                                    @Html.DisplayValueOnly(m => pharmacyModel.Name)
+                                    @Html.FormatAddress(pharmacyModel.Address, "")
+                                    @Html.FormatPhoneNumber(pharmacyModel.Phone, "Tel")
+                                    @Html.FormatPhoneNumber(pharmacyModel.Fax, "Fax")
+                                </div>
+                            </div>
+                        }
+                        else if (!string.IsNullOrWhiteSpace(Model.PharmacyName))
+                        {
+                            @Html.DisplayValueWithLabelIfNotEmpty(m => Model.PharmacyName ?? "", "Pharmacy Name")
+                            @Html.FormatPhoneNumber(Model.PharmacyPhone, "Pharmacy Phone")
+                        }
+                    }
+
+                    @Html.DisplayFor(m => m.AdvancedDirectives)
+                    @Html.DisplayFor(m => m.AdvancedDirectivesMaterialsProvided)
+                    @Html.DisplayFor(m => m.DurablePowerOfAttorney)
+                    @Html.DisplayFor(m => m.PowerOfAttorneyName)
+                    @Html.DisplayFor(m => m.DoNotResuscitate)
+                    @Html.DisplayFor(m => m.LivingWill)
+                    @Html.DisplayFor(m => m.LivingWillProvidedToFacility)
+                    @if (Model.AuthorizedRepresentatives.Any())
+                    {
+                        <h6 class="mb-2 text-decoration-underline">Patient Portal Authorized Representatives</h6>
+                        foreach (var authRep in Model.AuthorizedRepresentatives)
+                        {
+                            <div>@($"{authRep.FirstName} {authRep.LastName}, {authRep.Relationship}")</div>
+                        }
+                    }
+                </div>
+                <div class="col-md-6">
+                    @if (Model.ShowEmergencyContactSection)
+                    {
+                        <h6 class="mb-2 text-decoration-underline">Family/Emergency Contact Information</h6>
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.EmergencyContact.FormalName ?? "", "Contact")
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.EmergencyContactRelationship ?? "", "Contact Relationship")
+                        if (Model.EmergencyContactGuardian)
+                        {
+                            <div class="row">
+                                <div class="col-6" style="padding-right:0 !important;">
+                                    <span class="fw-bold">Patient Guardian?</span> @Html.DisplayYesNoText(m => m.EmergencyContactGuardian)
+                                </div>
+                            </div>
+                        }
+                        if (Model.EmergencyContactGuardian)
+                        {
+                            <div class="row">
+                                <div class="col-6" style="padding-right:0 !important;">
+                                    <span class="fw-bold">Patient Guardian Ad Litem?</span> @Html.DisplayYesNoText(m => m.EmergencyContactGuardianAdLitem)
+                                </div>
+                            </div>
+                        }
+                        @Html.FormatAddress(Model.EmergencyContactAddress)
+                    }
+
+                    @if (Model.ShowCareGiverSection)
+                    {
+                        <h6 class="mb-2 text-decoration-underline">Caregiver Information</h6>
+                        @Html.DisplayValueWithLabelIfNotEmpty(m => m.CareGiver.FormalName ?? "", "Name")
+                        @Html.FormatPhoneNumber(Model.CareGiver.PhoneNumber, "Caregiver Phone")
+                    }
+
+                    @if (Model.ShowHomeHealthSection)
+                    {
+                        <h6 class="mb-2 text-decoration-underline">Home Health</h6>
+                        @if (Model.HomeHealthID.HasValue)
+                        {
+                            var homeHealth = await patientService.GetHomeHealthCompany(Model.HomeHealthID.Value);
+                            if (homeHealth != null)
+                            {
+                                <div class="row">
+                                    <div class="col-sm-5">
+                                        <span class="fw-bold align-top">Home Health Company:</span>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        @Html.DisplayValueOnly(m => homeHealth.Name)
+                                        @Html.FormatAddress(homeHealth.Address, "")
+                                        @Html.FormatPhoneNumber(homeHealth.Phone, "")
+                                    </div>
+                                </div>
+                            }
+                            @Html.DisplayFor(m => m.HomeHealthNurse)
+                        }
+                        else if (!string.IsNullOrWhiteSpace(Model.HomeHealthCompany))
+                        {
+                            <span class="fw-bold align-top">>Home Health Information:</span>
+                            @Html.DisplayValueOnly(m => m.HomeHealthCompany)
+                            @Html.DisplayValueOnly(m => m.HomeHealthNurse)
+                            @Html.DisplayValueOnly(m => m.HomeHealthPhoneNumber.FormattedNumber)
+                            @Html.DisplayValueOnly(m => m.HomeHealthFaxNumber.FormattedNumber)
+                        }
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.DMEVendorName))
+                    {
+                        <div id="divDmeInformation">
+                            <h6 class="mb-2">Durable Medical Equipment Information</h6>
+                            @Html.DisplayFor(m => m.DMEVendorName)
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    @* Additional Documentation Section *@
+    @if (Model.ShowAdditionalInformationSection)
+    {
+        <div>
+            <h5 class="border-bottom">Additional Documentation</h5>
+            @Html.DisplayAs2ColumnFormat(m => m.HospitalizationsInPastYear)
+            @Html.DisplayAs2ColumnFormat(m => m.WoundRelatedHospitalizationsInPastYear)
+            @Html.DisplayAs2ColumnFormat(m => m.MonthsHomeHealthHasBeenUsed)
+            @Html.DisplayAs2ColumnFormat(m => m.VisitsPerMonth)
+            @Html.DisplayAs2ColumnFormat(m => m.RiskAssessmentPerformed)
+        </div>
+    }
+</div>

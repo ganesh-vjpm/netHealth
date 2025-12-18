@@ -1,0 +1,38 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model PhysicalTherapyTreatmentNoteDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="row">
+    <div class="col-12">
+        <h5 class="mb-3 border-bottom">@(Model.Properties?.Title ?? "Physical Therapy Treatment Note") Items</h5>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        @Html.DisplayForWithPrintAllQuestions(m => m.TreatmentModalityName)
+        @Html.DisplayForWithPrintAllQuestions(m => m.FormattedStartTime)
+        @Html.DisplayForWithPrintAllQuestions(m => m.FormattedStopTime)
+    </div>
+</div>
+
+@if (Model.ShowExerciseDetails.HasValue && Model.ShowExerciseDetails.Value)
+{
+    <div class="row">
+        <div class="col-md-6">
+            @Html.DisplayForWithPrintAllQuestions(m => m.Exercise)
+            @Html.DisplayForWithPrintAllQuestions(m => m.Location)
+            @Html.DisplayForWithPrintAllQuestions(m => m.Set)
+            @Html.DisplayForWithPrintAllQuestions(m => m.Reps)
+            @Html.DisplayForWithPrintAllQuestions(m => m.Weight)
+        </div>
+    </div>
+} 

@@ -1,0 +1,569 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model ClinicalSwallowEvalDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="row">
+    <div class="col">
+        @* Complex Patient Care Needs Section *@
+        @if (Model.HasComplexPatientCareNeedsData)
+        {
+            <div class="row">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">Complex Patient Care Needs</h5>
+                </div>
+            </div>
+            @Html.DisplayAs2ColumnFormat(m => m.Present)
+            @Html.DisplayAs2ColumnFormat(m => m.Nutrition, Model.NutritionOther)
+            
+            @* Vent Settings Sub-section *@
+            @if (Model.HasVentSettingsData)
+            {
+                <div class="row mt-3">
+                    <div class="col">
+                        <h6 class="mb-2">Vent Settings</h6>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-1"></div>
+                    <div class="col-11">
+                        @Html.DisplayAs2ColumnFormat(m => m.TidalVolume)
+                        @Html.DisplayAs2ColumnFormat(m => m.FiO2)
+                        @Html.DisplayAs2ColumnFormat(m => m.Peep)
+                        @Html.DisplayAs2ColumnFormat(m => m.Rr)
+                    </div>
+                </div>
+            }
+            
+            @Html.DisplayAs2ColumnFormat(m => m.VapothermSettings)
+            @Html.DisplayAs2ColumnFormat(m => m.NumberOfChestTubes)
+            @Html.DisplayAs2ColumnFormat(m => m.DrainsLocation)
+            @Html.DisplayAs2ColumnFormat(m => m.WoundVacLocation)
+            @Html.DisplayCommentAs2Column(m => m.ComplexPatientCareNeedsComments)
+        }
+
+        @* Vitals/Pain Section *@
+        @if (Model.HasVitalsPainData)
+        {
+            <div class="pt-4">
+                <div class="row">
+                    <div class="col">
+                        <h5 class="mb-3 border-bottom">Vitals/Pain</h5>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Pre-Treatment</th>
+                                    <th colspan="2">During Treatment</th>
+                                    <th colspan="2">Post-Treatment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.HasPositionRow)
+                                {
+                                    <tr>
+                                        @if (Model.HasPreTreatmentPosition)
+                                        {
+                                            <td class="fw-bold">Position</td>
+                                            <td>@Html.DisplayOptionListAnswers(Model.PreTreatmentPosition)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasDuringTreatmentPosition)
+                                        {
+                                            <td class="fw-bold">Position</td>
+                                            <td>@Html.DisplayOptionListAnswers(Model.DuringTreatmentPosition)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasPostTreatmentPosition)
+                                        {
+                                            <td class="fw-bold">Position</td>
+                                            <td>@Html.DisplayOptionListAnswers(Model.PostTreatmentPosition)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                    </tr>
+                                }
+                                @if (Model.HasBPRow)
+                                {
+                                    <tr>
+                                        @if (Model.HasPreTreatmentBP)
+                                        {
+                                            <td class="fw-bold">BP</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PreTreatmentBPPosition)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasDuringTreatmentBP)
+                                        {
+                                            <td class="fw-bold">BP</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.DuringTreatmentBPPosition)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasPostTreatmentBP)
+                                        {
+                                            <td class="fw-bold">BP</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PostTreatmentBPPosition)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                    </tr>
+                                }
+                                @if (Model.HasHRRow)
+                                {
+                                    <tr>
+                                        @if (Model.HasPreTreatmentHR)
+                                        {
+                                            <td class="fw-bold">HR</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PreTreatmentHr)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasDuringTreatmentHR)
+                                        {
+                                            <td class="fw-bold">HR</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.DuringTreatmentHr)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasPostTreatmentHR)
+                                        {
+                                            <td class="fw-bold">HR</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PostTreatmentHr)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                    </tr>
+                                }
+                                @if (Model.HasRRRow)
+                                {
+                                    <tr>
+                                        @if (Model.HasPreTreatmentRR)
+                                        {
+                                            <td class="fw-bold">RR</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PreTreatmentRr)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasDuringTreatmentRR)
+                                        {
+                                            <td class="fw-bold">RR</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.DuringTreatmentRr)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasPostTreatmentRR)
+                                        {
+                                            <td class="fw-bold">RR</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PostTreatmentRr)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                    </tr>
+                                }
+                                @if (Model.HasO2SatRow)
+                                {
+                                    <tr>
+                                        @if (Model.HasPreTreatmentO2Sat)
+                                        {
+                                            <td class="fw-bold">O2 Sat</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PreTreatmentO2Sat)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasDuringTreatmentO2Sat)
+                                        {
+                                            <td class="fw-bold">O2 Sat</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.DuringTreatmentO2Sat)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasPostTreatmentO2Sat)
+                                        {
+                                            <td class="fw-bold">O2 Sat</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PostTreatmentO2Sat)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                    </tr>
+                                }
+                                @if (Model.HasSupplementalO2Row)
+                                {
+                                    <tr>
+                                        @if (Model.HasPreTreatmentSupplementalO2)
+                                        {
+                                            <td class="fw-bold">Supplemental O2</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PreTreatmentSupplementalO2)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasDuringTreatmentSupplementalO2)
+                                        {
+                                            <td class="fw-bold">Supplemental O2</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.DuringTreatmentSupplementalO2)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasPostTreatmentSupplementalO2)
+                                        {
+                                            <td class="fw-bold">Supplemental O2</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PostTreatmentSupplementalO2)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                    </tr>
+                                }
+                                @if (Model.HasLitersO2Row)
+                                {
+                                    <tr>
+                                        @if (Model.HasPreTreatmentLitersO2)
+                                        {
+                                            <td class="fw-bold">Liters O2</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PreTreatmentLitersO2)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasDuringTreatmentLitersO2)
+                                        {
+                                            <td class="fw-bold">Liters O2</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.DuringTreatmentLitersO2)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasPostTreatmentLitersO2)
+                                        {
+                                            <td class="fw-bold">Liters O2</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PostTreatmentLitersO2)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                    </tr>
+                                }
+                                @if (Model.HasPainRow)
+                                {
+                                    <tr>
+                                        @if (Model.HasPreTreatmentPain)
+                                        {
+                                            <td class="fw-bold">Pain</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PreTreatmentPain)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasDuringTreatmentPain)
+                                        {
+                                            <td class="fw-bold">Pain</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.DuringTreatmentPain)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                        @if (Model.HasPostTreatmentPain)
+                                        {
+                                            <td class="fw-bold">Pain</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PostTreatmentPain)</td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                            <td></td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @Html.DisplayCommentAs2Column(m => m.VitalsPainComments)
+            </div>
+        }
+
+        @* Functional Cognition and Communication Section *@
+        @if (Model.HasFunctionalCognitionData)
+        {
+            <div class="pt-4">
+                <div class="row">
+                    <div class="col">
+                        <h5 class="mb-3 border-bottom">Mental Status and Communication</h5>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        @Html.DisplayAs2ColumnFormat(m => m.CognitiveCommunicationWFL)
+                        @Html.DisplayAs2ColumnFormat(m => m.MentalStatus)
+                        @Html.DisplayAs2ColumnFormat(m => m.Engagement)
+                        @Html.DisplayAs2ColumnFormat(m => m.Communication)
+                    </div>
+                </div>
+                @Html.DisplayCommentAs2Column(m => m.FunctionalCognitionAndCommunicationComments)
+            </div>
+        }
+
+        @* Oral Mechanical Exam Section *@
+        @if (Model.HasOralMechanicalExamData)
+        {
+            <div class="pt-4">
+                <div class="row">
+                    <div class="col">
+                        <h5 class="mb-3 border-bottom">Oral Mechanical Exam</h5>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        @Html.DisplayAs2ColumnFormat(m => m.OralExamUnRemarkable)
+                        @Html.DisplayAs2ColumnFormat(m => m.FacialSymmetry)
+                        @Html.DisplayAs2ColumnFormat(m => m.LabialIntact)
+                        @Html.DisplayAs2ColumnFormat(m => m.LabialRom)
+                        @Html.DisplayAs2ColumnFormat(m => m.LabialStrength)
+                        @Html.DisplayAs2ColumnFormat(m => m.LabialCoordination)
+                        @Html.DisplayAs2ColumnFormat(m => m.NaturalDentitionIntact)
+                        @Html.DisplayAs2ColumnFormat(m => m.NaturalDentition)
+                        @Html.DisplayAs2ColumnFormat(m => m.LingualIntact)
+                        @Html.DisplayAs2ColumnFormat(m => m.LingualRom)
+                        @Html.DisplayAs2ColumnFormat(m => m.LingualStrength)
+                        @Html.DisplayAs2ColumnFormat(m => m.LingualCoordination)
+                        @Html.DisplayAs2ColumnFormat(m => m.VelarIntact)
+                        @Html.DisplayAs2ColumnFormat(m => m.VelarElevation)
+                        @Html.DisplayAs2ColumnFormat(m => m.VocalWFL)
+                        @Html.DisplayAs2ColumnFormat(m => m.VocalQuality)
+                    </div>
+                </div>
+                @Html.DisplayCommentAs2Column(m => m.OralMechComments)
+            </div>
+        }
+
+        @* PO Trials Section *@
+        @if (Model.HasPOTrialsData)
+        {
+            <div class="pt-4">
+                <div class="row">
+                    <div class="col">
+                        <h5 class="mb-3 border-bottom">PO Trials</h5>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        @Html.DisplayAs2ColumnFormat(m => m.Position)
+                    </div>
+                </div>
+                
+                @* Solid Consistencies *@
+                @Html.DisplayAs2ColumnFormat(m => m.SolidConsistenciesPresented)
+                @if (Model.SolidConsistenciesPresented == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Consistency Presented</th>
+                                        <th>Presented By</th>
+                                        <th>Method of Presentation</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.HasRegularRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">Regular</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.RegularPresentedBy, Model.RegularPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.RegularMethod, Model.RegularMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.RegularAmount)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.HasSoftRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">Soft & Bite Sized/<br/>Mechanical Soft</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.SoftPresentedBy, Model.SoftPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.SoftMethod, Model.SoftMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.SoftAmount)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.HasGroundRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">Ground</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.GroundPresentedBy, Model.GroundPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.GroundMethod, Model.GroundMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.GroundAmount)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.HasPureeRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">Puree</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.PureePresentedBy, Model.PureePresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.PureeMethod, Model.PureeMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.PureeAmount)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.HasOtherSolidRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">@Html.DisplayValueOnlySpan(m => m.OtherSolidConsistency)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.OtherPresentedBy, Model.OtherPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.OtherMethod, Model.OtherMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.OtherAmount)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+
+                @* Liquid Consistencies *@
+                @Html.DisplayAs2ColumnFormat(m => m.LiquidConsistenciesPresented)
+                @if (Model.LiquidConsistenciesPresented == true)
+                {
+                    <div class="row mt-3">
+                        <div class="col">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Consistency Presented</th>
+                                        <th>Presented By</th>
+                                        <th>Method of Presentation</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.HasIceChipsRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">Ice Chips</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.IceChipsPresentedBy, Model.IceChipsPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.IceChipsMethod, Model.IceChipsMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.IceChipsAmount)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.HasThinRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">Thin</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.ThinPresentedBy, Model.ThinPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.ThinMethod, Model.ThinMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.ThinAmount)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.HasMildThickRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">Mildly Thick/Nectar Thick</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.MildThickPresentedBy, Model.MildThickPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.MildThickMethod, Model.MildThickMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.MildThickAmount)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.HasModerateThickRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">Moderately Thick/Honey Thick</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.ModerateThickPresentedBy, Model.ModerateThickPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.ModerateThickMethod, Model.ModerateThickMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.ModerateThickAmount)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.HasOtherLiquidRow)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">@Html.DisplayValueOnlySpan(m => m.OtherLiquidConsistency)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.OtherLiquidPresentedBy, Model.OtherLiquidPresentedByOther)</td>
+                                            <td>@Html.GetOtherValueOnly(m => m.OtherLiquidMethod, Model.OtherLiquidMethodOther)</td>
+                                            <td>@Html.DisplayValueOnlySpan(m => m.OtherLiquidAmount)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+
+                @Html.DisplayCommentAs2Column(m => m.PoTrialComments)
+            </div>
+        }
+    </div>
+</div> 

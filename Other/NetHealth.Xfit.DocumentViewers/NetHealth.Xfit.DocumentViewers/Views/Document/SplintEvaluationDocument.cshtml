@@ -1,0 +1,77 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model SplintEvaluationDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row">
+    <div class="col">
+        @if(Model.IsOneTimeVisit.HasValue && Model.IsOneTimeVisit.Value)
+        {
+            <strong>One time Splint Evaluation</strong>
+        }
+        @Html.DisplayFor(m => m.Comments)
+        
+        @* Splints Section *@
+        @if (Model.Splints?.Count > 0)
+        {
+            <div class="pt-4">
+                <div class="row">
+                    <div class="col">
+                        <h5 class="mb-3 border-bottom">Splints</h5>
+                    </div>
+                </div>
+                
+                @for (var i = 0; i < Model.Splints.Count; i++)
+                {
+                    var splint = Model.Splints[i];
+                    
+                    <div class="mb-4">
+                        @* Splint Name and Basic Info - Legacy Format *@
+                        <div class="row">
+                            <div class="col">
+                                <div class="pb-1">
+                                    @if (!string.IsNullOrWhiteSpace(splint.SplintHeaderDisplay))
+                                    {
+                                        <strong>@Html.DisplayValueOnlySpan(splint.Name):</strong> <span>@Html.DisplayValueOnlySpan(splint.SplintHeaderDisplay)</span>
+                                    }
+                                    else
+                                    {
+                                        <strong>@Html.DisplayValueOnlySpan(splint.Name)</strong>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        @* Splint Properties using DisplayFor *@
+                        <div class="row">
+                            <div class="col">
+                                @Html.DisplayFor(m => splint.MaterialsDisplay)
+                                @Html.DisplayFor(m => splint.ReasonsDisplay)
+                                @Html.DisplayFor(m => splint.WearScheduleDisplay)
+                                @Html.DisplayFor(m => splint.CompliantNonCompliantDisplay)
+                                @Html.DisplayFor(m => splint.Modifications)
+                                @Html.DisplayFor(m => splint.DiscontinueDisplay)
+                                
+                                @* Comments with special label *@
+                                @if (!string.IsNullOrWhiteSpace(splint.Comments))
+                                {
+                                    <strong>@Html.DisplayValueOnlySpan(splint.CommentsLabelDisplay):</strong>
+                                    <div class="pb-1">
+                                        @Html.DisplayValueOnlySpan(Formatting.Sanitize(Formatting.ReplaceLineBreaksForHTML(splint.Comments)))
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div> 

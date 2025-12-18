@@ -1,0 +1,606 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model OralMotorExamDocumentModel
+
+@{ 
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+} 
+
+@if (Model.HasAnyData)
+{
+    <div class="container-fluid">
+        @if (Model.CursoryEvaluationAdequate)
+        {
+            <div class="row mb-3">
+                <div class="col-12">
+                    <p>Cursory evaluation of the oral-peripheral mechanism revealed structures and functions adequate to support speech and swallowing.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            @if (!string.IsNullOrWhiteSpace(Model.UnremarkableAreasFormatted))
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <strong>@Model.UnremarkableAreasFormatted</strong>
+                    </div>
+                </div>
+            }
+
+            @if (Model.HasArticulationData)
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h4 class="mb-3">Articulation</h4>
+
+                        @if (Model.HasFacialData)
+                        {
+                            <h5 class="mb-3">Facial</h5>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    @if (Model.HasFacialSymmetryAtRest)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.FacialSymmetryAtRest, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasFacialStrength)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.FacialStrength, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasFacialRangeOfMotion)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.FacialRangeOfMotion, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasFacialVoluntaryMovements)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.FacialVoluntaryMovements, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasFacialRapidAlternatingMovements)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.FacialRapidAlternatingMovements, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasFacialSensitivity)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.FacialSensitivity, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasFacialOralPraxis)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.FacialOralPraxis, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(Model.FacialComments))
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">@Html.DisplayFor(m => m.FacialComments, "Multiline")</div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.HasLabialData)
+                        {
+                            <h5 class="mb-3">Labial</h5>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    @if (Model.HasLabialSymmetryAtRest)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LabialSymmetryAtRest, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLabialStrength)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LabialStrength, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLabialRangeOfMotion)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LabialRangeOfMotion, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLabialVoluntaryMovements)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LabialVoluntaryMovements, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLabialRapidAlternatingMovements)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LabialRapidAlternatingMovements, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLabialSensitivity)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LabialSensitivity, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLabialOralPraxis)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LabialOralPraxis, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(Model.LabialComments))
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">@Html.DisplayFor(m => m.LabialComments, "Multiline")</div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.HasMandibularData)
+                        {
+                            <h5 class="mb-3">Mandibular</h5>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    @if (Model.HasMandibularSymmetryAtRest)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.MandibularSymmetryAtRest, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasMandibularStrength)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.MandibularStrength, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasMandibularRangeOfMotion)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.MandibularRangeOfMotion, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasMandibularVoluntaryMovements)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.MandibularVoluntaryMovements, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasMandibularRapidAlternatingMovements)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.MandibularRapidAlternatingMovements, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasMandibularSensitivity)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.MandibularSensitivity, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasMandibularOralPraxis)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.MandibularOralPraxis, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(Model.MandibularComments))
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">@Html.DisplayFor(m => m.MandibularComments, "Multiline")</div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.HasLingualData)
+                        {
+                            <h5 class="mb-3">Lingual</h5>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    @if (Model.HasLingualSymmetryAtRest)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LingualSymmetryAtRest, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLingualStrength)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LingualStrength, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLingualRangeOfMotion)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LingualRangeOfMotion, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLingualVoluntaryMovements)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LingualVoluntaryMovements, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLingualRapidAlternatingMovements)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LingualRapidAlternatingMovements, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLingualSensitivity)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LingualSensitivity, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (Model.HasLingualOralPraxis)
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">
+                                                @Html.DisplayFor(m => m.LingualOralPraxis, "OralMotorExamOptionModelList")
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(Model.LingualComments))
+                                    {
+                                        <div class="row mb-2">
+                                            <div class="col-md-12">@Html.DisplayFor(m => m.LingualComments, "Multiline")</div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (Model.HasDentitionData)
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h4 class="mb-3">Dentition</h4>
+                        @if (Model.HasDentition)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.Dentition, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.DentitionComments))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.DentitionComments, "Multiline")</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (Model.HasResonanceData)
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h4 class="mb-3">Resonance</h4>
+                        <h5 class="mb-3">Velopharyngeal</h5>
+                        @if (Model.HasResonanceObservations)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.ResonanceObservations, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (Model.HasResonanceStrength)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.ResonanceStrength, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (Model.HasResonanceRangeOfMotion)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.ResonanceRangeOfMotion, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (Model.HasResonanceAgility)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.ResonanceAgility, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.ResonanceComments))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.ResonanceComments, "Multiline")</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (Model.HasPhonationData)
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h4 class="mb-3">Phonation</h4>
+                        <h5 class="mb-3">Laryngeal</h5>
+                        @if (Model.HasPhonationObservations)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.PhonationObservations, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (Model.HasPhonationStrength)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.PhonationStrength, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (Model.HasPhonationRangeOfMotion)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.PhonationRangeOfMotion, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (Model.HasPhonationAgility)
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @Html.DisplayFor(m => m.PhonationAgility, "OralMotorExamOptionModelList")
+                                </div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.PhonationComments))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.PhonationComments, "Multiline")</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (Model.HasRespirationData)
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h4 class="mb-3">Respiration</h4>
+                        
+                        @if (!string.IsNullOrWhiteSpace(Model.HistoryOfRespirationProblems))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.HistoryOfRespirationProblems)</div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.CoughFormatted))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.CoughFormatted)</div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.VentilatorySupportFormatted))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.VentilatorySupportFormatted)</div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.TrachFormatted))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.TrachFormatted)</div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.SupplementalOxygenFormatted))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.SupplementalOxygenFormatted)</div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.SufficientToSupportAudibleSpeechFormatted))
+                        {
+                            <div class="row mb-2">
+                                <div class="col-md-12">@Html.DisplayFor(m => m.SufficientToSupportAudibleSpeechFormatted)</div>
+                            </div>
+                        }
+
+                        @if (Model.HasObservedBreathingData)
+                        {
+                            <h5 class="mb-3">Observed breathing patterns/context</h5>
+                            
+                            @if (Model.HasAbdominalData)
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <strong>Abdominal:</strong>
+                                        @if (!string.IsNullOrWhiteSpace(Model.AbdominalFormatted))
+                                        {
+                                            @Html.DisplayValueOnlySpan(Model.AbdominalFormatted)
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(Model.AbdominalComment))
+                                        {
+                                            @Html.DisplayValueOnly(m => m.AbdominalComment)
+                                        }
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.HasThoracicData)
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <strong>Thoracic:</strong>
+                                        @if (!string.IsNullOrWhiteSpace(Model.ThoracicFormatted))
+                                        {
+                                            @Html.DisplayValueOnlySpan(Model.ThoracicFormatted)
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(Model.ThoracicComment))
+                                        {
+                                            @Html.DisplayValueOnly(m => m.ThoracicComment)
+                                        }
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.HasClavicularData)
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <strong>Clavicular:</strong>
+                                        @if (!string.IsNullOrWhiteSpace(Model.ClavicularFormatted))
+                                        {
+                                            @Html.DisplayValueOnlySpan(Model.ClavicularFormatted)
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(Model.ClavicularComment))
+                                        {
+                                            @Html.DisplayValueOnly(m => m.ClavicularComment)
+                                        }
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.HasRespirationOtherData)
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">
+                                        <strong>@Model.RespirationOtherTextFormatted:</strong>
+                                        @if (!string.IsNullOrWhiteSpace(Model.RespirationOtherFormatted))
+                                        {
+                                            @Html.DisplayValueOnlySpan(Model.RespirationOtherFormatted)
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(Model.RespirationOtherComment))
+                                        {
+                                            @Html.DisplayValueOnly(m => m.RespirationOtherComment)
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+
+                        @if (Model.HasBreathingPatternsData)
+                        {
+                            @if (!string.IsNullOrWhiteSpace(Model.AtRestBreathesFormatted))
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">@Html.DisplayFor(m => m.AtRestBreathesFormatted)</div>
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.SpeaksOnResidualAirFormatted))
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">@Html.DisplayFor(m => m.SpeaksOnResidualAirFormatted)</div>
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.InspiratoryStridorFormatted))
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">@Html.DisplayFor(m => m.InspiratoryStridorFormatted)</div>
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.ExpiratoryStridorFormatted))
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">@Html.DisplayFor(m => m.ExpiratoryStridorFormatted)</div>
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(Model.ShortPhrasingFormatted))
+                            {
+                                <div class="row mb-2">
+                                    <div class="col-md-12">@Html.DisplayFor(m => m.ShortPhrasingFormatted)</div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.OralMotorExamComments))
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        @Html.DisplayFor(m => m.OralMotorExamComments, "Multiline")
+                    </div>
+                </div>
+            }
+        }
+    </div>
+} 

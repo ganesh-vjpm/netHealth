@@ -1,0 +1,32 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model CompressionBioHorizonOrderDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.PatientInfo)
+     @Html.DisplayFor(m => m.PrimaryInsurance)
+     @Html.DisplayFor(m => m.SecondaryInsurance)
+     @Html.DisplayFor(m => m.TertiaryInsurance)
+     @Html.DisplayFor(m => m.FacilityAndPhysicianInfo)
+     @Html.DisplayFor(m => m.HomeHealthAndPCPInfo)
+     @Html.DisplayFor(m => m.Order)
+     @Html.DisplayFor(m => m.MedicalNecessityDiagnosis)
+     @Html.DisplayFor(m => m.ConditionDocumentID)
+     @Html.DisplayFor(m => m.ICD9Codes)
+     @Html.DisplayFor(m => m.ICD10Codes)
+     @Html.DisplayFor(m => m.VendorName)
+     @Html.DisplayFor(m => m.RequiredFieldsMissing)
+     @Html.DisplayFor(m => m.PreliminaryOrderSent)
+     @Html.DisplayFor(m => m.AlreadySent)
+     @Html.DisplayFor(m => m.VendorID)
+     @Html.DisplayFor(m => m.UseOrderAndSignatureService)
+     @Html.DisplayFor(m => m.isDraft)
+  </div>
+ </div> 

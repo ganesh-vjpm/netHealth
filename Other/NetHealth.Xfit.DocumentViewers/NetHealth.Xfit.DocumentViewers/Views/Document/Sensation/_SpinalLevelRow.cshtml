@@ -1,0 +1,37 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model SpinalLevelData
+
+@{
+    var parentModel = ViewBag.ParentModel as SensationDocumentModel;
+}
+
+@if (parentModel.ShouldShowSpinalLevelRow(Model.Level))
+{
+    <tr>
+        <td class="text-center fw-bold">@Model.Level</td>
+        @if (parentModel.ShouldShowLightTouchColumn())
+        {
+            <td class="text-center">
+                @Html.Raw(parentModel.DisplaySpinalLevelValue(Model.LightTouchRight, Model.LightTouchLeft))
+            </td>
+        }
+        @if (parentModel.ShouldShowDeepPressureColumn())
+        {
+            <td class="text-center">
+                @Html.Raw(parentModel.DisplaySpinalLevelValue(Model.DeepPressureRight, Model.DeepPressureLeft))
+            </td>
+        }
+        @if (parentModel.ShouldShowPinPrickColumn())
+        {
+            <td class="text-center">
+                @Html.Raw(parentModel.DisplaySpinalLevelValue(Model.PinPrickRight, Model.PinPrickLeft))
+            </td>
+        }
+        @if (parentModel.ShouldShowTemperatureColumn())
+        {
+            <td class="text-center">
+                @Html.Raw(parentModel.DisplaySpinalLevelValue(Model.TemperatureRight, Model.TemperatureLeft))
+            </td>
+        }
+    </tr>
+}

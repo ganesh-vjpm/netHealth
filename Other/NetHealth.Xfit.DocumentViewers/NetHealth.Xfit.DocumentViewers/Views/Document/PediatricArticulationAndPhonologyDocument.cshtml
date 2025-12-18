@@ -1,0 +1,333 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model PediatricArticulationAndPhonologyDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+}
+<style>
+    .table-bordered,
+    .table-bordered th,
+    .table-bordered td {
+        border: 1px solid #333 !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col">
+        <!-- Articulation Section -->
+        @if(Model.ShouldShowArticulation)
+        {
+            <div class="pt-4">
+            <h5 class="mb-3 border-bottom">Articulation</h5>
+            
+            <!-- Formal Assessment -->
+            @if(!string.IsNullOrWhiteSpace(Model.FormalAssessmentDisplay))
+            {
+              <div class="mb-3">
+                  <strong>Formal Assessment</strong>
+                  <div class="mt-1">
+                      The @Html.DisplayValueOnlySpan(Model.FormalAssessmentDisplay) was administered to assess articulation of all English phonemes and determine the presence or absence of an underlying phonological disorder.
+                  </div>
+              </div>
+            }
+
+            <!-- Score Summary Table -->
+            @if (Model.ShouldShowScoreSummary)
+            {
+                <div class="mb-3">
+                    <h6 class="font-weight-bold mb-2">Score Summary</h6>
+                    <table class="table table-bordered" style="width: 50%;">
+                        @if (!string.IsNullOrWhiteSpace(Model.rawScore))
+                        {
+                            <tr>
+                                <td class="font-weight-bold">Raw Score</td>
+                                <td>@Html.DisplayValueOnlySpan(Model.rawScore)</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.standardScore))
+                        {
+                            <tr>
+                                <td class="font-weight-bold">Standard Score</td>
+                                <td>@Html.DisplayValueOnlySpan(Model.standardScore)</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.ssConfidenceLevel))
+                        {
+                            <tr>
+                                <td class="font-weight-bold">SS Confidence Level (95% Level)</td>
+                                <td>@Html.DisplayValueOnlySpan(Model.ssConfidenceLevel)</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Percentile))
+                        {
+                            <tr>
+                                <td class="font-weight-bold">Percentile</td>
+                                <td>@Html.DisplayValueOnlySpan(Model.Percentile)</td>
+                            </tr>
+                        }
+                    </table>
+                </div>
+            }
+        </div>
+        }
+
+        @if(Model.ShouldShowErrorAnalysis)
+        {
+            <!-- Error Analysis Section -->
+            <div class="pt-4">
+                <h5 class="mb-3 border-bottom">Error Analysis</h5>
+            
+                <!-- Developmentally Appropriate Error Patterns -->
+                @if (Model.ShouldShowDevelopmentallyAppropriatePatterns)
+                {
+                    @if (Model.DevelopmentallyAppropriatePatterns?.Any() == true)
+                    {
+                        <div class="mb-4">
+                            <h6 class="font-weight-bold mb-2">Developmentally Appropriate Error Patterns</h6>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Word Position</th>
+                                        <th>Production Error</th>
+                                        <th>Target Word</th>
+                                        <th>Expected Age of Acquisition</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var pattern in Model.DevelopmentallyAppropriatePatterns)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @if (Model.ShouldDisplayDevelopmentallyAppropriatePosition(pattern.WordPosition))
+                                                {
+                                                    @Html.DisplayValueOnlySpan(pattern.WordPosition)
+                                                }
+                                            </td>
+                                            <td>@Html.DisplayValueOnlySpan(pattern.ProductionError)</td>
+                                            <td>@Html.DisplayValueOnlySpan(pattern.TargetWord)</td>
+                                            <td>@Html.DisplayValueOnlySpan(pattern.ExpectedAgeDisplay)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                
+                    <div class="mb-3">
+                        @Html.DisplayFor(m => m.DevelopmentallyAppropriateComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Dialectically Appropriate Articulation Patterns -->
+                @if (Model.ShouldShowDialecticallyAppropriatePatterns)
+                {
+                    @if (Model.DialecticallyAppropriatePatterns?.Any() == true)
+                    {
+                        <div class="mb-4">
+                            <h6 class="font-weight-bold mb-2">Dialectically Appropriate Articulation Patterns</h6>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Word Position</th>
+                                        <th>Production Pattern</th>
+                                        <th>Target Word</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var pattern in Model.DialecticallyAppropriatePatterns)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @if (Model.ShouldDisplayDialecticallyAppropriatePosition(pattern.WordPosition))
+                                                {
+                                                    @Html.DisplayValueOnlySpan(pattern.WordPosition)
+                                                }
+                                            </td>
+                                            <td>@Html.DisplayValueOnlySpan(pattern.ProductionPatternDisplay)</td>
+                                            <td>@Html.DisplayValueOnlySpan(pattern.TargetWord)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                
+                    <div class="mb-3">
+                        @Html.DisplayFor(m => m.DialecticallyAppropriateComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Developmentally Inappropriate Error Patterns -->
+                @if (Model.ShouldShowDevelopmentallyInappropriatePatterns)
+                {
+                    @if (Model.DevelopmentallyInappropriatePatterns?.Any() == true)
+                    {
+                        <div class="mb-4">
+                            <h6 class="font-weight-bold mb-2">Developmentally Inappropriate Error Patterns</h6>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Word Position</th>
+                                        <th>Production Error</th>
+                                        <th>Target Word</th>
+                                        <th>Expected Age of Acquisition</th>
+                                        <th>Stimulability</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var pattern in Model.DevelopmentallyInappropriatePatterns)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @if (Model.ShouldDisplayDevelopmentallyInappropriatePosition(pattern.WordPosition))
+                                                {
+                                                    @Html.DisplayValueOnlySpan(pattern.WordPosition)
+                                                }
+                                            </td>
+                                            <td>@Html.DisplayValueOnlySpan(pattern.ProductionError)</td>
+                                            <td>@Html.DisplayValueOnlySpan(pattern.TargetWord)</td>
+                                            <td>@Html.DisplayValueOnlySpan(pattern.ExpectedAgeDisplay)</td>
+                                            <td>@Html.DisplayYesNo(m => pattern.Stimulability)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                
+                    <div class="mb-3">
+                        @Html.DisplayFor(m => m.DevelopmentallyInappropriateComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Phonetic Inventory -->
+                @if (Model.ShouldShowPhoneticInventory)
+                {
+                    <div class="mb-4">
+                        <h6 class="font-weight-bold mb-2">Phonetic Inventory</h6>
+                        <table class="table table-bordered" style="width: 60%;">
+                            <thead>
+                                <tr>
+                                    <th>Word Position</th>
+                                    <th>Phoneme</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (!string.IsNullOrWhiteSpace(Model.PhoneticInventoryInitialPhoneme))
+                                {
+                                    <tr>
+                                        <td>Initial</td>
+                                        <td>@Html.DisplayValueOnlySpan(Model.PhoneticInventoryInitialPhoneme)</td>
+                                    </tr>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(Model.PhoneticInventoryMedialPhoneme))
+                                {
+                                    <tr>
+                                        <td>Medial</td>
+                                        <td>@Html.DisplayValueOnlySpan(Model.PhoneticInventoryMedialPhoneme)</td>
+                                    </tr>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(Model.PhoneticInventoryFinalPhoneme))
+                                {
+                                    <tr>
+                                        <td>Final</td>
+                                        <td>@Html.DisplayValueOnlySpan(Model.PhoneticInventoryFinalPhoneme)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                
+                    <div class="mb-3">
+                        @Html.DisplayFor(m => m.PhoneticInventoryComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Phonological Processes Present -->
+                @if (Model.ShouldShowPhonologicalProcesses)
+                {
+                    @if (Model.PhonologicalProcessesPresent?.Any() == true)
+                    {
+                        <div class="mb-4">
+                            <h6 class="font-weight-bold mb-2">Phonological Processes Present</h6>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Typical Phonological Processes Characteristic of Normal Speech Development Present</th>
+                                        <th>Phonological Process Persists Beyond Expected Age of Resolution</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var process in Model.PhonologicalProcessesPresent)
+                                    {
+                                        <tr>
+                                            <td>@Html.DisplayValueOnlySpan(process.TypicalPhonologiccalProcessesCharacteristic)</td>
+                                            <td>@Html.DisplayYesNo(m => process.PhonologicalProcessPersists)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        @Html.DisplayFor(m => m.PhonologicalProcessesComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Atypical Phonological Processes -->
+                @if (Model.ShouldShowAtypicalPhonologicalProcesses)
+                {
+                    <div class="mb-4">
+                        <h6 class="font-weight-bold mb-2">Atypical Phonological Processes Not Characteristic of Normal Speech Development Present</h6>
+                        <table class="table table-bordered" style="width: 75%;">
+                            @if (Model.DeletionOfInitialConsonants.HasValue)
+                            {
+                                <tr>
+                                    <td colspan="2">Deletion of Initial Consonants</td>
+                                    <td>@Html.DisplayYesNo(m => m.DeletionOfInitialConsonants)</td>
+                                </tr>
+                            }
+                            @if (Model.GlottalReplacement.HasValue)
+                            {
+                                <tr>
+                                    <td colspan="2">Glottal Replacement</td>
+                                    <td>@Html.DisplayYesNo(m => m.GlottalReplacement)</td>
+                                </tr>
+                            }
+                            @if (Model.BackingToVelars.HasValue)
+                            {
+                                <tr>
+                                    <td colspan="2">Backing (to Velars)</td>
+                                    <td>@Html.DisplayYesNo(m => m.BackingToVelars)</td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                }
+
+                <div class="mb-3">
+                    @Html.DisplayFor(m => m.PhonologicalProcessesComments, "Multiline")
+                </div>
+            </div>
+        }
+
+        <!-- Impact of/Compensations for Reduced Speech Intelligibility Section -->
+        @if (Model.ShouldShowImpactCompensations)
+        {
+            <div class="pt-4">
+                <h5 class="mb-3 border-bottom">Impact of/Compensations for Reduced Speech Intelligibility</h5>
+                
+                @Html.DisplayOptionListAnswersPerLine(Model.ImpactCompensationsReducedSpeechIntelligibility)
+                <div class="mt-3">
+                    @Html.DisplayFor(m => m.ImpactCompensationsReducedSpeechIntelligibilityComments, "Multiline")
+                </div>
+            </div>
+        }
+    </div>
+</div>

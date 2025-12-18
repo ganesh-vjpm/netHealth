@@ -1,0 +1,119 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model FallRiskAssessmentDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+  bool showAllQuestions = Model.HasCurrentFacilitySetting(FacilitySettingsKeys.PrintAllQuestions);
+} 
+
+<div class="row">
+    <div class="col">
+        @if (Model.UnableToPerformAssessment || showAllQuestions)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h5 class="mb-3 border-bottom">Unable to perform assessment</h5>
+                    <div class="fw-bold">Medical Reason(s) for not completing risk assessments:</div>
+                    @if (Model.PatientNotAmbulatory)
+                    {
+                        <div class="col">@Html.DisplayNameFor(m => m.PatientNotAmbulatory)</div>
+                    }
+                    @if (Model.BedRidden)
+                    {
+                        <div class="col">@Html.DisplayNameFor(m => m.BedRidden)</div>
+                    }
+                    @if (Model.Immobile)
+                    {
+                        <div class="col">@Html.DisplayNameFor(m => m.Immobile)</div>
+                    }
+                    @if (Model.ConfinedToChairOrWheelchair)
+                    {
+                        <div class="col">@Html.DisplayNameFor(m => m.ConfinedToChairOrWheelchair)</div>
+                    }
+                    @if (Model.DependentOnHelperPushingWheelchair)
+                    {
+                        <div class="col">@Html.DisplayNameFor(m => m.DependentOnHelperPushingWheelchair)</div>
+                    }
+                    @if (Model.IndependentOrMinimalHelpInWheelchair)
+                    {
+                        <div class="col">@Html.DisplayNameFor(m => m.IndependentOrMinimalHelpInWheelchair)</div>
+                    }
+                    @if (Model.OtherMedicalReason)
+                    {
+                        @Html.DisplayFor(m => m.OtherMedicalReasonText)
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.TwoOrMoreFalls.HasValue || showAllQuestions)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    @Html.DisplayFor(m => m.HistoryOfFallsStatus, "Multiline")
+                </div>
+            </div>
+
+            @if ((Model.TwoOrMoreFalls.HasValue && Model.TwoOrMoreFalls.Value) || showAllQuestions)
+            {
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="fw-bold">Contributing Factors:</div>
+                        @if (Model.PosturalBloodPressure)
+                        {
+                            <div class="col">@Html.DisplayNameFor(m => m.PosturalBloodPressure)</div>
+                        }
+                        @if (Model.Vision)
+                        {
+                            <div class="col">@Html.DisplayNameFor(m => m.Vision)</div>
+                        }
+                        @if (Model.HomeFallHazards)
+                        {
+                            <div class="col">@Html.DisplayNameFor(m => m.HomeFallHazards)</div>
+                        }
+                        @if (Model.Medications)
+                        {
+                            <div class="col">@Html.DisplayNameFor(m => m.Medications)</div>
+                        }
+                        @if (Model.Fear)
+                        {
+                            <div class="col">@Html.DisplayNameFor(m => m.Fear)</div>
+                        }
+                        @if (Model.MusculoskeletalOrBalanceDeficits)
+                        {
+                            <div class="col">@Html.DisplayNameFor(m => m.MusculoskeletalOrBalanceDeficits)</div>
+                        }
+                        @if (Model.OtherContributingFactors)
+                        {
+                            @Html.DisplayFor(m => m.OtherContributingFactorsText)
+                        }
+                    </div>
+                </div>
+            }
+        }
+
+        @if (Model.FallsPocDocumented.HasValue || showAllQuestions)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    @Html.DisplayFor(m => m.FallsPocStatus, "Multiline")
+                </div>
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.FallsPocComments))
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    @Html.DisplayFor(m => m.FallsPocComments, "Multiline")
+                </div>
+            </div>
+        }
+    
+    </div>
+</div> 

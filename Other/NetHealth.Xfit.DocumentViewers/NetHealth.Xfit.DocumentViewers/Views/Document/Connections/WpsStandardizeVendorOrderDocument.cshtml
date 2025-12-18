@@ -1,0 +1,28 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model WpsStandardizeVendorOrderDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.Patient)
+     @Html.DisplayFor(m => m.CompressionMeasurements)
+     @Html.DisplayFor(m => m.Facility)
+     @Html.DisplayFor(m => m.Physician)
+     @Html.DisplayFor(m => m.Clinician)
+     @Html.DisplayFor(m => m.Insurance)
+     @Html.DisplayFor(m => m.OrderInformation)
+     @Html.DisplayFor(m => m.ICD10Codes)
+     @Html.DisplayFor(m => m.OrderAttestations)
+     @Html.DisplayFor(m => m.IsDraft)
+     @Html.DisplayFor(m => m.StandardizedConnectionDocumentObj)
+     @Html.DisplayFor(m => m.VendorID)
+     @Html.DisplayFor(m => m.UseOrderAndSignatureService)
+     @Html.DisplayFor(m => m.isDraft)
+  </div>
+ </div> 

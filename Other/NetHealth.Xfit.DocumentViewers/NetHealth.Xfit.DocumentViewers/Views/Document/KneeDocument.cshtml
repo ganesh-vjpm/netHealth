@@ -1,0 +1,49 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.Domain.Models.Documents.Shared
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@model KneeDocumentModel
+
+@{ 
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+} 
+
+<style>
+    .borderTable td {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+</style>
+
+@* KNEE: OVERVIEW *@
+@if (Model.AssociatedJoints?.Count > 0 || !string.IsNullOrWhiteSpace(Model.ScreeningComments) || !string.IsNullOrWhiteSpace(Model.Observations) || !string.IsNullOrWhiteSpace(Model.Palpation))
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-12">
+                    @{
+                        var associatedJointsModel = new AssociatedJointsViewModel 
+                        { 
+                            AssociatedJoints = Model.AssociatedJoints, 
+                            JointDisplayName = "Knee", 
+                            ScreeningComments = Model.ScreeningComments, 
+                            Observations = Model.Observations,
+                            Palpation = Model.Palpation 
+                        };
+                    }
+                    <partial name="_AssociatedJoints" model="associatedJointsModel" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@* KNEE: RANGE OF MOTION *@
+<partial name="_RangeOfMotion" model="Model.RangeOfMotion" />
+
+@* KNEE: SPECIAL TESTS *@
+<partial name="_SpecialTests" model="Model.SpecialTests" />

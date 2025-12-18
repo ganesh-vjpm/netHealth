@@ -1,0 +1,272 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model VoiceHandicapIndexDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="container-fluid">
+    <!-- Scores and Ratings Section -->
+    @if (Model.HasScoresAndRatings)
+    {
+        <div class="row mt-3 mb-3">
+            <div class="col-12">
+                <h5 class="mb-2 border-bottom">Voice Handicap Index</h5>
+                <table class="table table-bordered w-50">
+                    <thead>
+                        <tr>
+                            <th style="width: 33%;">Subscale</th>
+                            <th style="width: 33%;">Score</th>
+                            <th style="width: 34%;">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Functional</strong></td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.ManualFunctionalScore)</td>
+                            <td>@Model.FormatRating(Model.FunctionalScoreRating)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Physical</strong></td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.ManualPhysicalScore)</td>
+                            <td>@Model.FormatRating(Model.PhysicalScoreRating)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Emotional</strong></td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.ManualEmotionalScore)</td>
+                            <td>@Model.FormatRating(Model.EmotionalScoreRating)</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td><strong>Total</strong></td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.ManualTotalScore)</td>
+                            <td>@Model.FormatRating(Model.TotalScoreRating)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <!-- Voice Handicap Index Questions Table -->
+    @if (Model.HasAnyItems)
+    {
+        <table class="table table-bordered w-75">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Subscale</th>
+                    <th style="width: 55%;">Statement</th>
+                    <th style="width: 30%;">Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                    <tr>
+                        <td>F1</td>
+                        <td>My voice makes it difficult for people to hear me.</td>
+                        <td>@Model.FormatAnswer(Model.F1)</td>
+                    </tr>
+                    <tr>
+                        <td>F3</td>
+                        <td>People have difficulty understanding me in a noisy room.</td>
+                        <td>@Model.FormatAnswer(Model.F3)</td>
+                    </tr>
+                    <tr>
+                        <td>F5</td>
+                        <td>My family has difficulty hearing me when I call them throughout the house.</td>
+                        <td>@Model.FormatAnswer(Model.F5)</td>
+                    </tr>
+                    <tr>
+                        <td>F6</td>
+                        <td>I use the phone less often than I would like.</td>
+                        <td>@Model.FormatAnswer(Model.F6)</td>
+                    </tr>
+                    <tr>
+                        <td>F8</td>
+                        <td>I tend to avoid groups of people because of my voice.</td>
+                        <td>@Model.FormatAnswer(Model.F8)</td>
+                    </tr>
+                    <tr>
+                        <td>F11</td>
+                        <td>@Model.GetF11QuestionText()</td>
+                        <td>@Model.FormatAnswer(Model.F11)</td>
+                    </tr>
+                    <tr>
+                        <td>F12</td>
+                        <td>People ask me to repeat myself when speaking face-to-face.</td>
+                        <td>@Model.FormatAnswer(Model.F12)</td>
+                    </tr>
+                    <tr>
+                        <td>F16</td>
+                        <td>My voice problems restrict my personal and social life.</td>
+                        <td>@Model.FormatAnswer(Model.F16)</td>
+                    </tr>
+                    <tr>
+                        <td>F19</td>
+                        <td>I feel left out of conversations because of my voice.</td>
+                        <td>@Model.FormatAnswer(Model.F19)</td>
+                    </tr>
+                    <tr>
+                        <td>F22</td>
+                        <td>My voice problem causes me to lose income.</td>
+                        <td>@Model.FormatAnswer(Model.F22)</td>
+                    </tr>
+                    <tr>
+                        <td>P2</td>
+                        <td>I run out of air when I talk.</td>
+                        <td>@Model.FormatAnswer(Model.P2)</td>
+                    </tr>
+                    <tr>
+                        <td>P4</td>
+                        <td>The sound of my voice varies throughout the day.</td>
+                        <td>@Model.FormatAnswer(Model.P4)</td>
+                    </tr>
+                    <tr>
+                        <td>P10</td>
+                        <td>People ask, 'What's wrong with your voice?'</td>
+                        <td>@Model.FormatAnswer(Model.P10)</td>
+                    </tr>
+                    <tr>
+                        <td>P13</td>
+                        <td>My voice sounds creaky and dry.</td>
+                        <td>@Model.FormatAnswer(Model.P13)</td>
+                    </tr>
+                    <tr>
+                        <td>P14</td>
+                        <td>I feel as though I have to strain to produce voice.</td>
+                        <td>@Model.FormatAnswer(Model.P14)</td>
+                    </tr>
+                    <tr>
+                        <td>P17</td>
+                        <td>The clarity of my voice is unpredictable.</td>
+                        <td>@Model.FormatAnswer(Model.P17)</td>
+                    </tr>
+                    <tr>
+                        <td>P18</td>
+                        <td>I tried to change my voice to sound different.</td>
+                        <td>@Model.FormatAnswer(Model.P18)</td>
+                    </tr>
+                    <tr>
+                        <td>P20</td>
+                        <td>@Model.GetP20QuestionText()</td>
+                        <td>@Model.FormatAnswer(Model.P20)</td>
+                    </tr>
+                    <tr>
+                        <td>P21</td>
+                        <td>My voice is worse in the evening.</td>
+                        <td>@Model.FormatAnswer(Model.P21)</td>
+                    </tr>
+                    <tr>
+                        <td>P26</td>
+                        <td>My voice 'gives out' on me in the middle of speaking.</td>
+                        <td>@Model.FormatAnswer(Model.P26)</td>
+                    </tr>
+                    <tr>
+                        <td>E7</td>
+                        <td>I'm tense when talking to others because of my voice.</td>
+                        <td>@Model.FormatAnswer(Model.E7)</td>
+                    </tr>
+                    <tr>
+                        <td>E9</td>
+                        <td>@Model.GetE9QuestionText()</td>
+                        <td>@Model.FormatAnswer(Model.E9)</td>
+                    </tr>
+                    <tr>
+                        <td>E15</td>
+                        <td>I find other people don't understand my voice problem.</td>
+                        <td>@Model.FormatAnswer(Model.E15)</td>
+                    </tr>
+                    <tr>
+                        <td>E23</td>
+                        <td>My voice problem upsets me.</td>
+                        <td>@Model.FormatAnswer(Model.E23)</td>
+                    </tr>
+                    <tr>
+                        <td>E24</td>
+                        <td>I am less outgoing because of my voice problem.</td>
+                        <td>@Model.FormatAnswer(Model.E24)</td>
+                    </tr>
+                    <tr>
+                        <td>E25</td>
+                        <td>My voice makes me feel handicapped.</td>
+                        <td>@Model.FormatAnswer(Model.E25)</td>
+                    </tr>
+                    <tr>
+                        <td>E27</td>
+                        <td>I feel annoyed when people ask me to repeat.</td>
+                        <td>@Model.FormatAnswer(Model.E27)</td>
+                    </tr>
+                    <tr>
+                        <td>E28</td>
+                        <td>I feel embarrassed when people ask me to repeat.</td>
+                        <td>@Model.FormatAnswer(Model.E28)</td>
+                    </tr>
+                    <tr>
+                        <td>E29</td>
+                        <td>My voice makes me feel incompetent.</td>
+                        <td>@Model.FormatAnswer(Model.E29)</td>
+                    </tr>
+                    <tr>
+                        <td>E30</td>
+                        <td>I'm ashamed of my voice problem.</td>
+                        <td>@Model.FormatAnswer(Model.E30)</td>
+                    </tr>
+            </tbody>
+        </table>
+    }
+
+    <!-- Evaluated Subscale Table -->
+    @if (Model.HasScores)
+    {
+        <div class="row mt-4">
+            <div class="col-6 offset-3">
+                <table class="table table-bordered text-center">
+                    <thead>
+                        <tr>
+                            <th>Evaluated Subscale</th>
+                            <th>Evaluated Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Functional</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.FunctionalScore)</td>
+                        </tr>
+                        <tr>
+                            <td>Physical</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.PhysicalScore)</td>
+                        </tr>
+                        <tr>
+                            <td>Emotional</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.EmotionalScore)</td>
+                        </tr>
+                        <tr style="font-weight: bold;">
+                            <td><strong>Total</strong></td>
+                            <td><strong>@Html.DisplayValueOnlySpan(m => m.TotalScore)</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <!-- Permission Text -->
+    <div class="form-section mt-3">
+        <p class="text-muted">
+            <em>Barbara H. Jacobson, et al. "The Voice Handicap Index(VHI)." American Journal of Speech-Language Pathology Vol. 6 (1997): 66-70 Used with permission by the author and ASHA, 2016</em>
+        </p>
+    </div>
+
+    <!-- Comments Section -->
+    @if (!string.IsNullOrEmpty(Model.VoiceHandicapIndexComments))
+    {
+        <div class="row px-4 mb-2">
+            <div class="col">
+                @Html.DisplayFor(m => m.VoiceHandicapIndexComments, "Multiline")
+            </div>
+        </div>
+    }
+
+</div>

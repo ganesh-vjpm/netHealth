@@ -1,0 +1,62 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model SkinSubstituteProcedureDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.FacilityID)
+     @Html.DisplayFor(m => m.SkinSubstituteProcedurePatientInstanceID)
+     @Html.DisplayFor(m => m.Product)
+     @Html.DisplayFor(m => m.TimeOutTakenCode)
+     @Html.DisplayFor(m => m.TimeOutTaken)
+     @Html.DisplayFor(m => m.SitePrepProvidedCode)
+     @Html.DisplayFor(m => m.SitePrepProvided)
+     @Html.DisplayFor(m => m.SitePrepLocationCode)
+     @Html.DisplayFor(m => m.SitePrepLocation)
+     @Html.DisplayFor(m => m.Size)
+     @Html.DisplayFor(m => m.SizeLabel)
+     @Html.DisplayFor(m => m.WasteProduct)
+     @Html.DisplayFor(m => m.WasteReason)
+     @Html.DisplayFor(m => m.LotNum)
+     @Html.DisplayFor(m => m.OrderNum)
+     @Html.DisplayFor(m => m.ExpirationDate)
+     @Html.DisplayFor(m => m.FenestratedCode)
+     @Html.DisplayFor(m => m.Fenestrated)
+     @Html.DisplayFor(m => m.FenestratedInstruments)
+     @Html.DisplayFor(m => m.SecuredCode)
+     @Html.DisplayFor(m => m.Secured)
+     @Html.DisplayFor(m => m.SecuredWith)
+     @Html.DisplayFor(m => m.SecuredWithOther)
+     @Html.DisplayFor(m => m.DressingAppliedCode)
+     @Html.DisplayFor(m => m.DressingApplied)
+     @Html.DisplayFor(m => m.DressingAppliedComments)
+     @Html.DisplayFor(m => m.ProceduralPainCode)
+     @Html.DisplayFor(m => m.ProceduralPain)
+     @Html.DisplayFor(m => m.PostProceduralPainCode)
+     @Html.DisplayFor(m => m.PostProceduralPain)
+     @Html.DisplayFor(m => m.TreatmentResponseCode)
+     @Html.DisplayFor(m => m.TreatmentResponse)
+     @Html.DisplayFor(m => m.NegativeTreatmentResponseReason)
+     @Html.DisplayFor(m => m.ApplicationNumber)
+     @Html.DisplayFor(m => m.ProductApplied)
+     @Html.DisplayFor(m => m.FollowedDirectionsForUse)
+     @Html.DisplayFor(m => m.SkinSubstituteProcedureID)
+     @Html.DisplayFor(m => m.FacilitySkinSubstituteProcedureID)
+     @Html.DisplayFor(m => m.ApplicationArea)
+     @Html.DisplayFor(m => m.PerformedByCode)
+     @Html.DisplayFor(m => m.PerformedByText)
+     @Html.DisplayFor(m => m.PerformedBy)
+     @Html.DisplayFor(m => m.ProcedureName)
+     @Html.DisplayFor(m => m.EntityType)
+     @Html.DisplayFor(m => m.EntityNumber)
+     @Html.DisplayFor(m => m.EntityLocationDescription)
+     @Html.DisplayFor(m => m.EntityLocation)
+     @Html.DisplayFor(m => m.EntityTypeDescription)
+  </div>
+ </div> 

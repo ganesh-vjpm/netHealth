@@ -1,0 +1,26 @@
+﻿@model List<ExtremityOptionModel>
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+
+@for (var i = 0; i < Model.Count; i++)
+    {
+    var extremity = Model[i];
+    var optionList = new List<string>();
+    var item = "";
+    if (!string.IsNullOrWhiteSpace(extremity.OptionText) && string.IsNullOrWhiteSpace(extremity.Arom) && string.IsNullOrWhiteSpace(extremity.Prom) && string.IsNullOrWhiteSpace(extremity.Mmt))
+        item += extremity.OptionText;
+    if (!string.IsNullOrWhiteSpace(extremity.Arom))
+        optionList.Add(extremity.OptionText + " AROM=" + extremity.Arom);
+    if (!string.IsNullOrWhiteSpace(extremity.Prom))
+        optionList.Add(extremity.OptionText + " PROM=" + extremity.Prom);
+    if (!string.IsNullOrWhiteSpace(extremity.Mmt))
+        optionList.Add(extremity.OptionText + " MMT=" + extremity.Mmt);
+
+    if (optionList.Any())
+       item += string.Join(", ", optionList);
+    if (!string.IsNullOrWhiteSpace(item) && i != Model.Count-1)
+       item += (" | ");
+    @item;
+}
+
+

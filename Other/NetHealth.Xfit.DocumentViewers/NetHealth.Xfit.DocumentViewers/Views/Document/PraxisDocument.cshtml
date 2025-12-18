@@ -1,0 +1,180 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model PraxisDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="row">
+    <div class="col">
+
+        <!-- Normal Praxis Across Domain Section -->
+        @if (Model.ShouldShowNormalPraxisDomain)
+        {
+            <div class="row">
+                <div class="col">
+                    <h5 class="mb-3">Praxis</h5>
+                    @Html.DisplayFor(m => m.NormalPraxisAcrossDomain)
+                </div>
+            </div>
+        }
+
+        <!-- Speech Section -->
+        @if (Model.ShouldShowSpeechSection)
+        {
+            <div class="pt-4">
+                <h5 class="mb-3 border-bottom">Speech</h5>
+
+                @if (Model.SpeechPositiveFindings?.Any() == true)
+                {
+                    <div class="mb-4">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr><th>Positive Findings:</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var finding in Model.SpeechPositiveFindings)
+                                {
+                                    <tr>
+                                        <td>@Html.DisplayValueOnlySpan(m => finding.FindingText)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                @if (Model.SpeechNegativeFindings?.Any() == true)
+                {
+                    <div class="mb-4">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr><th>Negative Findings:</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var finding in Model.SpeechNegativeFindings)
+                                {
+                                    <tr>
+                                        <td>@Html.DisplayValueOnlySpan(m => finding.FindingText)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                @Html.DisplayFor(m => m.SpeechComments, "Multiline")
+            </div>
+        }
+
+        <!-- Ideational Section -->
+        @if (Model.ShouldShowIdeationalSection)
+        {
+            <div class="pt-4">
+                <h5 class="mb-3 border-bottom">Ideational</h5>
+
+                @if (Model.IdeationalPositiveFindings?.Any() == true)
+                {
+                    <div class="mb-4">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr><th>Positive Findings:</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var finding in Model.IdeationalPositiveFindings)
+                                {
+                                    <tr>
+                                        <td>@Html.DisplayValueOnlySpan(m => finding.FindingText)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                @if (Model.IdeationalNegativeFindings?.Any() == true)
+                {
+                    <div class="mb-4">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr><th>Negative Findings:</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var finding in Model.IdeationalNegativeFindings)
+                                {
+                                    <tr>
+                                        <td>@Html.DisplayValueOnlySpan(m => finding.FindingText)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                @Html.DisplayFor(m => m.IdeationalComments, "Multiline")
+            </div>
+        }
+
+        <!-- Ideomotor/Limb Section -->
+        @if (Model.ShouldShowIdeomotorLimbSection)
+        {
+            <div class="pt-4">
+                <h5 class="mb-3 border-bottom">Ideomotor/Limb</h5>
+
+                @if (Model.IdeomotorLimbPositiveFindings?.Any() == true)
+                {
+                    <div class="mb-4">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr><th>Positive Findings:</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var finding in Model.IdeomotorLimbPositiveFindings)
+                                {
+                                    <tr>
+                                        <td>@Html.DisplayValueOnlySpan(m => finding.FindingText)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                @if (Model.IdeomotorLimbNegativeFindings?.Any() == true)
+                {
+                    <div class="mb-4">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr><th>Negative Findings:</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var finding in Model.IdeomotorLimbNegativeFindings)
+                                {
+                                    <tr>
+                                        <td>@Html.DisplayValueOnlySpan(m => finding.FindingText)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                @Html.DisplayFor(m => m.IdeomotorLimbComments, "Multiline")
+            </div>
+        }
+
+        <!-- Praxis Comments Section -->
+        @if (Model.ShouldShowPraxisComments)
+        {
+            <div class="pt-4">
+                @Html.DisplayFor(m => m.PraxisComments, "Multiline")
+            </div>
+        }
+
+    </div>
+</div> 

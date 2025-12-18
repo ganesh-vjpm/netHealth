@@ -1,0 +1,23 @@
+﻿@model ICD10Model
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+
+@if (Model.ICD10Code != null && Model.ICD10Code.HasValue())
+{
+    var colOffsetClass = ViewData["UseColOffset"] != null ? (bool)ViewData["UseColOffset"] : true;
+    <div class="row">
+        <div class="col-2 @(colOffsetClass? "offset-1": "")">
+        @(Model.ICD10Code)
+        </div>
+        <div class="@(!colOffsetClass? "col-10": "col-8")">
+            @(Model.Description)
+        </div>
+        @if (Model.RelatedICD9Code.HasValue())
+        {
+            <div class="col-10 offset-2">
+                <strong>Related ICD-9 Code: </strong>
+                @(Model.RelatedICD9Code + "-" + Model.RelatedICD9Desc)
+            </div>
+        }
+    </div>
+}

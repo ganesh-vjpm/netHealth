@@ -1,0 +1,15 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model SkinSubstituteOrderDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.OrderProperties)
+  </div>
+ </div> 

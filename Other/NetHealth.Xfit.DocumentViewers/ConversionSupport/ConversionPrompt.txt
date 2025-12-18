@@ -1,0 +1,44 @@
+--Use Claude as your model when using this prompt--
+
+
+Goal: Convert a WebForms page to a Razor CSHTML view while preserving the layout, table structure, and styling from the WebForms page. The fields already exist on the CSHTML page, but we need to:
+	1. Apply the same layout and structure.
+	2. Follow best practices for Razor views to ensure maintainability, separation of concerns, and flexibility.
+Requirements:
+1. Analyze the WebForms Page Layout:
+	• Inspect HTML Structure: Identify key HTML elements such as <div>, <table>, <tr>, <td>, form elements, and CSS classes used in the WebForms page.
+	• Focus on Structure: Identify specific layouts like forms, tables, grids, or other container elements that need to be replicated in the Razor view.
+	• Avoid Copying IDs: When migrating HTML attributes, do not keep the IDs from the WebForms page. They must be replaced or omitted.
+2. Migrate Layout Using Tables to CSS Flexbox:
+	• For Tables:
+		○ If the WebForms page uses <table> for layout, replicate these tables in the CSHTML as CSS Flexbox instead of using <table> elements
+		○ Apply appropriate CSS classes from the WebForms page to maintain the style of the layout for tables being converted to CSS Flexbox
+3. Apply Existing CSS Styling:
+	• Port CSS Styles: Ensure that all CSS styles from the WebForms page are migrated to the Razor view.
+4. Work with Existing Fields in the CSHTML:
+	• Use DisplayField Helper:
+		○ For labels and fields, use the @DisplayField() helper function to display the label, value, and settings. This should be used in place of anywhere we're using DisplayFor() functions.
+		○ Check if the setting exists in the WebForms version with .HasSetting() and if it doesn't exist do not pass a setting through DisplayFIeld since the setting is optional
+Exclusion of IDs:
+		○ If a field name ends with ID or Id, do not include it in the Razor view.
+		○ The DisplayField function does not need to be wrapped in a div because the helper function already adds one
+	• Ignore "Print All Questions" Settings: Do not include or replicate any settings related to printing all questions.
+5. Replacing Field Values with Strings:
+	• Concatenate Strings in Functions:
+		○ If you need to concatenate strings, break them out into a helper function for concatenation instead of doing it directly in the view.
+	• If a field needs to be a Yes or No instead of putting it inline use the DisplayYesNo helper function instead within the DisplayField when using the value.
+6. Handle Repeating Elements:
+	• Convert WebForms Controls:
+		○ For repeating elements like <asp:Repeater>, <asp:GridView>, <asp:ListView>, or <asp:DataList>, convert these to Razor loops using @foreach or @for.
+		○ When using foreach or for make sure to use CSS Flexbox to maintain the layout instead of using <table> elements
+7. Handle Hidden Fields:
+	• Check for Settings:
+		○ Instead of .HasSetting(), use Model.Properties.HasSetting(FacilitySettingsKeys.<replace with setting>).
+		○ If a setting is missing in the FacilitySettingsKeys file, add it, and ensure to import @using NetHealth.Xfit.DocumentViewers.Infrastructure in the Razor file.
+		○ If the setting is true, show the field regardless of whether it has a value.
+8. Remove Unnecessary Extension Methods:
+	• Remove or Replace Extension Methods:
+		○ Replace .HasValue() or .HasValue() extension methods with standard value-checking methods.
+		○ Remove the .Sanitize() extension method from the view as it is no longer required.
+9. Include HTMLHelpers when being used
+	• If we are using any helper functions include @using NetHealth.Xfit.DocumentViewers.HtmlHelpers

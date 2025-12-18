@@ -1,0 +1,31 @@
+﻿@model List<GoalsContentModel>
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+
+<div class="row">
+    <div class="col">
+        @if (Model!= null && Model.Any(m => m.Print.HasValue && m.Print.Value))
+        {
+            <h6 class="mb-0">@ViewData["Header"]</h6>
+            <div>
+                @for (var i = 0; i < Model.Count; i++)
+                {
+                    var goal = Model[i];
+                    <div class="row">
+                        <div class="col-8">
+                            @{
+                                await Html.RenderPartialAsync("~/Views/Document/BarriersToGoal/_GoalDescription.cshtml", goal, ViewData);
+                            }
+                        </div>
+                        <div class="col-4">
+                           @if (goal.MetStatus.HasValue() && goal.Print.HasValue && goal.Print.Value)
+                             @(goal.MetStatus)
+                           @if (goal.StatusDate.HasValue)
+                             @(goal.StatusDate != DateTime.MinValue ? $"({goal.StatusDate.ToShortDateString()})" : "")
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,188 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model PhysicalTherapyEvaluationNoteDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="row">
+    <div class="col-12">
+        <h5 class="mb-3 border-bottom">@(Model.Properties?.Title ?? "Physical Therapy Evaluation Note") Items</h5>
+    </div>
+</div>
+
+<!-- Evaluation Type -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        @Html.DisplayAs2ColumnFormat(m => m.EvaluationType)
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        @Html.DisplayAs2ColumnFormat(m => m.LivingArrangement)
+        @Html.DisplayAs2ColumnFormat(m => m.LivingArrangementNote)
+        @Html.DisplayAs2ColumnFormat(m => m.HomeStructureElementsText)
+        @Html.DisplayAs2ColumnFormat(m => m.HomeStructureElementsNote)
+    </div>
+    <div class="col-md-6">
+        @Html.DisplayAs2ColumnFormat(m => m.IndependenceLevelsText)
+        @Html.DisplayAs2ColumnFormat(m => m.IndependenceLevelNote)
+        @Html.DisplayAs2ColumnFormat(m => m.SleepingArrangement)
+        @Html.DisplayAs2ColumnFormat(m => m.SleepingArrangementNote)
+    </div>
+</div>
+
+<!-- Extremity Assessment -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h5 class="mb-3 border-bottom">Extremity</h5>
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="font-weight-bold mb-3">Upper Right Extremity</h6>
+                @Html.DisplayAs2ColumnFormat(m => m.UpperRightExtremityStrength)
+                @Html.DisplayAs2ColumnFormat(m => m.UpperRightExtremityROM)
+                @Html.DisplayAs2ColumnFormat(m => m.UpperRightExtremityNote)
+
+                <div class="pt-3">
+                    <h6 class="font-weight-bold mb-3">Lower Right Extremity</h6>
+                    @Html.DisplayAs2ColumnFormat(m => m.LowerRightExtremityStrength)
+                    @Html.DisplayAs2ColumnFormat(m => m.LowerRightExtremityROM)
+                    @Html.DisplayAs2ColumnFormat(m => m.LowerRightExtremityNote)
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h6 class="font-weight-bold mb-3">Upper Left Extremity</h6>
+                @Html.DisplayAs2ColumnFormat(m => m.UpperLeftExtremityStrength)
+                @Html.DisplayAs2ColumnFormat(m => m.UpperLeftExtremityROM)
+                @Html.DisplayAs2ColumnFormat(m => m.UpperLeftExtremityNote)
+
+                <div class="pt-3">
+                    <h6 class="font-weight-bold mb-3">Lower Left Extremity</h6>
+                    @Html.DisplayAs2ColumnFormat(m => m.LowerLeftExtremityStrength)
+                    @Html.DisplayAs2ColumnFormat(m => m.LowerLeftExtremityROM)
+                    @Html.DisplayAs2ColumnFormat(m => m.LowerLeftExtremityNote)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Posture -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="row">
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.Posture)
+                @Html.DisplayAs2ColumnFormat(m => m.PostureNote)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Transfers -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h5 class="mb-3 border-bottom">Transfers</h5>
+        <div class="row">
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.TransferSupineToSit)
+                @Html.DisplayAs2ColumnFormat(m => m.TransferNote)
+            </div>
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.TransferSitToStand)
+                @Html.DisplayAs2ColumnFormat(m => m.TransferSitToSupine)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Balance -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h5 class="mb-3 border-bottom">Balance</h5>
+        <div class="row">
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.SittingBalance)
+                @Html.DisplayAs2ColumnFormat(m => m.SittingBalanceNote)
+                @Html.DisplayAs2ColumnFormat(m => m.AmbulatoryBalance)
+                @Html.DisplayAs2ColumnFormat(m => m.AmbulatoryBalanceNote)
+            </div>
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.StandingBalance)
+                @Html.DisplayAs2ColumnFormat(m => m.StandingBalanceNote)
+                @Html.DisplayAs2ColumnFormat(m => m.WeightBearing)
+                @Html.DisplayAs2ColumnFormat(m => m.WeightBearingNote)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gait -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h5 class="mb-3 border-bottom">Gait</h5>
+        <div class="row">
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.Gait)
+                @Html.DisplayAs2ColumnFormat(m => m.WalkingDistance)
+                
+            </div>
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.GaitAssistiveDevicesText)
+                @Html.DisplayAs2ColumnFormat(m => m.GaitNote)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stair Climbing -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h5 class="mb-3 border-bottom">Stair Climbing</h5>
+        <div class="row">
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.StairClimbing)
+                @Html.DisplayAs2ColumnFormat(m => m.StairClimbingNote)
+            </div>
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.StairsWithRails)
+                @Html.DisplayAs2ColumnFormat(m => m.StairsWithoutRails)
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Activities of Daily Living -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h5 class="mb-3 border-bottom">Activities of Daily Living</h5>
+        <div class="row">
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.Feeding)
+                @Html.DisplayAs2ColumnFormat(m => m.Dressing)
+                @Html.DisplayAs2ColumnFormat(m => m.Bathing)
+                @Html.DisplayAs2ColumnFormat(m => m.ADLNote)
+            </div>
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.Grooming)
+                @Html.DisplayAs2ColumnFormat(m => m.Toileting)
+                @Html.DisplayAs2ColumnFormat(m => m.Ambulation)
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        @Html.DisplayAs2ColumnFormat(m => m.AbleToWorkAttendSchool)
+        @Html.DisplayAs2ColumnFormat(m => m.AbleToWorkNote)
+    </div>
+    <div class="col-md-6">
+        @Html.DisplayAs2ColumnFormat(m => m.RehabPotential)
+        @Html.DisplayAs2ColumnFormat(m => m.RehabPotentialNote)
+    </div>
+</div>

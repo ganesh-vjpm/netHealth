@@ -1,0 +1,42 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model PTOrthoEvaluationDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="container-fluid">
+    <!-- Complex Patient Care Needs Section -->
+    @if (Model.ComplexPatientCareNeedsSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_ComplexPatientCareNeeds.cshtml", Model.ComplexPatientCareNeedsSection);
+    }
+
+    <!-- Vitals/Pain Section -->
+    @if (Model.VitalsPainSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_VitalsPain.cshtml", Model.VitalsPainSection);
+    }
+
+    <!-- Current Functional Mobility Status Section -->
+    @if (Model.CurrentFunctionalMobilityStatusSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_CurrentFunctionalMobilityStatus.cshtml", Model.CurrentFunctionalMobilityStatusSection);
+    }
+
+    <!-- Extremity Function Section -->
+    @if (Model.ExtremityFunctionSectionExists)
+    {
+        ViewData["DocumentType"] = "PT";
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_ExtremityFunction.cshtml", Model.ExtremityFunctionSection);
+    } 
+
+    <!-- Activity/Treatment Tolerance Section -->
+    @if (Model.ActivityTreatmentToleranceSectionExists)
+    {
+        await Html.RenderPartialAsync("~/Views/Document/OTPT/_ActivityTreatmentTolerance.cshtml", Model.ActivityTreatmentToleranceSection);
+    }
+</div> 

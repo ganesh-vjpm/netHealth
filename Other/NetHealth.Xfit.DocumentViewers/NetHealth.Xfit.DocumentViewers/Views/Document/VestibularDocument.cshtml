@@ -1,0 +1,520 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model VestibularDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+@* Treatment CPT4 Code Groups - Discipline-based sections *@
+@if (Model.VestibularCpt4CodeGroupAssistant?.Cpt4CodeModels?.Count > 0)
+{
+    <div class="row">
+        <div class="col">
+            <h5 class="mb-3 border-bottom">@Model.AssistantDisciplineLabelText</h5>
+            <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.VestibularCpt4CodeGroupAssistant" />
+        </div>
+    </div>
+}
+
+@if (Model.VestibularCpt4CodeGroup?.Cpt4CodeModels?.Count > 0)
+{
+    <div class="row">
+        <div class="col">
+            <h5 class="mb-3 border-bottom">@Model.DisciplineLabelText</h5>
+            <partial name="Treatment/_TreatmentCpt4CodeGroupModel" model="Model.VestibularCpt4CodeGroup" />
+        </div>
+    </div>
+}
+
+@* Vestibular Symptoms Section *@
+@if (Model.ShowVestibularSymptomsSection)
+{
+    <div class="pt-4">
+        <div class="row">
+            <div class="col">
+                <h5 class="mb-3 border-bottom">Vestibular Symptoms</h5>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                @Html.DisplayFor(m => m.PrimaryComplaintsText)
+
+                @Html.DisplayFor(m => m.NatureOfOnset)
+
+                @Html.DisplayFor(m => m.ExacerbatingFactorsText)
+
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        @Html.DisplayValueOnlySpan(m => m.DurationText)
+                    </div>
+                    <div class="col-md-6">
+                        @Html.DisplayValueOnlySpan(m => m.FrequencyText)
+                    </div>
+                </div>
+
+                @Html.DisplayFor(m => m.ExacerbatingFactorComments)
+
+                @Html.DisplayFor(m => m.RelievingFactorsText)
+
+                @Html.DisplayFor(m => m.RelievingFactorComments)
+
+                @Html.DisplayFor(m => m.ConcurrentComplaintsText)
+
+                @Html.DisplayFor(m => m.ConcurrentComplaintComments)
+
+                @if (Model.ShowSymptomRatingAnalogScale)
+                {
+                    <h6 class="fw-bold mt-3">Symptom Rating Visual Analog Scales</h6>
+                    <div class="row">
+                        <div class="col-md-4">
+                            @Html.DisplayFor(m => m.SymptomRatingVertigo)
+                        </div>
+                        <div class="col-md-4">
+                            @Html.DisplayFor(m => m.SymptomRatingDysequilibrium)
+                        </div>
+                        <div class="col-md-4">
+                            @Html.DisplayFor(m => m.SymptomRatingOscillopsia)
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@* Oculomotor Function Section *@
+@if (Model.ShowOculomotorSection)
+{
+    <div class="pt-4">
+        <div class="row">
+            <div class="col">
+                <h5 class="mb-3 border-bottom">Oculomotor Function</h5>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                @* Oculomotor Function Tests in Legacy Order - Single Column *@
+                <table class="table table-borderless" style="width: 75%;">
+                    @if (Model.ShowSpontaneousNystagmusRoomLight)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.SpontaneousNystagmusRoomLight)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.SpontaneousNystagmusRoomLightText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowSpontaneousNystagmusVisionSuppressed)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.SpontaneousNystagmusVisionSuppressed)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.SpontaneousNystagmusVisionSuppressedText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowGazeHoldingNystgmusRoomLight)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.GazeHoldingNystgmusRoomLight)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.GazeHoldingNystgmusRoomLightText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowGazeHoldingNystagmusVisionSuppressed)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.GazeHoldingNystagmusVisionSuppressed)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.GazeHoldingNystagmusVisionSuppressedText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowSkewDeviationRoomLight)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.SkewDeviationRoomLight)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.SkewDeviationRoomLightText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowSmoothPursuit)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.SmoothPursuit)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.SmoothPursuitText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowSaccadesRoomLight)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.SaccadesRoomLight)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.SaccadesRoomLightText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowOculomotorSection3)
+                    {
+                        <tr>
+                            <td colspan="2"><strong>Vestibular Ocular Reflex: Assessment Methods</strong></td>
+                        </tr>
+                    }
+                    @if (Model.ShowHorizontalHeadImpulseTest)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.HorizontalHeadImpulseTest)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.HorizontalHeadImpulseTestText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowVerticalHeadImpulseTest)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.VerticalHeadImpulseTest)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.VerticalHeadImpulseTestText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowSnellenChart)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.SnellenChart)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.SnellenChartText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowHeadShakingNystagmus)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.HeadShakingNystagmus)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.HeadShakingNystagmusText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowVorCancellation)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.VorCancellation)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.VorCancellationText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowStaticVisualAcuity)
+                    {
+                        <tr>
+                            <td colspan="2">
+                                <strong>Static Visual Acuity 20/@Html.DisplayValueOnlySpan(m => m.StaticVisualAcuity)</strong>
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.ShowDynamicVisualAcuityHorizontal || Model.ShowDynamicVisualAcuityVertical)
+                    {
+                        <tr>
+                            @if (Model.ShowDynamicVisualAcuityHorizontal)
+                            {
+                                <td style="width: 50%;">
+                                    <strong>Dynamic Visual Acuity Horizontal 20/@Html.DisplayValueOnlySpan(m => m.DynamicVisualAcuityHorizontal)</strong>
+                                </td>
+                            }
+                            @if (Model.ShowDynamicVisualAcuityVertical)
+                            {
+                                <td style="width: 50%;">
+                                    <strong>Dynamic Visual Acuity Vertical 20/@Html.DisplayValueOnlySpan(m => m.DynamicVisualAcuityVertical)</strong>
+                                </td>
+                            }
+                        </tr>
+                    }
+                    @if (Model.ShowDynamicVisualAcuityActivity)
+                    {
+                        <tr>
+                            <td style="width: 50%;">@Html.DisplayValueOnlySpan(m => m.DynamicVisualAcuityHorizontalActivityText)</td>
+                            <td style="width: 50%;">@Html.DisplayValueOnlySpan(m => m.DynamicVisualAcuityVerticalActivityText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowPressureTestinRoomLight)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.PressureTestinRoomLight)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.PressureTestinRoomLightText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowPressureTestwithVisionSuppressed)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.PressureTestwithVisionSuppressed)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.PressureTestwithVisionSuppressedText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowHyperVentilationinRoomLight)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.HyperVentilationinRoomLight)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.HyperVentilationinRoomLightText)</td>
+                        </tr>
+                    }
+                    @if (Model.ShowHyperVentilationTestwithVisionSuppressed)
+                    {
+                        <tr>
+                            <td style="width: 300px;">@Html.DisplayNameFor(m => m.HyperVentilationTestwithVisionSuppressed)</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.HyperVentilationTestwithVisionSuppressedText)</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+
+        @* Comments Section *@
+        @if (Model.ShowOcularComments)
+        {
+            <div class="row pt-3">
+                <div class="col">
+                    <strong>Ocular Comments:</strong><br />
+                    @Html.DisplayValueOnlySpan(m => m.OcularComments)
+                </div>
+            </div>
+        }
+
+        @if (Model.ShowCervicogenicAssessmentComments)
+        {
+            <div class="row pt-3">
+                <div class="col">
+                    <strong>Cervicogenic Assessment Comments:</strong><br />
+                    @Html.DisplayValueOnlySpan(m => m.CervicogenicAssessmentComments)
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@* Vestibular Positional Tests Section *@
+@if (Model.ShowVestibularPositionalTestsSection)
+{
+    <div class="pt-4">
+        <div class="row">
+            <div class="col">
+                <h5 class="mb-3 border-bottom">Vestibular Positional Tests</h5>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                @if (Model.ShowOrthostaticHypotension)
+                {
+                    <table class="table table-borderless" style="width: 75%;">
+                        <tr>
+                            <td style="width: 225px;">Orthostatic Hypotension</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.OrthostaticHypotensionText)</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">(Systolic drop of at least 20 mmHg within 3 minutes of standing and patient is symptomatic)</td>
+                        </tr>
+                    </table>
+                }
+
+                @if (Model.ShowBloodPressureMeasurements)
+                {
+                    <table class="table table-borderless" style="width: 75%;">
+                        @if (Model.ShowSupineFiveMinutes || Model.ShowSupineToStanding)
+                        {
+                            <tr>
+                                @if (Model.ShowSupineFiveMinutes)
+                                {
+                                    <td style="width: 225px;">Supine 5 minutes: BP @Html.DisplayValueOnlySpan(m => m.SupineFiveMinutes)</td>
+                                }
+                                else
+                                {
+                                    <td style="width: 225px;">&nbsp;</td>
+                                }
+                                @if (Model.ShowSupineToStanding)
+                                {
+                                    <td>Supine to standing: BP @Html.DisplayValueOnlySpan(m => m.SupineToStanding)</td>
+                                }
+                                else
+                                {
+                                    <td>&nbsp;</td>
+                                }
+                            </tr>
+                            <tr>
+                                <td style="width: 225px;">&nbsp;</td>
+                                <td>(Within 1-2 minutes of standing)</td>
+                            </tr>
+                        }
+                    </table>
+                }
+
+                @if (Model.ShowVertebralArteryScreen)
+                {
+                    <table class="table table-borderless" style="width: 75%;">
+                        @if (Model.ShowVertebralArteryScreenField)
+                        {
+                            <tr>
+                                <td style="width: 225px;">Vertebral Artery Screen</td>
+                                <td>@Html.DisplayValueOnlySpan(m => m.VertebralArteryScreenText)</td>
+                            </tr>
+                        }
+                        @if (Model.ShowSharpPurserTest)
+                        {
+                            <tr>
+                                <td style="width: 225px;">Sharp-Purser Test</td>
+                                <td>@Html.DisplayValueOnlySpan(m => m.SharpPurserTestText)</td>
+                            </tr>
+                        }
+                    </table>
+                }
+
+                @if (Model.ShowDixHallpikeTests)
+                {
+                    <table class="table table-borderless" style="width: 75%;">
+                        @if (Model.ShowDixHallpikeLeft)
+                        {
+                            <tr>
+                                <td style="width: 225px;">Dix-Hallpike Left</td>
+                                <td style="width: 100px;">@Html.DisplayValueOnlySpan(m => m.DixHallpikeLeftText)</td>
+                                @if (Model.ShowLeftLatency)
+                                {
+                                    <td style="width: 80px;">Latency: @Html.DisplayValueOnlySpan(m => m.LeftLatency)</td>
+                                }
+                                else
+                                {
+                                    <td style="width: 80px;">&nbsp;</td>
+                                }
+                                @if (Model.ShowLeftDuration)
+                                {
+                                    <td style="width: 80px;">Duration: @Html.DisplayValueOnlySpan(m => m.LeftDuration)</td>
+                                }
+                                else
+                                {
+                                    <td style="width: 80px;">&nbsp;</td>
+                                }
+                                @if (Model.ShowLeftRebound)
+                                {
+                                    <td>Rebound: @Html.DisplayValueOnlySpan(m => m.LeftRebound)</td>
+                                }
+                                else
+                                {
+                                    <td>&nbsp;</td>
+                                }
+                            </tr>
+                            @if (Model.ShowLeftNystagmus)
+                            {
+                                <tr>
+                                    <td style="width: 225px;">Nystagmus</td>
+                                    <td style="width: 200px;">@Html.Raw(Model.LeftNystagmusText)</td>
+                                    <td colspan="3">&nbsp;</td>
+                                </tr>
+                            }
+                        }
+
+                        @if (Model.ShowDixHallpikeLeft && Model.ShowDixHallpikeRight)
+                        {
+                            <tr><td colspan="5">&nbsp;</td></tr>
+                        }
+
+                        @if (Model.ShowDixHallpikeRight)
+                        {
+                            <tr>
+                                <td style="width: 225px;">Dix-Hallpike Right</td>
+                                <td style="width: 100px;">@Html.DisplayValueOnlySpan(m => m.DixHallpikeRightText)</td>
+                                @if (Model.ShowRightLatency)
+                                {
+                                    <td style="width: 80px;">Latency: @Html.DisplayValueOnlySpan(m => m.RightLatency)</td>
+                                }
+                                else
+                                {
+                                    <td style="width: 80px;">&nbsp;</td>
+                                }
+                                @if (Model.ShowRightDuration)
+                                {
+                                    <td style="width: 80px;">Duration: @Html.DisplayValueOnlySpan(m => m.RightDuration)</td>
+                                }
+                                else
+                                {
+                                    <td style="width: 80px;">&nbsp;</td>
+                                }
+                                @if (Model.ShowRightRebound)
+                                {
+                                    <td>Rebound: @Html.DisplayValueOnlySpan(m => m.RightRebound)</td>
+                                }
+                                else
+                                {
+                                    <td>&nbsp;</td>
+                                }
+                            </tr>
+                            @if (Model.ShowRightNystagmus)
+                            {
+                                <tr>
+                                    <td style="width: 150px;">Nystagmus</td>
+                                    <td style="width: 200px;">@Html.Raw(Model.RightNystagmusText)</td>
+                                    <td colspan="3">&nbsp;</td>
+                                </tr>
+                            }
+                        }
+                    </table>
+                }
+
+                @if (Model.ShowRollTests)
+                {
+                    <table class="table table-borderless" style="width: 75%;">
+                        @if (Model.ShowRollTestLeft)
+                        {
+                            <tr>
+                                <td style="width: 225px;">Roll Test Left</td>
+                                <td style="width: 200px;">@Html.DisplayValueOnlySpan(m => m.RollTestLeftText)</td>
+                                @if (Model.ShowRollTestLeftGeotropic)
+                                {
+                                    <td>@Html.DisplayValueOnlySpan(m => m.RollTestLeftGeotropicText)</td>
+                                }
+                                else
+                                {
+                                    <td>&nbsp;</td>
+                                }
+                                @if (Model.ShowRollTestLeftDuration)
+                                {
+                                    <td>Duration: @Html.DisplayValueOnlySpan(m => m.RollTestLeftDuration)</td>
+                                }
+                                else
+                                {
+                                    <td>&nbsp;</td>
+                                }
+                            </tr>
+                        }
+                        @if (Model.ShowRollTestRight)
+                        {
+                            <tr>
+                                <td style="width: 225px;">Roll Test Right</td>
+                                <td style="width: 200px;">@Html.DisplayValueOnlySpan(m => m.RollTestRightText)</td>
+                                @if (Model.ShowRollTestRightGeotropic)
+                                {
+                                    <td>@Html.DisplayValueOnlySpan(m => m.RollTestRightGeotropicText)</td>
+                                }
+                                else
+                                {
+                                    <td>&nbsp;</td>
+                                }
+                                @if (Model.ShowRollTestRightDuration)
+                                {
+                                    <td>Duration: @Html.DisplayValueOnlySpan(m => m.RollTestRightDuration)</td>
+                                }
+                                else
+                                {
+                                    <td>&nbsp;</td>
+                                }
+                            </tr>
+                        }
+                    </table>
+                }
+
+                @if (Model.ShowAffectedSideTreatment)
+                {
+                    <table class="table table-borderless" style="width: 75%;">
+                        <tr>
+                            <td style="width: 225px;">Affected side for treatment</td>
+                            <td>@Html.DisplayValueOnlySpan(m => m.AffectedSideTreatmentText)</td>
+                        </tr>
+                    </table>
+                }
+
+                @if (Model.ShowPositionalTestingComments)
+                {
+                    <div class="mt-3">
+                        <strong>Positional Testing Comments:</strong><br />
+                        @Html.DisplayValueOnlySpan(m => m.PositionalTestingComments)
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

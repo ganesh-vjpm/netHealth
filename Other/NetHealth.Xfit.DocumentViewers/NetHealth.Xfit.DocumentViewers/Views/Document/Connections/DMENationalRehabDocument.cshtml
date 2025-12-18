@@ -1,0 +1,28 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model DMENationalRehabDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.DMENationalRehabID)
+     @Html.DisplayFor(m => m.OrderType)
+     @Html.DisplayFor(m => m.Diagnoses)
+     @Html.DisplayFor(m => m.ICD10Diagnoses)
+     @Html.DisplayFor(m => m.Products)
+     @Html.DisplayFor(m => m.Wounds)
+     @Html.DisplayFor(m => m.PatientInfo)
+     @Html.DisplayFor(m => m.InsuranceInfo)
+     @Html.DisplayFor(m => m.ClinicInfo)
+     @Html.DisplayFor(m => m.PreliminaryOrderSent)
+     @Html.DisplayFor(m => m.AlreadySent)
+     @Html.DisplayFor(m => m.SupportingDocuments)
+     @Html.DisplayFor(m => m.RequiredFieldsMissing)
+     @Html.DisplayFor(m => m.NewOrderDescrpitions)
+  </div>
+ </div> 

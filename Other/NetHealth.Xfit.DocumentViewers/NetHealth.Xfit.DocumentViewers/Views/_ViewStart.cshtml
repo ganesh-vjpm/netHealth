@@ -1,0 +1,8 @@
+﻿@{
+    if (!(Model is BaseDocumentModel))
+        Layout = "_layout";
+    else if (Model.PartialLayout)
+        Layout = "_PartialLayout";
+    else Layout = "_PageLayout";
+
+}

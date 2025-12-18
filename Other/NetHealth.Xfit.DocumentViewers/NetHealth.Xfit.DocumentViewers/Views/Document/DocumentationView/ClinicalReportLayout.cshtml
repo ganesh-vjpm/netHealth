@@ -1,0 +1,15 @@
+﻿@model DocumentationViewModel
+@inject IDocumentService docService;
+@{ 
+    Layout = "";
+}
+@{
+    await Html.RenderPartialAsync("_DocumentHeader",Model.HeaderInfo ); 
+    foreach(var doc in Model.Documents)
+    {
+        var path = docService.GetViewPath(doc.DocumentType, Model.IsSimpleHtml);
+        await Html.RenderPartialAsync(path, doc); 
+
+        }
+        await Html.RenderPartialAsync("_DocumentFooter", Model.FooterLayout); 
+    }

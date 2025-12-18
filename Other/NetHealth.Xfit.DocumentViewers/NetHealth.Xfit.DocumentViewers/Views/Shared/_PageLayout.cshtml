@@ -1,0 +1,62 @@
+﻿@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model BaseDocumentModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @if (Model != null && !string.IsNullOrEmpty(Model.HeaderModel.Title)) {
+        <title>@Model.HeaderModel.Title</title>
+    } else {
+        <title>Document Viewer</title>
+    }
+
+    @Html.GetUrlorContent("~/lib/bootstrap/dist/css/bootstrap.min.css", "stylesheet")
+    @Html.GetUrlorContent("~/lib/bootstrap-icons/font/bootstrap-icons.min.css", "stylesheet")
+    @Html.GetUrlorContent("~/css/site.css", "stylesheet")
+   
+    @RenderSection("Head", required: false)
+</head>
+<body class="container">
+    <header class="mb-3">
+        @if (Model != null && Model.ShowHeaderFooter) {
+        
+           await Html.RenderPartialAsync("_DocumentHeader", Model.HeaderModel); 
+        }
+        @RenderSection("DocumentHeader", required: false)
+    </header>
+
+    <main role="main" class="mb-3">
+        @RenderBody()
+         @if (Model != null) {
+        await Html.RenderPartialAsync("_DocumentLayout", Model); 
+         }
+    </main>
+
+    <footer>
+
+        @{
+            if (Model.ShowAddendums)
+            {
+                await Html.RenderPartialAsync("_Addendums", Model.Addendums, new ViewDataDictionary(ViewData) { { "Is24HourTime" , Model.Is24HourTime } });
+            }
+        }
+        @{
+            await Html.RenderPartialAsync("_EnteredBy", Model);
+        }
+        @{
+            await Html.RenderPartialAsync("_ElectronicSignatures", Model);
+        }
+        @{
+            await Html.RenderPartialAsync("_DocumentTrailWithElectronicSignatures", Model);
+        }
+
+        @RenderSection("Footer", required: false)
+          @if (Model != null && Model.ShowHeaderFooter) {
+        
+            await Html.RenderPartialAsync("_DocumentFooter", Model.FooterLayout); 
+        }
+        
+    </footer>
+</body>
+</html>

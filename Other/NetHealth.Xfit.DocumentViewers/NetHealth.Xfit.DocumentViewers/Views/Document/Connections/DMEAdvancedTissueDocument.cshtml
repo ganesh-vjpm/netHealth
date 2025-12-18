@@ -1,0 +1,21 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model DMEAdvancedTissueDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.DMEAdvancedTissueID)
+     @Html.DisplayFor(m => m.Products)
+     @Html.DisplayFor(m => m.Wounds)
+     @Html.DisplayFor(m => m.PatientInfo)
+     @Html.DisplayFor(m => m.InsuranceInfo)
+     @Html.DisplayFor(m => m.ClinicInfo)
+     @Html.DisplayFor(m => m.RequiredFieldsMissing)
+  </div>
+ </div> 

@@ -1,0 +1,32 @@
+﻿@model AssessmentDiagnosisModel
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+
+
+@if (!string.IsNullOrWhiteSpace(Model.Code))
+{
+    <div class="row">
+        <div class="col-2">
+            @(Model.Code)
+        </div>
+        <div class="col-8">
+            @(Model.Description)
+        </div>
+      
+        @if (Model.OnsetDate.HasValue && Model.OnsetDate > DateTime.MinValue)
+        {
+            <div class="col-1">
+                @(Model.OnsetDate.ToShortDateString())
+            </div>
+        }
+    </div>
+
+    @if(!string.IsNullOrWhiteSpace(Model.Comment))
+    {
+        <div class="row">
+            <div class="col-10">
+                @(Model.Comment)
+            </div>
+        </div>
+    }
+}

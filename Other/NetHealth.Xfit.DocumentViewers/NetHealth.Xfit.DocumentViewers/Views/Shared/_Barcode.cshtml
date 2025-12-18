@@ -1,0 +1,10 @@
+﻿@model BarCodeModel
+@inject IBarcodeGeneratorService barcodeService;
+
+@{
+    var barcode = await barcodeService.GetBarcode(Model);
+    if (barcode != null)
+    {
+        <img src='data:image/jpg;base64, @barcode' alt=Model.Number />
+    }
+ }

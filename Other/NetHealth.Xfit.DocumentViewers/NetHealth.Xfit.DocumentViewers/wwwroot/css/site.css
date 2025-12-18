@@ -1,0 +1,48 @@
+﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+/* -------------------------------------------------- */
+/* Bootstrap Overrides + Extensions */
+/* -------------------------------------------------- */
+
+body { font-size: 14px; line-height: 18px; }
+
+.table.table-fixed { table-layout: fixed; }
+
+/* -------------------------------------------------- */
+/* Custom Utility Classes */
+/* -------------------------------------------------- */
+
+.removed {
+    text-decoration: line-through;
+}
+.min-height {
+    min-height: 45px;
+}
+h6{
+    font-weight: 600;
+}
+ul.barriersList {
+    list-style-type: disc;
+    padding-left: 15px;
+    word-wrap: break-word;
+}
+
+h6.text-decoration-underline {
+    text-decoration: underline;
+}
+.fw-bold {
+    font-weight: bold;
+}
+.customFont span {
+    font-size: 1rem;
+    font-weight: 600;
+}
+#Notes span {
+    display:none;
+}
+.text-top-wrap {
+    vertical-align: top;
+    word-wrap: break-word;
+}
+

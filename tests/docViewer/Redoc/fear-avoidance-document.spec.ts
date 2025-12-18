@@ -1,50 +1,48 @@
 // spec: specs/InProgress/fear-avoidance.md
+// seed: tests/seed.spec.ts
 
 import { test, expect } from '@playwright/test';
 import { RandomUtils } from '../../../utils/randomUtils';
 import { Redoc } from '../../../pages/redoc';
 import devConfig from '../../../config/dev.config';
 
-test.describe('Fear Avoidance Document - Mandatory Fields Smoke Test @newDoc', () => {
+test.describe('Fear Avoidance Document - Enhanced Workflow with Document Versioning @newDoc', () => {
   
-  test('Save mandatory fields and verify in Document Viewer', async ({ page }) => {
+  test('Complete Document Lifecycle with Version Verification', async ({ page }) => {
     const patientFName = RandomUtils.generateFirstName();
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = patientLName + ', ' + patientFName;
     const primaryTherapist = '1Provider, 1Test';
 
-    test.setTimeout(180000);
+    test.setTimeout(240000); // 4 minutes
     const redoc = new Redoc(page);
-    // 1-3. Launch the XFIT application and navigate (already authenticated via storageState)
+
+    console.log('=== PART 1: Initial Setup and Document Creation (Version 1) ===');
+    
+    // Launch XFIT application and create patient
     await page.goto(devConfig.baseURL);
     await page.waitForTimeout(3000);
-
     await redoc.patientCreation(patientFName, patientLName);
+
+    // Start a Visit
     await redoc.startVisit(primaryTherapist);
+
+    // Navigate to document
+    await page.waitForTimeout(3000);
     try {
       await page.click("//a[@class='collapse-arrow collapse-icon']/i[@class='fa fa-angle-double-right']", { timeout: 2000 });
     } catch (e) {
       console.log("Collapse arrow not found, skipping click.");
     }
-
-    await page.waitForTimeout(3000);
-    await page.click("//div[@class='vwf-center-doc-name']/a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']");
-    await page.waitForTimeout(2000);
-
-    // Fear Avoidance document loads
+    await page.click("//a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']");
     await expect(page.locator("//div[@class='document-fearAvoidance editor-inline']/h3[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']")).toBeVisible();
-   
-    // No mandatory fields - attempting save with empty document
-    console.log('Clicking Save button...');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.waitForTimeout(5000);
-    
-    const checkIcon = page.locator(`xpath=//a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']/../..//i[@class="vertdoc-menu-icon fa fa-check"]`);
-    await expect(checkIcon).toBeVisible({ timeout: 15000 });
-    console.log('✓ Document saved successfully');
+    await expect(page.locator("//a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']/../..//i[@class='vertdoc-menu-icon fa fa-check']")).toBeVisible();
+    console.log('✓ Version 1 saved successfully');
 
-    const searchIcon = page.locator(`xpath=//a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`);
-    await searchIcon.click();
+    // Open Document Viewer
+    await page.click("//a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']/../..//span/i[@class='vertdoc-menu-icon fa fa-search']");
     await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
     
     const page1Promise = page.waitForEvent('popup');
@@ -52,13 +50,59 @@ test.describe('Fear Avoidance Document - Mandatory Fields Smoke Test @newDoc', (
     await page1.waitForLoadState('load');
     await page1.waitForTimeout(3000);
     
-    await expect(page1.locator("//h4[contains(@class,'border-bottom') and normalize-space(.)='Fear Avoidance Beliefs Questionnaire (FABQ) Details']")).toBeVisible();
-    await expect(page1.locator("//strong[text()='Patient Name']/../span[text()='" + patientFullName + "']")).toBeVisible();
-    await expect(page1.locator("//strong[text()='Primary Therapist']/../span[text()='" + primaryTherapist + "']")).toBeVisible();
-  
-    console.log('✓ Patient name verified in Document Viewer');
+    await expect(page1.locator(`//h4[text()='Fear Avoidance Beliefs Questionnaire (FABQ) Details']`)).toBeVisible();
+    await expect(page1.locator(`//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`)).toBeVisible();
+    await expect(page1.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`)).toBeVisible();
+    console.log('✓ Version 1 - Document saved with no fields (as expected)');
+
     await page1.close();
+    console.log('✓ Version 1 Document Viewer closed');
+
+    // Reopen document
+    await page.click("//a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']");
+    await expect(page.locator("//div[@class='document-fearAvoidance editor-inline']/h3[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']")).toBeVisible();
+    await page.waitForTimeout(2000);
+    console.log('✓ Document reopened');
+
+    // Add Version 2 data
+    await page.locator("(//div[contains(text(),'Physical Activity Score')]/..//input)[1]").fill("10");
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.waitForTimeout(5000);
+    await expect(page.locator("//a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']/../..//i[@class='vertdoc-menu-icon fa fa-check']")).toBeVisible();
+    console.log('✓ Version 2 saved successfully');
+    await page.click("//a[text()='Fear Avoidance Beliefs Questionnaire (FABQ)']/../..//span/i[@class='vertdoc-menu-icon fa fa-search']");
+    await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
+    
+    const page2Promise = page.waitForEvent('popup');
+    const page2 = await page2Promise;
+    await page2.waitForLoadState('load');
+    await page2.waitForTimeout(3000);
+    
+    // Verify Version 2 contains all data
+    await expect(page2.locator(`//h3[text()='Current Version']/..//div[@class='apply-background active']`)).toBeVisible();
+    await expect(page2.locator(`//h3[text()='Older Versions']`)).toBeVisible();
+    
+    await expect(page2.locator(`//h4[text()='Fear Avoidance Beliefs Questionnaire (FABQ) Details']`)).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`)).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`)).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Physical Activity Score 10/24']`)).toBeVisible();
+
+    // open Version 1 from Version 2 viewer
+    await page2.click("//h3[text()='Older Versions']/..//div/a");
+    await expect(page2.locator(`//h4[text()='Fear Avoidance Beliefs Questionnaire (FABQ) Details']`)).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`)).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`)).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Physical Activity Score 10/24']`)).not.toBeVisible();
+
+    await expect(page2.locator(`//strong[text()='Patient Name']/../..//span[contains(text(),'${patientFullName}')]`)).toBeVisible();
+    
+    await page2.close();
+    console.log('✓ Version 1 Document Viewer closed');
+    
+    // Delete patient and verify
     await redoc.deletePatient(patientFName, patientLName);
-    console.log('✅ Test completed successfully!');
+    console.log('✓ Patient deleted successfully');
+    console.log('\n✅ TEST COMPLETED SUCCESSFULLY!');
+
   });
 });

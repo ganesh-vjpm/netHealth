@@ -1,0 +1,102 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model FluencyEvaluationDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+} 
+
+<div class="row">
+    <div class="col">
+        @Html.DisplayFor(m => m.HistoryOfOnset, "Multiline")
+        @Html.DisplayFor(m => m.PertinentFamilyHistory, "Multiline")
+        @Html.DisplayFor(m => m.PreviousTherapyFocus, "Multiline")
+        @Html.DisplayFor(m => m.ConcomitantSpeechLanguage, "Multiline")
+        @Html.DisplayFor(m => m.SpeechSamplesObtained)
+        @Html.DisplayFor(m => m.MeasuresAppliedDisplay)
+        @Html.DisplayFor(m => m.RecordingMethodDisplay)
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        @if (Model.ShouldShowSelfAssessment || Model.ShouldShowOtherAssessment)
+        {
+            @if (Model.ShouldShowSelfAssessment)
+            {
+                @Html.DisplayFor(m => m.SelfAssessment, "Multiline")
+                @Html.DisplayFor(m => m.SelfAssessmentSeverityRating)
+            }
+            @if (Model.ShouldShowOtherAssessment)
+            {
+                @Html.DisplayFor(m => m.OtherAssessment, "Multiline")
+                @Html.DisplayFor(m => m.OtherAssessmentSeverityRating)
+            }
+        }
+    </div>
+</div>
+
+@if (Model.ShouldShowFluencyCharacteristics)
+{
+    <div class="pt-4"></div>
+    <div class="row">
+        <div class="col">
+            <h5 class="mb-3 border-bottom">Fluency Characteristics</h5>
+            @Html.DisplayFor(m => m.Frequency)
+            @Html.DisplayFor(m => m.Duration)
+            @Html.DisplayFor(m => m.FluencySeverityRating)
+
+            @if (Model.ShouldShowTypesOfDisfluency)
+            {
+                <div class="pt-2"></div>
+                <h6 class="mb-2 fw-bold">Types of Disfluency(ies)</h6>
+                @Html.DisplayFor(m => m.DisfluencyTypical)
+                @Html.DisplayFor(m => m.DisfluencyAtypical)
+            }
+
+            @Html.DisplayFor(m => m.SecondaryCharacteristics)
+            @Html.DisplayFor(m => m.SpeechNaturalness)
+            @Html.DisplayFor(m => m.ExacerbatingContextsFactors)
+            @Html.DisplayFor(m => m.SpeechRate)
+        </div>
+    </div>
+}
+
+@if (Model.ShouldShowFeelingsAndAttitudes)
+{
+    <div class="pt-4"></div>
+    <div class="row">
+        <div class="col">
+            <h5 class="mb-3 border-bottom">Feelings and Attitudes towards Stuttering</h5>
+            @Html.DisplayFor(m => m.Patient, "Multiline")
+            @Html.DisplayFor(m => m.Family, "Multiline")
+            @Html.DisplayFor(m => m.SocialEmotionalImpactStuttering)
+        </div>
+    </div>
+}
+
+@if (Model.ShouldShowStimulabilityTesting)
+{
+    <div class="pt-4"></div>
+    <div class="row">
+        <div class="col">
+            <h5 class="mb-3 border-bottom">Stimulability Testing of Fluency Strategies</h5>
+            @Html.DisplayValueOnly(m => m.ContinuousPhonationDisplay)
+            @Html.DisplayValueOnly(m => m.GentleOnsetDisplay)
+            @Html.DisplayValueOnly(m => m.EasyStartsDisplay)
+            @Html.DisplayValueOnly(m => m.SoundStretchingDisplay)
+            @Html.DisplayValueOnly(m => m.LightContactsDisplay)
+            @Html.DisplayValueOnly(m => m.PausingChunkingPhrasingDisplay)
+            @Html.DisplayValueOnly(m => m.FearAvoidanceDisplay)
+            @Html.DisplayValueOnly(m => m.PreparatorySetDisplay)
+            @Html.DisplayValueOnly(m => m.CancellationDisplay)
+            @Html.DisplayValueOnly(m => m.PullOutDisplay)
+            @Html.DisplayValueOnly(m => m.BreathingTechniquesDisplay)
+            @Html.DisplayValueOnly(m => m.RateControlDisplay)
+        </div>
+    </div>
+} 

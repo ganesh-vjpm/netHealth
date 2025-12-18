@@ -1,0 +1,626 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model VisionAssessmentDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+} 
+
+<style>
+    .borderTable td {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+</style>
+
+@if (Model.ShowVisionHistorySection)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Vision History</h5>
+            
+            @if (Model.ShowVisionHistoryList && Model.visionHistory?.Count > 0)
+            {
+                <div class="row">
+                    <div class="col">
+                        @for (var i = 0; i < Model.visionHistory.Count; i++)
+                        {
+                            var item = Model.visionHistory[i];
+                            <div class="mb-2">
+                                <span>@item.OptionText</span>
+                                @if (!string.IsNullOrWhiteSpace(item.OptionLabel))
+                                {
+                                    <span> - @item.OptionLabel</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            
+            @if (Model.ShowVisionHistoryComments)
+            {
+                <div class="row mt-3">
+                    <div class="col">
+                        @Html.DisplayFor(m => m.visionHistoryComments)
+                    </div>
+                </div>
+            }
+            
+            @if (Model.ShowVisionComplaints && Model.visionComplaints?.Count > 0)
+            {
+                <div class="row mt-3">
+                    <div class="col">
+                        <h6>Vision Complaints</h6>
+                        @for (var i = 0; i < Model.visionComplaints.Count; i++)
+                        {
+                            var complaint = Model.visionComplaints[i];
+                            <div class="mb-2">
+                                <span>@complaint.OptionText</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (Model.ShowVisionDemandsSection)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Vision Demands</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    @if (Model.ShowNearVisionDemand)
+                    {
+                        @Html.DisplayFor(m => m.VdNearVisionText)
+                    }
+                    @if (Model.ShowDistanceVisionDemand)
+                    {
+                        @Html.DisplayFor(m => m.VdDistanceVisionText)
+                    }
+                </div>
+                <div class="col-md-6">
+                    @if (Model.ShowNightTimeVisionDemand)
+                    {
+                        @Html.DisplayFor(m => m.VdNightTimeVisionText)
+                    }
+                </div>
+            </div>
+            
+            @if (Model.ShowVisionDemandsComments)
+            {
+                <div class="row mt-3">
+                    <div class="col">
+                        @Html.DisplayFor(m => m.vdComments)
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@* Only show if PrintAllQuestions facility setting is enabled OR there's content to show *@
+@if (Model.HasCurrentFacilitySetting(FacilitySettingsKeys.PrintAllQuestions) || Model.ShowBasicVisualSkillsSection)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Basic Visual Skills</h5>
+            
+            @if (Model.ShowVisualInputSkillsSection)
+            {
+                <div class="pt-3">
+                    <h6 class="mb-3">Visual Input Skills</h6>
+                    
+                    @if (Model.ShowReadingAcuitySection)
+                    {
+                        <div class="mb-4">
+                            <h6 class="mb-2">Reading Acuity</h6>
+                            <table class="table table-bordered borderTable">
+                                <thead>
+                                    <tr>
+                                        <th>Eye</th>
+                                        <th>Corrected</th>
+                                        <th>Not Corrected</th>
+                                        <th>Not Tested</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.ShowReadingAcuityRightEye)
+                                    {
+                                        <tr>
+                                            <td>Right</td>
+                                            <td>@Model.BvsReadingAcuityRightCorrectedFormatted</td>
+                                            <td>@Model.BvsReadingAcuityRightNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsReadingAcuityRightNotTested)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.ShowReadingAcuityLeftEye)
+                                    {
+                                        <tr>
+                                            <td>Left</td>
+                                            <td>@Model.BvsReadingAcuityLeftCorrectedFormatted</td>
+                                            <td>@Model.BvsReadingAcuityLeftNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsReadingAcuityLeftNotTested)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.ShowReadingAcuityBothEyes)
+                                    {
+                                        <tr>
+                                            <td>Both</td>
+                                            <td>@Model.BvsReadingAcuityBothCorrectedFormatted</td>
+                                            <td>@Model.BvsReadingAcuityBothNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsReadingAcuityBothNotTested)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    
+                    @if (Model.ShowDistanceAcuitySection)
+                    {
+                        <div class="mb-4">
+                            <h6 class="mb-2">Distance Acuity</h6>
+                            <table class="table table-bordered borderTable">
+                                <thead>
+                                    <tr>
+                                        <th>Eye</th>
+                                        <th>Corrected</th>
+                                        <th>Not Corrected</th>
+                                        <th>Not Tested</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.ShowDistanceAcuityRightEye)
+                                    {
+                                        <tr>
+                                            <td>Right</td>
+                                            <td>@Model.BvsDistanceAcuityRightCorrectedFormatted</td>
+                                            <td>@Model.BvsDistanceAcuityRightNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsDistanceAcuityRightNotTested)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.ShowDistanceAcuityLeftEye)
+                                    {
+                                        <tr>
+                                            <td>Left</td>
+                                            <td>@Model.BvsDistanceAcuityLeftCorrectedFormatted</td>
+                                            <td>@Model.BvsDistanceAcuityLeftNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsDistanceAcuityLeftNotTested)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.ShowDistanceAcuityBothEyes)
+                                    {
+                                        <tr>
+                                            <td>Both</td>
+                                            <td>@Model.BvsDistanceAcuityBothCorrectedFormatted</td>
+                                            <td>@Model.BvsDistanceAcuityBothNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsDistanceAcuityBothNotTested)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    
+                    @if (Model.ShowNightTimeAcuitySection)
+                    {
+                        <div class="mb-4">
+                            <h6 class="mb-2">Night Time Acuity</h6>
+                            <table class="table table-bordered borderTable">
+                                <thead>
+                                    <tr>
+                                        <th>Eye</th>
+                                        <th>Corrected</th>
+                                        <th>Not Corrected</th>
+                                        <th>Not Tested</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.ShowNightTimeAcuityRightEye)
+                                    {
+                                        <tr>
+                                            <td>Right</td>
+                                            <td>@Model.BvsNightTimeAcuityRightCorrectedFormatted</td>
+                                            <td>@Model.BvsNightTimeAcuityRightNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsNightTimeAcuityRightNotTested)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.ShowNightTimeAcuityLeftEye)
+                                    {
+                                        <tr>
+                                            <td>Left</td>
+                                            <td>@Model.BvsNightTimeAcuityLeftCorrectedFormatted</td>
+                                            <td>@Model.BvsNightTimeAcuityLeftNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsNightTimeAcuityLeftNotTested)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.ShowNightTimeAcuityBothEyes)
+                                    {
+                                        <tr>
+                                            <td>Both</td>
+                                            <td>@Model.BvsNightTimeAcuityBothCorrectedFormatted</td>
+                                            <td>@Model.BvsNightTimeAcuityBothNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsNightTimeAcuityBothNotTested)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    
+                    @if (Model.ShowContrastSensitivitySection)
+                    {
+                        <div class="mb-4">
+                            <h6 class="mb-2">Contrast Sensitivity</h6>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    @Html.DisplayFor(m => m.bvsLowContrast)
+                                </div>
+                                <div class="col-md-4">
+                                    @Html.DisplayFor(m => m.bvsIntermediateContrast)
+                                </div>
+                                <div class="col-md-4">
+                                    @Html.DisplayFor(m => m.bvsHighContrast)
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (Model.ShowGlareAcuitySection)
+                    {
+                        <div class="mb-4">
+                            <h6 class="mb-2">Glare Acuity</h6>
+                            <table class="table table-bordered borderTable">
+                                <thead>
+                                    <tr>
+                                        <th>Eye</th>
+                                        <th>Corrected</th>
+                                        <th>Not Corrected</th>
+                                        <th>Not Tested</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.ShowGlareAcuityRightEye)
+                                    {
+                                        <tr>
+                                            <td>Right</td>
+                                            <td>@Model.BvsGlareAcuityRightCorrectedFormatted</td>
+                                            <td>@Model.BvsGlareAcuityRightNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsGlareAcuityRightNotTested)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.ShowGlareAcuityLeftEye)
+                                    {
+                                        <tr>
+                                            <td>Left</td>
+                                            <td>@Model.BvsGlareAcuityLeftCorrectedFormatted</td>
+                                            <td>@Model.BvsGlareAcuityLeftNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsGlareAcuityLeftNotTested)</td>
+                                        </tr>
+                                    }
+                                    @if (Model.ShowGlareAcuityBothEyes)
+                                    {
+                                        <tr>
+                                            <td>Both</td>
+                                            <td>@Model.BvsGlareAcuityBothCorrectedFormatted</td>
+                                            <td>@Model.BvsGlareAcuityBothNotCorrectedFormatted</td>
+                                            <td>@Html.DisplayFor(m => m.bvsGlareAcuityBothNotTested)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            }
+            
+            @if (Model.ShowBasicVisualSkillsComments)
+            {
+                <div class="row mt-3">
+                    <div class="col">
+                        @Html.DisplayFor(m => m.bvsComments)
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (Model.ShowVisualFieldsSection)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Visual Fields</h5>
+            
+            @if (Model.ShowMethodOfTesting && Model.vfMethodOfTesting?.Count > 0)
+            {
+                <div class="row mb-3">
+                    <div class="col">
+                        <h6>Method of Testing</h6>
+                        @for (var i = 0; i < Model.vfMethodOfTesting.Count; i++)
+                        {
+                            var method = Model.vfMethodOfTesting[i];
+                            <div class="mb-2">@method.OptionText</div>
+                        }
+                    </div>
+                </div>
+            }
+            
+            @if (Model.ShowObservations && Model.vfObservations?.Count > 0)
+            {
+                <div class="row mb-3">
+                    <div class="col">
+                        <h6>Observations</h6>
+                        @for (var i = 0; i < Model.vfObservations.Count; i++)
+                        {
+                            var observation = Model.vfObservations[i];
+                            <div class="mb-2">@observation.OptionText</div>
+                        }
+                    </div>
+                </div>
+            }
+            
+            <div class="row">
+                @if (Model.ShowVisualFieldsRightEye)
+                {
+                    <div class="col-md-6">
+                        <h6>Right Eye</h6>
+                        <table class="table table-bordered">
+                            @if (!string.IsNullOrEmpty(Model.vfRightEyeSawTarget))
+                            {
+                                <tr>
+                                    <td><strong>Saw Target:</strong></td>
+                                    <td>@Model.vfRightEyeSawTarget</td>
+                                </tr>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.vfRightDidNotSeeTarget))
+                            {
+                                <tr>
+                                    <td><strong>Did Not See Target:</strong></td>
+                                    <td>@Model.vfRightDidNotSeeTarget</td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                }
+                
+                @if (Model.ShowVisualFieldsLeftEye)
+                {
+                    <div class="col-md-6">
+                        <h6>Left Eye</h6>
+                        <table class="table table-bordered">
+                            @if (!string.IsNullOrEmpty(Model.vfLeftEyeSawTarget))
+                            {
+                                <tr>
+                                    <td><strong>Saw Target:</strong></td>
+                                    <td>@Model.vfLeftEyeSawTarget</td>
+                                </tr>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.vfLeftDidNotSeeTarget))
+                            {
+                                <tr>
+                                    <td><strong>Did Not See Target:</strong></td>
+                                    <td>@Model.vfLeftDidNotSeeTarget</td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.ShowOculomotorScreeningSection)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Oculomotor Screening</h5>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    @if (Model.osEyeAlignment.HasValue)
+                    {
+                        @Html.DisplayFor(m => m.OsEyeAlignmentText)
+                    }
+                    
+                    @if (Model.ShowOcularPursuits)
+                    {
+                        <div class="mt-3">
+                            <h6>Ocular Pursuits</h6>
+                            @if (Model.osSmooth.HasValue && Model.osSmooth.Value)
+                            {
+                                <div>Smooth Pursuit: Yes</div>
+                            }
+                            @if (Model.osJerky.HasValue && Model.osJerky.Value)
+                            {
+                                <div>Jerky Movement: Yes</div>
+                            }
+                            @if (Model.osNystagmus.HasValue && Model.osNystagmus.Value)
+                            {
+                                <div>Nystagmus: Yes</div>
+                            }
+                        </div>
+                    }
+                    
+                    @if (Model.ShowOculomotorScreeningComments)
+                    {
+                        <div class="mt-3">
+                            @Html.DisplayFor(m => m.osComments)
+                        </div>
+                    }
+                </div>
+                
+                <div class="col-md-6">
+                    @if (Model.ShowPointOfConvergence)
+                    {
+                        @Html.DisplayFor(m => m.OsPointofConvergenceText)
+                    }
+                    
+                    @if (Model.ShowConvergenceComments)
+                    {
+                        @Html.DisplayFor(m => m.osPointofConvergenceComments)
+                    }
+                    
+                    @if (Model.ShowOculomotorScreeningOptions)
+                    {
+                        <div class="mt-3">
+                            @if (Model.osStereopsisDepthPerception.HasValue)
+                            {
+                                @Html.DisplayFor(m => m.OsStereopsisDepthPerceptionText)
+                            }
+                            @if (Model.osRangeofMotion.HasValue)
+                            {
+                                @Html.DisplayFor(m => m.OsRangeofMotionText)
+                            }
+                            @if (Model.osLocalizationFixation.HasValue)
+                            {
+                                @Html.DisplayFor(m => m.OsLocalizationFixationText)
+                            }
+                            @if (Model.osLateralPhoria.HasValue)
+                            {
+                                @Html.DisplayFor(m => m.OsLateralPhoriaText)
+                            }
+                            @if (Model.osVerticalPhoria.HasValue)
+                            {
+                                @Html.DisplayFor(m => m.OsVerticalPhoriaText)
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.ShowIntermediateVisualSkillsSection)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Intermediate Visual Skills</h5>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Visual Attention and Scanning</h6>
+                    
+                    @if (!string.IsNullOrEmpty(Model.ivsEvidenceOfNeglecthemiInattention))
+                    {
+                        @Html.DisplayFor(m => m.ivsEvidenceOfNeglecthemiInattention)
+                    }
+                    
+                    @if (Model.ivsSaccades.HasValue)
+                    {
+                        @Html.DisplayFor(m => m.IvsSaccadesText)
+                    }
+                    
+                    @if (Model.ShowStructuredTasks)
+                    {
+                        <div class="mt-3">
+                            <h6>Structured Tasks</h6>
+                            @if (Model.ivsCancellationsTasks.HasValue)
+                            {
+                                @Html.DisplayFor(m => m.IvsCancellationsTasksText)
+                            }
+                            @if (Model.ivsLineBisectionTasks.HasValue)
+                            {
+                                @Html.DisplayFor(m => m.IvsLineBisectionTasksText)
+                            }
+                            @if (!string.IsNullOrEmpty(Model.ivsOther))
+                            {
+                                @Html.DisplayFor(m => m.ivsOther)
+                            }
+                        </div>
+                    }
+                </div>
+                
+                <div class="col-md-6">
+                    @if (Model.ShowUnstructuredTasks)
+                    {
+                        <div class="mt-3">
+                            <h6>Unstructured Tasks</h6>
+                            @if (Model.ivsVisualSearchPattern.HasValue)
+                            {
+                                @Html.DisplayFor(m => m.IvsVisualSearchPatternText)
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+            
+            @if (Model.ShowIntermediateVisualSkillsComments)
+            {
+                <div class="row mt-3">
+                    <div class="col">
+                        @Html.DisplayFor(m => m.ivsComments)
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (Model.ShowHighLevelVisualSkillsSection)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">High Level Visual Skills</h5>
+            
+            @if (Model.ShowVisualMemorySection)
+            {
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6>Visual Memory</h6>
+                        <div>
+                            @Html.DisplayFor(m => m.hlvsVisualMemoryImmediate)
+                            @Html.DisplayFor(m => m.hlvsVisualMemoryStorage)
+                            @Html.DisplayFor(m => m.hlvsVisualMemoryRetrieval)
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            <div class="row">
+                <div class="col-md-6">
+                    @Html.DisplayFor(m => m.hlvsFigureGround)
+                    @Html.DisplayFor(m => m.hlvsVisualClosure)
+                    @Html.DisplayFor(m => m.hlvsVisuoconstructionalSkills)
+                </div>
+                <div class="col-md-6">
+                    @Html.DisplayFor(m => m.hlvsVisuospatialAnalysis)
+                    @Html.DisplayFor(m => m.hlvsVisualMotorIntegration)
+                </div>
+            </div>
+            
+            @if (Model.ShowHighLevelVisualSkillsComments)
+            {
+                <div class="row mt-3">
+                    <div class="col">
+                        @Html.DisplayFor(m => m.hlvsComments)
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (Model.ShowVisionAssessmentCommentsSection)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Vision Assessment Comments</h5>
+            <div class="row">
+                <div class="col">
+                    @Html.DisplayFor(m => m.visionAssessmentComments)
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,140 @@
+@model SLPComplexPatientCareNeedsModel
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.Domain.Models.Documents.Shared
+
+<h6 class="mb-2 border-bottom">Complex Patient Care Needs</h6>
+
+@if (Model.Present?.Any() == true)
+{
+    <div class="row px-4 mb-3">
+        <div class="col">
+            <div class="pb-1">
+                <span class="fw-bold">Present: </span>
+                @Html.FormatOptionListBase(Model.Present)
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.TrachStatusSectionExists)
+{
+    <div class="row px-4 mb-3">
+        <div class="col">
+            <h6 class="border-bottom">Trach Status</h6>
+            @Html.DisplayFor(m => m.DateofOriginalTrachPlacement, "dateTime")
+            @Html.DisplayFor(m => m.DateofMostRecentTrachChange, "dateTime")
+
+            @if (Model.TrachTubeType?.Any() == true)
+            {
+                <div class="pb-1">
+                    <span class="fw-bold">Trach Tube Type: </span>
+                    @Html.FormatOptionListBase(Model.TrachTubeType)
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.SizeOther))
+            {
+                @Html.DisplayFor(m => m.SizeOther)
+            }
+            else if (!string.IsNullOrWhiteSpace(Model.Size))
+            {
+                @Html.DisplayFor(m => m.Size)
+            }
+
+            @if (Model.CuffDetails?.Any() == true)
+            {
+                <div class="pb-1">
+                    <span class="fw-bold">Cuff Details: </span>
+                    @Html.FormatOptionListBase(Model.CuffDetails)
+                </div>
+            }
+
+            @Html.DisplayFor(m => m.TrachCollar)
+
+            @Html.DisplayFor(m => m.TrachComments, "Multiline")
+        </div>
+    </div>
+}
+
+@if (Model.MechanicalVentilationSectionExists)
+{
+    <div class="row px-4 mb-3">
+        <div class="col">
+            <h6 class="border-bottom">Mechanical Ventilation</h6>
+
+            @if (Model.NeedforMechanicalVentilation?.Any() == true)
+            {
+                <div class="pb-1">
+                    <span class="fw-bold">Need for Mechanical Ventilation: </span>
+                    @Html.FormatOptionListBase(Model.NeedforMechanicalVentilation)
+                </div>
+            }
+
+            @Html.DisplayFor(m => m.Hme)
+            @Html.DisplayFor(m => m.HmeComments, "Multiline")
+        </div>
+    </div>
+}
+
+@if (Model.VentilationSettingsExists)
+{
+    <div class="px-4 pb-1">
+        <span class="mb-3 fw-bold">Vent Settings</span>
+        <div class="col px-4">
+            @Html.DisplayFor(m => m.TidalVolume, "int")
+            @Html.DisplayFor(m => m.FiO2, "int")
+            @Html.DisplayFor(m => m.Peep, "int")
+            @Html.DisplayFor(m => m.Rr, "int")
+        </div>
+        @Html.DisplayFor(m => m.VentComments, "Multiline")
+    </div>
+}
+
+@if (Model.SuctioningSectionExists)
+{
+    <div class="px-4 mb-3">
+        <h6 class="border-bottom">Suctioning</h6>
+
+        @if (Model.SuctioningPerformed?.Any() == true)
+        {
+            <div class="pb-1">
+                <span class="fw-bold">Suctioning Performed: </span>
+                @Html.FormatOptionListBase(Model.SuctioningPerformed)
+            </div>
+        }
+
+        @if (Model.SuctioningPerformedBy?.Any() == true)
+        {
+            <div class="pb-1">
+                <span class="fw-bold">Suctioning Performed By: </span>
+                @Html.FormatOptionListBase(Model.SuctioningPerformedBy)
+            </div>
+        }
+        @Html.DisplayFor(m => m.SecretionsDescription, "Multiline")
+    </div>
+}
+
+@if (Model.OtherCriticalCareSectionExists)
+{
+    <div class="row px-4 mb-3">
+        <div class="col">
+            <h6 class="border-bottom">Other Critical Care Details</h6>
+            @Html.DisplayFor(m => m.VapothermSettings)
+            @Html.DisplayFor(m => m.NumberOfChestTubes, "int")
+            @Html.DisplayFor(m => m.DrainsLocation)
+            @Html.DisplayFor(m => m.WoundVacLocation)
+            @if (!string.IsNullOrWhiteSpace(Model.NutritionOther))
+            {
+                @Html.DisplayFor(m => m.NutritionOther)
+            }
+            else if (!string.IsNullOrWhiteSpace(Model.Nutrition))
+            {
+                @Html.DisplayFor(m => m.Nutrition)
+            }
+        </div>
+    </div>
+}
+
+<div class="row px-4 mb-3">
+    @Html.DisplayFor(m => m.ComplexPatientCareNeedsComments, "Multiline")
+</div>

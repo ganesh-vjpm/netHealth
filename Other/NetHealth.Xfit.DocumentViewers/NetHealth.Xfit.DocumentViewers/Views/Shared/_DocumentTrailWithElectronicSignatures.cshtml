@@ -1,0 +1,19 @@
+﻿@model  BaseDocumentModel
+
+<div class="my-3">
+    <div>
+        @foreach (var documentTrail in Model.DocumentTrailWithSignatures)
+        {
+            <div class="row py-1 mx-0 mb-2">
+                <div class="col-11 px-0  border-bottom">
+                    <strong>@documentTrail.SubmittedDate Version Electronically Signed By:</strong>
+                </div>
+            </div>
+
+            @foreach (var signature in documentTrail.Signatures)
+            {
+                await Html.RenderPartialAsync("_ElectronicSignature", signature, new ViewDataDictionary(ViewData) { { "ShowLicenseNumber", Model.ShowLicenseNumber } });
+            }
+        }
+    </div>
+</div>

@@ -1,0 +1,344 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using System.Linq
+@model PatientProfileDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="container-fluid">
+    @if (Model.HasLanguageStatusInfo)
+    {
+        <h4>Language Status</h4>
+    }
+    @if (Model.HasReasonForReferral)
+    {
+        <div class="mb-2">
+            <strong>@Html.DisplayNameFor(m => m.ReasonForReferral):</strong> @Model.GetReasonForReferralText()
+        </div>
+    }
+    @if (Model.HasPrimaryLanguageInfo)
+    {
+        <div class="mt-3 mb-2">
+            <strong>@Html.DisplayNameFor(m => m.PrimaryLanguage):</strong>
+            @Html.GetOtherValueOnly(m => m.PrimaryLanguageText, Model.PrimaryLanguageOther)
+        </div>
+    }
+
+    @if (Model.HasOtherLanguagesInfo)
+    {
+        <div class="mb-2">
+            <strong>@Html.DisplayNameFor(m => m.OtherLanguages):</strong>
+            @Model.OtherLanguagesText
+        </div>
+    }
+
+    @if (Model.HasPreferredLanguageInfo)
+    {
+        <div class="mt-3 mb-2">
+            <strong>Preferred Language</strong>
+        </div>
+        <div class="ml-3">
+            @if (!string.IsNullOrEmpty(Model.PreferredSpokenLanguageText))
+            {
+                <div class="mb-1">
+                    <strong>Spoken:</strong>
+                    @Html.GetOtherValueOnly(m => m.PreferredSpokenLanguageText, Model.PreferredSpokenLanguageOther)
+                </div>
+            }
+            @if (!string.IsNullOrEmpty(Model.PreferredWrittenLanguageText))
+            {
+                <div class="mb-1">
+                    <strong>Written:</strong>
+                    @Html.GetOtherValueOnly(m => m.PreferredWrittenLanguageText, Model.PreferredWrittenLanguageOther)
+                </div>
+            }
+            @if (!string.IsNullOrEmpty(Model.PreferredHealthCareLanguageText))
+            {
+                <div class="mb-1">
+                    <strong>Health Care Discussions:</strong>
+                    @Html.GetOtherValueOnly(m => m.PreferredHealthCareLanguageText, Model.PreferredHealthCareLanguageOther)
+                </div>
+            }
+        </div>
+    }
+
+    @if (Model.HasOtherLanguagesSpokenInHomeInfo)
+    {
+        <div class="mt-3 mb-2">
+            <strong>@Html.DisplayNameFor(m => m.OtherLanguagesSpokenInTheHome):</strong>
+            @Model.OtherLanguagesSpokenInTheHomeText
+        </div>
+    }
+    
+    @if (Model.HasInterpreterNeededInfo)
+    {
+        <div class="mt-3 mb-2">
+            <strong>@Html.DisplayNameFor(m => m.InterpreterNeeded):</strong>
+            @(Model.InterpreterNeeded.Value == 1 ? "Yes" : "No")
+        </div>
+    }
+
+    @if (Model.HasInterpreterIdInfo)
+    {
+        <div class="mb-2">
+            <strong>@Html.DisplayNameFor(m => m.InterpreterId):</strong>
+            @Model.InterpreterId
+        </div>
+    }
+
+    @if (Model.HasPriorFunctionalStatus)
+    {
+        <div class="mt-3 mb-2">
+            <strong>Prior Functional Status</strong>
+        </div>
+        <div class="ml-3">
+            @Html.DisplayFor(m => m.SelfCareText)
+            @Html.DisplayFor(m => m.FunctionalMobilityText)
+        </div>
+    }
+
+    <div class="mt-3">
+        @Html.DisplayFor(m => m.HandDominanceText)
+    </div>
+
+    <div class="mt-3">
+        @Html.DisplayFor(m => m.BarriersToLearning, "Multiline")
+    </div>
+
+    @if (Model.HasEducationInfo)
+    {
+        @if (!string.IsNullOrEmpty(Model.HighestLevelOfEducationText))
+        {
+            <div class="mt-3 mb-1">
+                <strong>@Html.DisplayNameFor(m => m.HighestLevelOfEducation):</strong>
+                @Html.GetOtherValueOnly(m => m.HighestLevelOfEducationText, Model.HighestLevelOfEducationOther)
+            </div>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.CurrentSchoolSettingText))
+        {
+            <div class="mb-1">
+                <strong>@Html.DisplayNameFor(m => m.CurrentSchoolSetting):</strong>
+                @Html.GetOtherValueOnly(m => m.CurrentSchoolSettingText, Model.CurrentSchoolSettingOther)
+            </div>
+        }
+    }
+
+    @if (Model.HasIdentifiedLearningDisabilities)
+    {
+        <div class="mt-3 mb-2">
+            <strong>@Html.DisplayNameFor(m => m.IdentifiedLearningDisabilities):</strong> @Model.GetIdentifiedLearningDisabilitiesText()
+        </div>
+    }
+
+    @if (Model.HasTutoringServices)
+    {
+        <div class="mt-3 mb-2">
+            <strong>@Html.DisplayNameFor(m => m.TutoringServices):</strong> @Model.GetTutoringServicesText()
+        </div>
+    }
+
+    @if (Model.HasCurrentVocationalSetting)
+    {
+        <div class="mt-3 mb-2">
+            <strong>@Html.DisplayNameFor(m => m.CurrentVocationalSetting):</strong> @Model.GetCurrentVocationalSettingText()
+        </div>
+    }
+
+    @if (Model.HasCulturalConsideration)
+    {
+        <div class="mt-3 mb-3">
+            <strong>@Html.DisplayNameFor(m => m.CulturalConsideration):</strong> @Model.GetCulturalConsiderationText()
+        </div>
+    }
+
+    @if (Model.HasConcomitantFactor)
+    {
+        <div class="ml-3 mb-3">
+            <div class="row mb-1">
+                @if (Model.HasConcomitantFactorLeftRightValues && Model.HasConcomitantFactorComments)
+                {
+                    <div class="col-3"><strong>Concomitant Factors</strong></div>
+                    <div class="col-1 text-center"><strong>Left</strong></div>
+                    <div class="col-1 text-center"><strong>Right</strong></div>
+                    <div class="col-4"><strong>Comments</strong></div>
+                }
+                else if (Model.HasConcomitantFactorLeftRightValues)
+                {
+                    <div class="col-3"><strong>Concomitant Factors</strong></div>
+                    <div class="col-1 text-center"><strong>Left</strong></div>
+                    <div class="col-1 text-center"><strong>Right</strong></div>
+                }
+                else if (Model.HasConcomitantFactorComments)
+                {
+                    <div class="col-3"><strong>Concomitant Factors</strong></div>
+                    <div class="col-4"><strong>Comments</strong></div>
+                }
+                else
+                {
+                    <div class="col-12"><strong>Concomitant Factors</strong></div>
+                }
+            </div>
+            @foreach (var factor in Model.ConcomitantFactor.Where(f => !string.IsNullOrEmpty(f.Text)))
+            {
+                <div class="row mb-1">
+                    @if (Model.HasConcomitantFactorLeftRightValues && Model.HasConcomitantFactorComments)
+                    {
+                        <div class="col-3">@factor.Text</div>
+                        <div class="col-1 text-center">@Model.GetLeftDisplayText(factor)</div>
+                        <div class="col-1 text-center">@Model.GetRightDisplayText(factor)</div>
+                        <div class="col-4">@factor.Comments</div>
+                    }
+                    else if (Model.HasConcomitantFactorLeftRightValues)
+                    {
+                        <div class="col-3">@factor.Text</div>
+                        <div class="col-1 text-center">@Model.GetLeftDisplayText(factor)</div>
+                        <div class="col-1 text-center">@Model.GetRightDisplayText(factor)</div>
+                    }
+                    else if (Model.HasConcomitantFactorComments)
+                    {
+                        <div class="col-3">@factor.Text</div>
+                        <div class="col-4">@factor.Comments</div>
+                    }
+                    else
+                    {
+                        <div class="col-12">@factor.Text</div>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    @Html.DisplayFor(m => m.LifestyleContext, "Multiline")
+
+    @if (Model.HasHomeEnvironmentData)
+    {
+        <div class="mt-3 mb-2">
+            <strong>Home Environment:</strong>
+        </div>
+        <div class="ml-3 mb-3">
+            @if (!string.IsNullOrEmpty(Model.LivesWithText))
+            {
+                <div>Lives @Model.LivesWithText.ToLower()</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.HomeLevelText))
+            {
+                <div>Home is @Model.HomeLevelText.ToLower()</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.EntrancetoHomeText))
+            {
+                <div>Entrance to home - @Model.EntrancetoHomeText</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.HandrailsAtEntranceText))
+            {
+                <div>Handrails at entrance - @Model.HandrailsAtEntranceText</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.InsideHomeText))
+            {
+                <div>Inside home - @Model.InsideHomeText</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.HandrailsInsideHomeText))
+            {
+                <div>Handrails inside home - @Model.HandrailsInsideHomeText</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.BedroomAccessibilityText))
+            {
+                <div>Bedroom Accessibility - @Model.BedroomAccessibilityText</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.BathroomAccessibilityText))
+            {
+                <div>Bathroom Accessibility - @Model.BathroomAccessibilityText</div>
+            }
+            @if (!string.IsNullOrEmpty(Model.KitchenAccessibilityText))
+            {
+                <div>Kitchen Accessibility - @Model.KitchenAccessibilityText</div>
+            }
+            @if (Model.ShowBathSafetyTextSection)
+            {
+                <div>
+                    Bath Safety - @Model.BathSafetyText
+                </div>
+            }
+            else if (Model.ShowBathSafetyMultipleTextSection)
+            {
+                <div>
+                    Bath Safety - @Model.BathSafetyMultipleText
+                </div>
+            }
+        </div>
+    }
+
+    @Html.DisplayFor(m => m.HomeEnvironmentComments, "Multiline")
+
+    @if (Model.HasRiskFactors)
+    {
+        <div class="mt-3 mb-2">
+            <strong>Self-Reported Risk Factors/Behaviors:</strong>
+        </div>
+        <div class="ml-3 mb-3">
+            @if (Model.RiskNoneReported == true)
+            {
+                <div>None reported</div>
+            }
+            @if (Model.AlcoholUse == true)
+            {
+                <div>@Model.GetRiskFactorText("Alcohol use", Model.AlcoholUseComments)</div>
+            }
+            @if (Model.EducationalLimitation == true)
+            {
+                <div>@Model.GetRiskFactorText("Educational limitations", Model.EducationalLimitationComments)</div>
+            }
+            @if (Model.HighRiskAthletic == true)
+            {
+                <div>@Model.GetRiskFactorText("High risk athletic/recreational activities", Model.HighRiskAthleticComments)</div>
+            }
+            @if (Model.HomeEnvironment == true)
+            {
+                <div>@Model.GetRiskFactorText("Home environment", Model.HomeEnvironmentFactorComments)</div>
+            }
+            @if (Model.IllicitDrugUse == true)
+            {
+                <div>@Model.GetRiskFactorText("Illicit drug use", Model.IllicitDrugComments)</div>
+            }
+            @if (Model.MarijuanaUse == true)
+            {
+                <div>@Model.GetRiskFactorText("Marijuana use", Model.MarijuanaUseComments)</div>
+            }
+            @if (Model.NutritionIssue == true)
+            {
+                <div>@Model.GetRiskFactorText("Nutrition/Hydration issues", Model.NutritionIssueComments)</div>
+            }
+            @if (Model.PsychologicalChallenge == true)
+            {
+                <div>@Model.GetRiskFactorText("Psychosocial challenges", Model.PsychologicalChallengeComments)</div>
+            }
+            @if (Model.SedentaryJob == true)
+            {
+                <div>@Model.GetRiskFactorText("Sits most of the day or sedentary job", Model.SedentaryJobComments)</div>
+            }
+            @if (Model.TobaccoUse == true)
+            {
+                <div>@Model.GetRiskFactorText("Tobacco use", Model.TobaccoComments)</div>
+            }
+            @if (Model.OtherRiskFactor == true)
+            {
+                <div>@Model.GetRiskFactorText("Other", Model.OtherRiskFactorComments)</div>
+            }
+        </div>
+    }
+
+    @Html.DisplayFor(m => m.Precautions, "Multiline")
+
+    @if (Model.AdvancedDirectives.HasValue)
+    {
+        <div class="mt-3 mb-1">
+            <strong>@Html.DisplayNameFor(m => m.AdvancedDirectives):</strong> @(Model.AdvancedDirectives.Value ? "Yes" : "No")
+        </div>
+        @Html.DisplayFor(m => m.AdvancedDirectivesComments, "Multiline")
+    }
+</div> 

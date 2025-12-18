@@ -1,0 +1,19 @@
+﻿@model List<BarrierModel>
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+
+
+<ul class="barriersList">
+    @foreach (var barrier in Model)
+    {      
+        @if (barrier.Print.HasValue && barrier.Print.Value)
+        {
+            <li>
+                @($"{barrier.BarrierDescription}.")
+                @if (!string.IsNullOrWhiteSpace(barrier.BarrierComment))
+                    @($"({barrier.BarrierComment})")
+
+            </li>
+        }
+    }
+</ul>

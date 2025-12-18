@@ -1,0 +1,316 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model MedicalHistoryDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<style>
+    .medicalHistory .smallSpace {
+        width: 5px;
+    }
+
+    .medicalHistory .sectionHeader {
+        font-style: italic;
+        font-weight: bold;
+    }
+
+    .text-decoration-underline {
+        text-decoration: underline;
+    }
+</style>
+
+<!-- Information Obtained Section -->
+<div class="row">
+    <div class="col-12">
+        @await Html.PartialAsync("_InformationObtainedFrom", Model)
+    </div>
+</div>
+
+<!-- Past Medical History Section -->
+<div class="row mb-4">
+    <div class="col">
+        <h5 class="mb-3 border-bottom">Past Medical History</h5>
+
+        <!-- Medical History Lines -->
+        <div class="row">
+            <div class="col">
+                <table class="table table-borderless w-100">
+                    @if (Model.MedicalHistoryLines?.Count > 0)
+                    {
+                        @if (Model.ICD9CodeLines.Count > 0)
+                        {
+                            <thead>
+                                <tr class="text-decoration-underline font-weight-bold">
+                                    ICD-9 Codes
+                                </tr>
+                                <tr>
+                                    <td><strong>Code</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Description</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Onset Date</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Comment</strong></td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var i = 0; i < Model.ICD9CodeLines.Count; i++)
+                                {
+                                    var item = Model.ICD9CodeLines[i];
+                                    <tr>
+                                        <td>@item.ICD9Code.ICD9Code</td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.ICD9Code.Description</td>
+                                        <td>&nbsp;</td>
+                                        <td class="align-top">
+                                            @if (item.HistoryDate.HasValue)
+                                            {
+                                                @item.HistoryDate.Value.ToString("d")
+                                            }
+                                        </td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.Comment</td>
+                                    </tr>
+                                    @if (item.RelatedICD10 != null && item.RelatedICD10.ICD10Code != null)
+                                    {
+                                        <tr>
+                                            <td>&nbsp;</td>
+                                            <td class="align-top">
+                                                <b>Related ICD-10 Code: </b>@item.RelatedICD10.ICD10Code - @item.RelatedICD10.Description
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        }
+
+                        @if (Model.ICD10CodeLines.Count > 0)
+                        {
+                            <thead>
+                                <tr class="text-decoration-underline font-weight-bold">
+                                    ICD-10 Codes
+                                </tr>
+                                <tr>
+                                    <td><strong>Code</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Description</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Onset Date</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Comment</strong></td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var i = 0; i < Model.ICD10CodeLines.Count; i++)
+                                {
+                                    var item = Model.ICD10CodeLines[i];
+                                    <tr>
+                                        <td>@item.ICD10Code.ICD10Code</td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.ICD10Code.Description</td>
+                                        <td>&nbsp;</td>
+                                        <td>
+                                            @if (item.HistoryDate.HasValue)
+                                            {
+                                                @item.HistoryDate.Value.ToString("d")
+                                            }
+                                        </td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.Comment</td>
+                                    </tr>
+                                    @if (item.RelatedICD9 != null && item.RelatedICD9.ICD9Code != null)
+                                    {
+                                        <tr>
+                                            <td>&nbsp;</td>
+                                            <td class="align-top">
+                                                <b>Related ICD-9 Code: </b>@item.RelatedICD9.ICD9Code - @item.RelatedICD9.Description
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        }
+
+                        @if (Model.CustomCodeLines.Count > 0)
+                        {
+                            <thead>
+                                <tr>
+                                    <td><strong>Description</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Onset Date</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Comment</strong></td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var i = 0; i < Model.CustomCodeLines.Count; i++)
+                                {
+                                    var item = Model.CustomCodeLines[i];
+                                    <tr>
+                                        <td>@item.Name</td>
+                                        <td>&nbsp;</td>
+                                        <td class="align-top">
+                                            @if (item.HistoryDate.HasValue)
+                                            {
+                                                @item.HistoryDate.Value.ToString("d")
+                                            }
+                                        </td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.Comment</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        }
+
+                    }
+
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pertinent Negatives -->
+<div class="row mb-4">
+    <div class="col">
+        <h5 class="mb-3 border-bottom">Pertinent Negatives</h5>
+        <div class="row">
+            <div class="col">
+                <table class="table table-borderless w-100">
+                    @if (Model.PerNegHistoryLines?.Count > 0)
+                    {
+                        @if (Model.PerNegIcd9Lines.Count > 0)
+                        {
+                            <thead>
+                                <tr class="text-decoration-underline font-weight-bold">
+                                    ICD-9 Codes
+                                </tr>
+                                <tr>
+                                    <td><strong>Code</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Description</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Comment</strong></td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var i = 0; i < Model.PerNegIcd9Lines.Count; i++)
+                                {
+                                    var item = Model.PerNegIcd9Lines[i];
+                                    <tr>
+                                        <td>@item.ICD9Code.ICD9Code</td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.ICD9Code.Description</td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.PerNegComment</td>
+                                    </tr>
+                                    @if (item.RelatedICD10 != null && item.RelatedICD10.ICD10Code != null)
+                                    {
+                                        <tr>
+                                            <td>&nbsp;</td>
+                                            <td class="align-top">
+                                                <b>Related ICD-10 Code: </b>@item.RelatedICD10.ICD10Code - @item.RelatedICD10.Description
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        }
+
+                        @if (Model.PerNegIcd10Lines.Count > 0)
+                        {
+                            <thead>
+                                <tr class="text-decoration-underline font-weight-bold">
+                                    ICD-10 Codes
+                                </tr>
+                                <tr>
+                                    <td><strong>Code</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Description</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Comment</strong></td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var i = 0; i < Model.PerNegIcd10Lines.Count; i++)
+                                {
+                                    var item = Model.PerNegIcd10Lines[i];
+                                    <tr>
+                                        <td>@item.ICD10Code.ICD10Code</td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.ICD10Code.Description</td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.PerNegComment</td>
+                                    </tr>
+                                    @if (item.RelatedICD9 != null && item.RelatedICD9.ICD9Code != null)
+                                    {
+                                        <tr>
+                                            <td>&nbsp;</td>
+                                            <td class="align-top">
+                                                <b>Related ICD-9 Code: </b>@item.RelatedICD9.ICD9Code - @item.RelatedICD9.Description
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        }
+
+                        @if (Model.PerNegCustomCodeLines.Count > 0)
+                        {
+                            <thead>
+                                <tr>
+                                    <td><strong>Description</strong></td>
+                                    <td>&nbsp;</td>
+                                    <td><strong>Comment</strong></td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var i = 0; i < Model.PerNegCustomCodeLines.Count; i++)
+                                {
+                                    var item = Model.PerNegCustomCodeLines[i];
+                                    <tr>
+                                        <td>@item.DiagnosisName</td>
+                                        <td>&nbsp;</td>
+                                        <td>@item.PerNegComment</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        }
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Changes Section -->
+@if (!string.IsNullOrEmpty(Model.Changes) || !string.IsNullOrEmpty(Model.ChangeComments))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Changes</h5>
+            <div class="mb-2">
+                @Html.DisplayFor(m => m.Changes)
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.ChangeComments))
+            {
+                <div class="mb-2">
+                    <span class="font-weight-bold">Tests/Procedures, Falls and Pain since last @(Model.VisitLabel) Comments</span><br />
+                    @Html.ReplaceLineBreaksForHTMLAndSanitize(m => m.ChangeComments)
+                </div>
+            }
+        </div>
+    </div>
+}

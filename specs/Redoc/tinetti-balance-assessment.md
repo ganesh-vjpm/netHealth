@@ -1,26 +1,153 @@
-# Tinetti Balance Assessment – Mandatory Fields Smoke Test
+# Tinetti Balance Assessment Document – Enhanced Workflow with Document Versioning
 
 ## Objective
-Verify that a user can create a Tinetti Balance Assessment by filling only mandatory fields, save it successfully, and confirm the saved values appear correctly in the Document Viewer.
+Verify that a user can create a Tinetti Balance Assessment Document, save it, edit it to create a new version, verify version differences in the Document Viewer, and complete cleanup.
 
-## Scenario: Save mandatory fields and verify in Document Viewer
+## Scenario: Complete Document Lifecycle with Version Verification
 
-1. Launch the XFIT application.
-2. Log in using valid credentials (mganesh/Simplify!123).
-3. Create a new patient with random first and last name.
-4. Start a visit with Primary Therapist: 1Provider, 1Test.
-5. Navigate to the **Tinetti Balance Assessment** document creation page.
-6. Fill **ONLY mandatory fields** (to be identified during test execution/analysis).
-7. Click **Save**.
-8. Confirm no validation errors appear.
-9. Navigate to the **Document Viewer** by clicking the search icon.
-10. Open the newly created Tinetti Balance Assessment document.
-11. Verify each mandatory field value matches what was entered.
-12. Verify Patient Name and Primary Therapist are displayed correctly.
+**Seed:** `tests/seed.spec.ts`
 
-## Expected Result
-- Document saves successfully.
-- No validation errors appear.
-- The document is visible in Document Viewer.
-- Mandatory fields show the correct saved values.
-- Patient Name and Primary Therapist match the test data.
+### Steps:
+
+#### Part 1: Initial Setup and Document Creation (Version 1)
+1. Launch the XFIT application at `https://redoc-integration.nhsinc.com/`.
+2. Log in using valid credentials (username: mganesh, password: Simplify!123).
+3. Select facility "SQA" from the facility dropdown.
+4. Create a new patient with randomly generated first and last name.
+5. Click the **Start Visit** button.
+6. Select primary therapist "1Provider, 1Test" from the dropdown.
+7. Click the collapse arrow if visible to expand the document navigation menu.
+8. Navigate to the **Tinetti Balance Assessment** document from the left navigation menu.
+9. Wait for the document iframe to load (2 seconds).
+10. Fill **initial minimal data** for Version 1:
+    - Select/enter minimal valid data for first available field
+    - Select/enter minimal valid data for second available field
+    - Leave additional fields empty for Version 1
+11. Click **Save** button.
+12. Wait for save operation to complete (5 seconds).
+13. Verify the document check icon (fa-check) appears next to "Tinetti Balance Assessment" in the left menu.
+14. Click the search icon (fa-search) next to the document name.
+15. Click on the document link to open in Document Viewer.
+16. Wait for Document Viewer popup to open in new tab.
+17. In the Document Viewer popup, verify Version 1 content:
+    - Patient name matches the created patient
+    - Document title displays "Tinetti Balance Assessment"
+    - First field shows correct value from Version 1
+    - Second field shows correct value from Version 1
+    - Additional fields are empty or not displayed
+18. Close the Document Viewer tab and return to main application tab.
+
+#### Part 2: Re-open Document and Create Version 2
+19. Re-open the **Tinetti Balance Assessment** document by clicking on it in the left navigation menu.
+20. Wait for the document to load in the iframe (2 seconds).
+21. Verify existing data from Version 1 is displayed:
+    - First field shows value from Version 1
+    - Second field shows value from Version 1
+22. Add **one additional field entry** to create Version 2:
+    - Select/enter valid data for third available field
+23. Add any available comments field with text: "Version 2 - Added additional field data"
+24. Click **Save** button.
+25. Wait for save operation to complete (5 seconds).
+26. Verify the document check icon remains visible in the left menu.
+
+#### Part 3: Navigate to Document Viewer and Verify Two Versions
+27. Click the search icon (fa-search) next to "Tinetti Balance Assessment" in the left menu.
+28. Verify that the document list shows **two versions** with different timestamps:
+    - Version 1 (earlier timestamp)
+    - Version 2 (later timestamp/most recent)
+29. Click on **Version 2** (most recent) document link.
+30. Wait for Document Viewer popup to open in new tab (3 seconds).
+31. In Version 2 Document Viewer, verify the following data **exists**:
+    - Patient name matches the created patient
+    - First field shows value (original from Version 1)
+    - Second field shows value (original from Version 1)
+    - Third field shows value (NEW in Version 2)
+    - Comments display "Version 2 - Added additional field data" (NEW in Version 2)
+32. Close Version 2 Document Viewer tab.
+
+#### Part 4: Verify Version 1 Does NOT Contain Version 2 Data
+33. Click the search icon (fa-search) again next to the document name.
+34. Click on **Version 1** (earlier timestamp) document link.
+35. Wait for Version 1 Document Viewer to open in new tab (3 seconds).
+36. In Version 1 Document Viewer, verify:
+    - Patient name matches the created patient
+    - First field shows correct value
+    - Second field shows correct value
+    - Third field is **NOT displayed** or shows no value (confirm data does NOT exist in Version 1)
+    - Comments section is **empty** or not displayed (confirm comments do NOT exist in Version 1)
+37. Close Version 1 Document Viewer tab and return to main application tab.
+
+#### Part 5: Delete Patient and Cleanup
+38. Navigate to Patient Dashboard or search function.
+39. Use the Search function to locate the patient by last name.
+40. Click "View Patient" for the created patient.
+41. Select **Delete Patient** from the Quick Actions dropdown (ddlQuickActions).
+42. Confirm deletion by clicking **Yes** in the confirmation dialog.
+43. Wait for deletion to complete (8 seconds).
+44. Verify patient deletion was successful.
+
+## Expected Results
+
+### Version 1 Verification:
+- Document saves successfully with initial two fields
+- No additional fields or comments in Version 1
+- Document viewer displays only the two initial fields
+
+### Version 2 Verification:
+- Document edit saves successfully with additional field
+- Version 2 contains: Field 1, Field 2, Field 3, and Comments
+- System maintains both versions separately
+
+### Version Comparison:
+- Two distinct versions are visible in document list with different timestamps
+- **Version 2 shows:** All original fields + new field + comments
+- **Version 1 shows:** Only original fields, NO new field, NO comments
+- Version differences are accurately preserved and observable
+
+### Cleanup:
+- Patient deletion completes successfully
+- Patient no longer appears in search results
+
+## Document Field Details
+
+### Field Information:
+- Document-specific fields will vary based on the Tinetti Balance Assessment document type
+- Fields may be optional or mandatory depending on document configuration
+- Document supports versioning - each save creates a new version
+
+## Technical Implementation Notes
+
+### UI Identifiers:
+- Document navigation link text: `"Tinetti Balance Assessment"`
+- Check icon XPath: `"//a[text()='Tinetti Balance Assessment']/../..//i[@class='vertdoc-menu-icon fa fa-check']"`
+- Search icon XPath: `"//a[text()='Tinetti Balance Assessment']/../..//span/i[@class='vertdoc-menu-icon fa fa-search']"`
+- Save button: `getByRole('button', { name: 'Save', exact: true })`
+- Collapse arrow XPath: `"//a[@class='collapse-arrow collapse-icon']/i[@class='fa fa-angle-double-right']"`
+
+### Version Management:
+- Each save operation creates a new document version
+- Versions are timestamped and displayed in chronological order
+- Document Viewer displays version-specific data
+- Version history is preserved and accessible via search icon
+
+### Iframe Handling:
+- Document loads in iframe: `page.frameLocator('iframe').first()`
+- Wait for iframe content to load before interacting with form fields
+
+## Success Criteria Summary
+
+✅ Initial document creation saves successfully with two fields (Version 1)
+
+✅ Document can be reopened and edited
+
+✅ Second save creates Version 2 with additional field and comments
+
+✅ Document Viewer shows two distinct versions in the list
+
+✅ Version 2 contains all data: original fields + new field + comments
+
+✅ Version 1 contains only original data: no new field, no comments
+
+✅ Version differences are clearly observable and accurately preserved
+
+✅ Patient deletion completes successfully with no orphaned data

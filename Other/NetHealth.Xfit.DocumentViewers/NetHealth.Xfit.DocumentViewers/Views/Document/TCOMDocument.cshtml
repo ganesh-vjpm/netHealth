@@ -1,0 +1,28 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model TCOMDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.TcomID)
+     @Html.DisplayFor(m => m.Diagnosis)
+     @Html.DisplayFor(m => m.DiagnosisCode)
+     @Html.DisplayFor(m => m.ReferenceSiteValue)
+     @Html.DisplayFor(m => m.PulseOximetry)
+     @Html.DisplayFor(m => m.PhysicianNotes)
+     @Html.DisplayFor(m => m.ReferenceSiteDescription)
+     @Html.DisplayFor(m => m.NumberofPictures)
+     @Html.DisplayFor(m => m.PhotoFileExtension)
+     @Html.DisplayFor(m => m.TcomSites)
+     @Html.DisplayFor(m => m.NumberOfSites)
+     @Html.DisplayFor(m => m.PhotoMeasurementData)
+     @Html.DisplayFor(m => m.PhotoUser)
+     @Html.DisplayFor(m => m.PhotoDate)
+  </div>
+ </div> 

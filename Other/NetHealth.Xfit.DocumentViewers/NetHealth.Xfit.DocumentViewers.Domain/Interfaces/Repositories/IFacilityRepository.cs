@@ -1,0 +1,10 @@
+﻿using NetHealth.DocumentEntities;
+using System.Threading.Tasks;
+namespace NetHealth.Xfit.DocumentViewers.Domain
+{
+    public interface IFacilityRepository
+    {  
+        Task<Facility> GetFacility(int facilityId);
+
+    }
+}

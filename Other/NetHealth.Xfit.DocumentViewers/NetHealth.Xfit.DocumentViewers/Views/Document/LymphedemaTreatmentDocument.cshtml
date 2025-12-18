@@ -1,0 +1,363 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model LymphedemaTreatmentDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="container-fluid">
+    <!-- Photos Section -->
+    @if (Model.Properties.HasSetting(FacilitySettingsKeys.Photo) && Model.Photos?.Any() == true)
+    {
+        @await Html.PartialAsync("_documentPhotos", Model)
+    }
+
+    <!-- Location Section -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <h5>Location</h5>
+            <div class="row">
+                <div class="col-md-4">
+                    @Html.DisplayFor(m => m.LymphedemaLocation)
+                </div>
+                @if (Model.ShowMeasurementInterval)
+                {
+                    <div class="col-md-4">
+                        <div class="pb-1">
+                            <strong>Measurement Interval:</strong>
+                            <span>@Model.FormattedMeasurementInterval</span>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="row">
+                @if (Model.ShowOtherLocation)
+                {
+                    <div class="col-md-4">
+                        @Html.DisplayFor(m => m.OtherLocation)
+                    </div>
+                }
+                @if (Model.ShowReferenceLocation)
+                {
+                    <div class="col-md-4">
+                        @Html.DisplayFor(m => m.ReferenceLocation)
+                    </div>
+                }
+                @if (Model.ShowVolume)
+                {
+                    <div class="col-md-4">
+                        @Html.DisplayFor(m => m.VolumeDisplay)
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Measurements Section -->
+    @if (Model.ShowMeasurementsSection)
+    {
+        <div class="row mb-3">
+            <div class="col-12">
+                <h5>Measurements</h5>
+                @if (Model.Measurements?.Any(x => x.CircumferentialMeasurement.HasValue) == true)
+                {
+                    <table class="table table-sm w-50">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Distance From Reference</th>
+                                <th>Circumference</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var measurement in Model.Measurements.Where(m => m.CircumferentialMeasurement.HasValue))
+                            {
+                                <tr>
+                                    <td class="font-weight-bold text-right">@(measurement.RowNumber).</td>
+                                    <td>@(measurement.IntervalMeasurement) (@(Model.UseCentimeters ? "cm" : "mm"))</td>
+                                    <td>@measurement.CircumferentialMeasurement (@(Model.UseCentimeters ? "cm" : "mm"))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Etiology Section -->
+    @if (!string.IsNullOrWhiteSpace(Model.FormattedEtiology))
+    {
+        <div class="row mb-3">
+            <div class="col-12">
+                <h5>Etiology</h5>
+                <div class="pb-1">
+                    <span>@Model.FormattedEtiology</span>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Staging Section -->
+    @if (!string.IsNullOrWhiteSpace(Model.Staging))
+    {
+        <div class="row mb-3">
+            <div class="col-12">
+                <h5>Staging</h5>
+                <div class="pb-1">
+                    <span>@Model.Staging</span>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Skin Appearance Section -->
+    @if (Model.ShowSkinAppearanceSection)
+    {
+        <div class="row mb-3">
+            <div class="col-12">
+                <h5>Skin Appearance</h5>
+                <div class="row">
+                    <!-- Left Column: General, Texture, Sensation -->
+                    <div class="col-md-6">
+                        <!-- General Subsection -->
+                        @if (Model.ShowGeneralHeader)
+                        {
+                            <h6 class="col-6 text-center mt-4">General</h6>
+                        }
+                        @if (Model.ShowNormalGeneral)
+                        {
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="pb-1">
+                                        @Html.DisplayAs2ColumnFormat(m => m.SkinGeneralIsNormal)
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.ShowGeneralFields)
+                        {
+                            <div class="row">
+                                @if (Model.ShowStemmersSign)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.StemmersSign)</div>
+                                }
+                                @if (Model.ShowLymphorrhea)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Lymphorrhea)</div>
+                                }
+                                @if (Model.ShowOpenWounds)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.OpenWounds)</div>
+                                }
+                                @if (Model.ShowRednessOrErythema)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.RednessOrErythema)</div>
+                                }
+                                @if (Model.ShowHyperpigmentationOrHemosiderinStaining)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.HyperpigmentationOrHemosiderinStaining)</div>
+                                }
+                                @if (Model.ShowQualityOfEdema)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.QualityOfEdema)</div>
+                                }
+                                @if (Model.ShowDistributionOfEdema)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.DistributionOfEdema)</div>
+                                }
+                                @if (Model.ShowSuperficialLymphNodes)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.SuperficialLymphNodes)</div>
+                                }
+                                @if (Model.ShowPittingLevels)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.PittingLevels)</div>
+                                }
+                                @if (Model.ShowGeneralComments)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.GeneralComments)</div>
+                                }
+                            </div>
+                        }
+
+                        <!-- Texture Subsection -->
+                        @if (Model.ShowTextureHeader)
+                        {
+                            <h6 class="col-6 text-center mt-4">Texture</h6>
+                        }
+                        @if (Model.ShowNormalTexture)
+                        {
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="pb-1">
+                                        @Html.DisplayAs2ColumnFormat(m => m.SkinTextureIsNormal)
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.ShowTextureFields)
+                        {
+                            <div class="row">
+                                @if (Model.ShowHyperkeratosis)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Hyperkeratosis)</div>
+                                }
+                                @if (Model.ShowLipodermatosclerosis)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Lipodermatosclerosis)</div>
+                                }
+                                @if (Model.ShowWoodyFibrosis)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.WoodyFibrosis)</div>
+                                }
+                                @if (Model.ShowVerrucous)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Verrucous)</div>
+                                }
+                                @if (Model.ShowPapules)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Papules)</div>
+                                }
+                                @if (Model.ShowPustules)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Pustules)</div>
+                                }
+                                @if (Model.ShowPapillomas)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Papillomas)</div>
+                                }
+                                @if (Model.ShowSkinFolds)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.SkinFolds)</div>
+                                }
+                                @if (Model.ShowLossOfArchitecture)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.LossOfArchitecture)</div>
+                                }
+                                @if (Model.ShowFissures)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Fissures)</div>
+                                }
+                                @if (Model.ShowFlakyOrScaly)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.FlakyOrScaly)</div>
+                                }
+                                @if (Model.ShowScarring)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Scarring)</div>
+                                }
+                                @if (Model.ShowTextureComments)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.TextureComments)</div>
+                                }
+                            </div>
+                        }
+
+                        <!-- Sensation Subsection -->
+                        @if (Model.ShowSensationHeader)
+                        {
+                            <h6 class="col-6 text-center mt-4">Sensation</h6>
+                        }
+                        @if (Model.ShowNormalSensation)
+                        {
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="pb-1">
+                                        @Html.DisplayAs2ColumnFormat(m => m.SkinSensationIsNormal)
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        @if (Model.ShowSensationFields)
+                        {
+                            <div class="row">
+                                @if (Model.ShowSensationWithinNormalLimits)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.SensationWithinNormalLimits)</div>
+                                }
+                                @if (Model.ShowNumbness)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Numbness)</div>
+                                }
+                                @if (Model.ShowPuritis)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Puritis)</div>
+                                }
+                                @if (Model.ShowBurning)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Burning)</div>
+                                }
+                                @if (Model.ShowPain)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Pain)</div>
+                                }
+                                @if (Model.ShowTingling)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.Tingling)</div>
+                                }
+                                @if (Model.ShowPainLevelIn)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.PainLevelIn)</div>
+                                }
+                                @if (Model.ShowPainLevelOut)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.PainLevelOut)</div>
+                                }
+                                @if (Model.ShowSensationComments)
+                                {
+                                    <div class="col-md-12">@Html.DisplayAs2ColumnFormat(m => m.SensationComments)</div>
+                                }
+                            </div>
+                        }
+
+                    </div>
+
+                    <!-- Right Column: Temperature, S/S of Infection, Local Pulse -->
+                    <div class="col-md-6">
+                        <!-- Temperature Section -->
+                        @if (Model.ShowTemperatureHeader)
+                        {
+                            <div class="col-6 text-center mt-4"><h6>Temperature</h6></div>
+                            <div class="row">
+                                <div class="col-12">
+                                    @Html.DisplayAs2ColumnFormat(m => m.Temperature)
+                                </div>
+                            </div>
+                        }
+
+                        <!-- S/S of Infection Section -->
+                        @if (Model.ShowSSofInfectionHeader)
+                        {
+                            <div class="col-6 text-center mt-4"><h6>S/S of Infection</h6></div>
+                            <div class="row">
+                                <div class="col-12">
+                                    @Html.DisplayAs2ColumnFormat(m => m.SSofInfection)
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Local Pulse Section -->
+                        @if (Model.ShowLocalPulseHeader)
+                        {
+                            <div class="col-6 text-center mt-4"><h6>Local Pulse</h6></div>
+                            <div class="row">
+                                <div class="col-12">
+                                    @Html.DisplayAs2ColumnFormat(m => m.LocalPulse)
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

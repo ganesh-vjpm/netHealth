@@ -1,0 +1,18 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model SkinSubstituteTheraSkinIVDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.IVProperties)
+     @Html.DisplayFor(m => m.VendorID)
+     @Html.DisplayFor(m => m.UseOrderAndSignatureService)
+     @Html.DisplayFor(m => m.isDraft)
+  </div>
+ </div> 

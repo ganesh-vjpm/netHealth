@@ -1,0 +1,143 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model NeuromotorSystemDocumentModel
+
+@if (Model.HasAnyData)
+{
+    <div class="container-fluid">
+        @if (Model.HasMyotomes)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h6 class="font-weight-bold mb-2">Myotomes</h6>
+                    <table class="table table-sm">
+                        <thead>
+                        </thead>
+                        <tbody>
+                            @foreach (var myotome in Model.Myotomes)
+                            {
+                                <tr>
+                                    <td style="width:20%">@myotome.SpinalLevelText</td>
+                                    <td>@myotome.ResponseText</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        @if (Model.HasDeepTendonReflexes)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h6 class="font-weight-bold mb-2">Deep Tendon Reflexes</h6>
+                    <table class="table table-sm">
+                        <thead>
+                        </thead>
+                        <tbody>
+                            @foreach (var reflex in Model.DeepTendonReflexes)
+                            {
+                                <tr>
+                                    <td style="width:20%">@reflex.SpinalLevelText</td>
+                                    <td>@reflex.ResponseText</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        @if (Model.HasMuscleTones)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h6 class="font-weight-bold mb-2">Muscle Tone</h6>
+                    <table class="table table-sm">
+                        <thead>
+                        </thead>
+                        <tbody>
+                            @foreach (var muscleTone in Model.MuscleTones)
+                            {
+                                <tr>
+                                    <td style="width:20%">@muscleTone.SpinalLevelText</td>
+                                    <td>@muscleTone.ResponseText</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        @if (Model.HasBabinskiReflex)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-2 fw-bold">Babinski Reflex</div>
+                        @if (!string.IsNullOrWhiteSpace(Model.BabinskiReflexAbsentFormatted))
+                        {
+                            <div class="col-2 fw-bold">Absent</div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.BabinskiReflexPresentFormatted))
+                        {
+                            <div class="col-2 fw-bold">Present</div>
+                        }
+                    </div>
+                    <div class="row">
+                        <div class="col-2"></div>
+                        @if (!string.IsNullOrWhiteSpace(Model.BabinskiReflexAbsentFormatted))
+                        {
+                            <div class="col-2">
+                                @Html.DisplayValueOnlySpan(m => m.BabinskiReflexAbsentFormatted)
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.BabinskiReflexPresentFormatted))
+                        {
+                            <div class="col-2">
+                                @Html.DisplayValueOnlySpan(m => m.BabinskiReflexPresentFormatted)
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (Model.HasMotorDisturbance)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h6 class="mb-3">Motor Disturbance</h6>
+                    <div class="row">
+                        <div class="col-12">
+                            @Html.Raw(Model.MotorDisturbanceFormatted)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (Model.EyeDominance.HasValue)
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-md-6">
+                            @Html.DisplayFor(m => m.EyeDominanceFormatted, "Multiline")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.NeuromotorComments))
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    @Html.DisplayFor(m => m.NeuromotorComments, "Multiline")
+                </div>
+            </div>
+        }
+    </div>
+}

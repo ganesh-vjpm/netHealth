@@ -1,0 +1,77 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model List<SpecialTestModel>
+
+@if (Model?.Count > 0)
+{
+    <div class="pt-4">
+        <div class="row">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Special Tests</h5>
+                <div class="mb-3">
+                    <table class="table table-bordered table-sm">
+                        <thead>
+                            <tr>
+                                <th style="width: 59%;">Test</th>
+                                <th style="width: 18%;">Positive Test</th>
+                                <th style="width: 18%;">Negative Test</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var test in Model)
+                            {
+                                @if (!string.IsNullOrWhiteSpace(test.SpecialTestText))
+                                {
+                                    <tr>
+                                        <td class="pr-3 pl-2">@test.SpecialTestText</td>
+                                        <td>
+                                            @{
+                                                string positiveText = "";
+                                                if (test.PositiveTest.HasValue)
+                                                {
+                                                    switch (test.PositiveTest.Value)
+                                                    {
+                                                        case 1:
+                                                            positiveText = "Right";
+                                                            break;
+                                                        case 2:
+                                                            positiveText = "Left";
+                                                            break;
+                                                        case 3:
+                                                            positiveText = "Bilateral";
+                                                            break;
+                                                    }
+                                                }
+                                            }
+                                            @positiveText
+                                        </td>
+                                        <td>
+                                            @{
+                                                string negativeText = "";
+                                                if (test.NegativeTest.HasValue)
+                                                {
+                                                    switch (test.NegativeTest.Value)
+                                                    {
+                                                        case 1:
+                                                            negativeText = "Right";
+                                                            break;
+                                                        case 2:
+                                                            negativeText = "Left";
+                                                            break;
+                                                        case 3:
+                                                            negativeText = "Bilateral";
+                                                            break;
+                                                    }
+                                                }
+                                            }
+                                            @negativeText
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+}

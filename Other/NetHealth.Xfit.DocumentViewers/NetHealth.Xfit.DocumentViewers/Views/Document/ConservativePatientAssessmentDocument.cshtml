@@ -1,0 +1,33 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model ConservativePatientAssessmentDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.ConservativePatientAssessmentInstanceID)
+     @Html.DisplayFor(m => m.NutritionalSupport)
+     @Html.DisplayFor(m => m.NotRevascularizationCandidate)
+     @Html.DisplayFor(m => m.NotRevascularizationCandidateReason)
+     @Html.DisplayFor(m => m.SurgicalProcedureNotAccepted)
+     @Html.DisplayFor(m => m.SurgicalProcedureDescription)
+     @Html.DisplayFor(m => m.SurgicalProcedureNotAcceptedMedicalStatus)
+     @Html.DisplayFor(m => m.SurgicalProcedureNotAcceptedPatientDeclined)
+     @Html.DisplayFor(m => m.RemarkableOrComplexCoMorbidities)
+     @Html.DisplayFor(m => m.MorbiditiesDescription)
+     @Html.DisplayFor(m => m.UnableToAdhereConservativePlanSelected)
+     @Html.DisplayFor(m => m.UnableToAdhereAggressivePlanSelected)
+     @Html.DisplayFor(m => m.TerminalIllnessDiagnosis)
+     @Html.DisplayFor(m => m.TerminalIllnessDiagnosisDescription)
+     @Html.DisplayFor(m => m.UnresponsiveToExternalStimuli)
+     @Html.DisplayFor(m => m.HealingNotExpectedOutcomeGoal)
+     @Html.DisplayFor(m => m.HealingNotExpectedOutcomeGoalReason)
+     @Html.DisplayFor(m => m.WoundCarePlanReviewedAndAgreedTo)
+     @Html.DisplayFor(m => m.WoundCareApproach)
+  </div>
+ </div> 

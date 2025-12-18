@@ -1,0 +1,221 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model GaitAmbulationDocumentModel
+
+@{ 
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+}
+
+<style>
+    .viewerTreatmentSection {
+        padding-top: 10px;
+        padding-left: 15px;
+    }
+    .PTAOTA {        
+        width: 100%;
+        padding-left: 10px;
+    } 
+    .PTAOTAMinutes {        
+        width: 10%;        
+        text-align: right !important;
+    }  
+    .PTAOTADescription {        
+        width: 90%;
+        text-align: left !important;
+    }
+    .ambulation-table {
+        width: 50%;
+        margin-bottom: 1rem;
+    }
+    .distance-header {
+        width: 33%;
+        text-align: right;
+    }
+    .function-cell {
+        width: 33%;
+        text-align: left;
+    }
+    .distance-cell {
+        width: 33%;
+        text-align: right;
+    }
+</style>
+
+<!-- Treatment Sections -->
+@if (Model.AmbulationTreatmentCpt4CodeGroupAssistant?.Cpt4CodeModels?.Count > 0)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="viewerTreatmentSection">
+                <div class="mb-3">
+                    @Html.GetAssistantLabel()
+                </div>
+                @Html.GetCpt4CodeTableHtml(Model.AmbulationTreatmentCpt4CodeGroupAssistant)
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.AmbulationTreatmentCpt4CodeGroup?.Cpt4CodeModels?.Count > 0)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="viewerTreatmentSection">
+                <div class="mb-3">
+                    @Html.GetTreatmentLabel()
+                </div>
+                @Html.GetCpt4CodeTableHtml(Model.AmbulationTreatmentCpt4CodeGroup)
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Device Used During Ambulation -->
+@if (!string.IsNullOrWhiteSpace(Model.DevicesUsedText))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="row py-1">
+                <div class="col-4 fw-bold">Device used during ambulation:</div>
+                <div class="col-8">@Model.DevicesUsedText</div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Ambulatory Level of Function -->
+@if (Model.ShouldShowAmbulationFunction)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Ambulatory level of Function</h5>
+            <table class="ambulation-table table">
+                <thead>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        @if (Model.ShouldShowDistanceColumn)
+                        {
+                            <td class="distance-header">Distance</td>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.ShouldShowLevelSurfaces)
+                    {
+                        <tr>
+                            <td>Level Surfaces:</td>
+                            <td class="function-cell">@Html.DisplayValueOnlySpan(m => m.LevelSurfaces)</td>
+                            @if (Model.ShouldShowDistanceColumn)
+                            {
+                                <td class="distance-cell">@Html.DisplayValueOnlySpan(m => m.LevelSurfacesDistance)</td>
+                            }
+                        </tr>
+                    }
+                    @if (Model.ShouldShowUnevenSurfaces)
+                    {
+                        <tr>
+                            <td>Uneven Surfaces:</td>
+                            <td class="function-cell">@Html.DisplayValueOnlySpan(m => m.UnevenSurfaces)</td>
+                            @if (Model.ShouldShowDistanceColumn)
+                            {
+                                <td class="distance-cell">@Html.DisplayValueOnlySpan(m => m.UnevenSurfacesDistance)</td>
+                            }
+                        </tr>
+                    }
+                    @if (Model.ShouldShowCurb)
+                    {
+                        <tr>
+                            <td>Curb:</td>
+                            <td class="function-cell">@Html.DisplayValueOnlySpan(m => m.Curb)</td>
+                            @if (Model.ShouldShowDistanceColumn)
+                            {
+                                <td class="distance-cell">@Html.DisplayValueOnlySpan(m => m.CurbDistance)</td>
+                            }
+                        </tr>
+                    }
+                    @if (Model.ShouldShowStairsWithoutRailing)
+                    {
+                        <tr>
+                            <td>Stairs without Railing:</td>
+                            <td class="function-cell">@Html.DisplayValueOnlySpan(m => m.StairsWithoutRailing)</td>
+                            @if (Model.ShouldShowDistanceColumn)
+                            {
+                                <td class="distance-cell">@Html.DisplayValueOnlySpan(m => m.StairsWithoutRailingDistance)</td>
+                            }
+                        </tr>
+                    }
+                    @if (Model.ShouldShowStairsWithRailing)
+                    {
+                        <tr>
+                            <td>Stairs with Railing:</td>
+                            <td class="function-cell">@Html.DisplayValueOnlySpan(m => m.StairsWithRailing)</td>
+                            @if (Model.ShouldShowDistanceColumn)
+                            {
+                                <td class="distance-cell">@Html.DisplayValueOnlySpan(m => m.StairsWithRailingDistance)</td>
+                            }
+                        </tr>
+                    }
+                    @if (Model.ShouldShowInclines)
+                    {
+                        <tr>
+                            <td>Inclines:</td>
+                            <td class="function-cell">@Html.DisplayValueOnlySpan(m => m.Inclines)</td>
+                            @if (Model.ShouldShowDistanceColumn)
+                            {
+                                <td class="distance-cell">@Html.DisplayValueOnlySpan(m => m.InclinesDistance)</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<!-- Ambulation Comments -->
+@if (!string.IsNullOrWhiteSpace(Model.AmbulationComments))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            @Html.DisplayFor(m => m.AmbulationComments, "Multiline")
+        </div>
+    </div>
+}
+
+<!-- Gait Analysis -->
+@if (!string.IsNullOrWhiteSpace(Model.GaitAnalysis))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            @Html.DisplayFor(m => m.GaitAnalysis, "Multiline")
+        </div>
+    </div>
+}
+
+<!-- Gait Speed -->
+@if (!string.IsNullOrWhiteSpace(Model.GaitSpeed))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="row py-1">
+                <div class="col-2 fw-bold">Gait Speed (20' distance):</div>
+                <div class="col-2">@Model.GaitSpeedWithUnit</div>
+                <div class="col-3 text-center">@Html.DisplayValueOnlySpan(m => m.AboveAgeReferencedNormsText)</div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Gait Speed Comments -->
+@if (!string.IsNullOrWhiteSpace(Model.GaitSpeedComments))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            @Html.DisplayFor(m => m.GaitSpeedComments, "Multiline")
+        </div>
+    </div>
+} 

@@ -1,0 +1,197 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model QuickDashOutcomeMeasureDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="container-fluid">
+    <table class="table text-center font-weight-bold w-75">
+        <tr>
+            <td style="width: 33%;">QuickDASH Score</td>
+            <td style="width: 33%;">Work Module Score</td>
+            <td style="width: 34%;">Sport/Performing Arts Module Score</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayValueOnlySpan(m => m.ManualQuickDASHScore) / 100</td>
+            <td>@Html.DisplayValueOnlySpan(m => m.ManualWorkModuleScore) / 100</td>
+            <td>@Html.DisplayValueOnlySpan(m => m.ManualSportArtModuleScore) / 100</td>
+        </tr>
+    </table>
+
+    <!-- QuickDASH Assessment Section -->
+    @if (Model.HasAssessmentItems)
+    {
+        <div class="border-bottom mb-2 mt-3">
+            <div class="d-flex justify-content-between">
+                <h6 class="mb-0"><em>QuickDASH</em></h6>
+                <h6 class="mb-0">QuickDASH Score: @Html.DisplayValueOnlySpan(m => m.QuickDASHScore) / 100</h6>
+            </div>
+        </div>
+        <table class="table table-borderless">
+            <tbody>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">1.</td>
+                    <td style="width: 47%; font-weight: bold;">Open a tight or new jar</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.OpenJar)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">2.</td>
+                    <td style="width: 47%; font-weight: bold;">Do heavy household chores</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.HeavyHouseholdChores)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">3.</td>
+                    <td style="width: 47%; font-weight: bold;">Carry a shopping bag or briefcase</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.CarryBagBriefcase)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">4.</td>
+                    <td style="width: 47%; font-weight: bold;">Wash your back</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.WashBack)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">5.</td>
+                    <td style="width: 47%; font-weight: bold;">Use a knife to cut food</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.UseKnife)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">6.</td>
+                    <td style="width: 47%; font-weight: bold;">Recreational activities in which you take some force or impact through your arm, shoulder or hand</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.RecreationalActivities)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">7.</td>
+                    <td style="width: 47%; font-weight: bold;">During the past week, to what extent has your arm, shoulder or hand problem interfered with your normal social activities with family, friends, neighbors or groups</td>
+                    <td style="width: 50%;">@Model.FormatSocialActivitiesAnswer(Model.SocialActivities)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">8.</td>
+                    <td style="width: 47%; font-weight: bold;">During the past week, were you limited in your work or other regular daily activities as a result of your arm, shoulder or hand problem</td>
+                    <td style="width: 50%;">@Model.FormatRegularDailyActivitiesAnswer(Model.RegularDailyActivities)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">9.</td>
+                    <td style="width: 47%; font-weight: bold;">Severity of symptoms in the last week for arm, shoulder or hand pain</td>
+                    <td style="width: 50%;">@Model.FormatSeverityAnswer(Model.ArmShoulderHandPain)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">10.</td>
+                    <td style="width: 47%; font-weight: bold;">Severity of symptoms in the last week for tingling (pins and needles) in your arm, shoulder or hand</td>
+                    <td style="width: 50%;">@Model.FormatSeverityAnswer(Model.Tingling)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">11.</td>
+                    <td style="width: 47%; font-weight: bold;">Difficulty sleeping due to arm, shoulder or hand pain</td>
+                    <td style="width: 50%;">@Model.FormatSeverityAnswer(Model.DifficultySleeping)</td>
+                </tr>
+            </tbody>
+        </table>
+    }
+
+    <!-- Work Module Section -->
+    @if (Model.HasWorkModule)
+    {
+        <div class="border-bottom mb-2 mt-3">
+            <div class="d-flex justify-content-between">
+                <h6 class="mb-0"><em>Work Module</em></h6>
+                <h6 class="mb-0">Work Module Score: @Html.DisplayValueOnlySpan(m => m.WorkModuleScore) / 100</h6>
+            </div>
+        </div>
+        @Html.DisplayFor(m => m.WorkActivity)
+        @if (Model.WorkModuleSkipped)
+        {
+            <div>
+                I do not work.
+            </div>
+        }
+        <table class="table table-borderless">
+            <tbody>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">1.</td>
+                    <td style="width: 47%; font-weight: bold;">Use your usual technique for your work</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.WorkModuleUsualTechnique)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">2.</td>
+                    <td style="width: 47%; font-weight: bold;">Arm, shoulder or hand pain you had this past week</td>
+                    <td style="width: 50%;">@Model.FormatSeverityAnswer(Model.WorkModuleArmShoulderHandPain)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">3.</td>
+                    <td style="width: 47%; font-weight: bold;">Do your work as well as you would like</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.WorkModuleWorkWell)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">4.</td>
+                    <td style="width: 47%; font-weight: bold;">Spend your usual amount of time doing your work</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.WorkModuleUsualTimeDoingWork)</td>
+                </tr>
+            </tbody>
+        </table>
+    }
+
+    <!-- Sport/Art Module Section -->
+    @if (Model.HasSportArtModule)
+    {
+        <div class="border-bottom mb-2 mt-3">
+            <div class="d-flex justify-content-between">
+                <h6 class="mb-0"><em>Sports/Performing Arts Module</em></h6>
+                <h6 class="mb-0">Sports/Performing Arts Module Score: @Html.DisplayValueOnlySpan(m => m.SportArtModuleScore) / 100</h6>
+            </div>
+        </div>
+        @Html.DisplayFor(m => m.SportInstrumentPerformed)
+        @if(Model.SportArtModuleSkipped)
+        {
+            <div>
+                I do not play a sport or an instrument.
+            </div> 
+        }
+        <table class="table table-borderless">
+            <tbody>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">1.</td>
+                    <td style="width: 47%; font-weight: bold;">Use your usual technique for playing your sport or instrument</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.SportArtUsualTechnique)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">2.</td>
+                    <td style="width: 47%; font-weight: bold;">Arm, shoulder or hand pain you have had this past week when playing your sport or instrument</td>
+                    <td style="width: 50%;">@Model.FormatSeverityAnswer(Model.SportArtArmShoulderHandPain)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">3.</td>
+                    <td style="width: 47%; font-weight: bold;">Play your sport or instrument as well as you would like</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.SportArtPlayingWell)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">4.</td>
+                    <td style="width: 47%; font-weight: bold;">Spend your usual amount of time practicing or playing your sport or instrument</td>
+                    <td style="width: 50%;">@Model.FormatAnswer(Model.SportArtUsualTimePracticing)</td>
+                </tr>
+            </tbody>
+        </table>
+    }
+
+    <!-- Comments -->
+    @if (!string.IsNullOrEmpty(Model.Comments))
+    {
+        <div class="row px-4 mb-2">
+            <div class="col">
+                @Html.DisplayFor(m => m.Comments, "Multiline")
+            </div>
+        </div>
+    }
+
+    <!-- Permission Text -->
+    <div class="form-section mt-3">
+        <p class="text-muted">
+            <em>©Institute for Work Health 2006. All rights reserved.</em>
+        </p>
+    </div>
+</div> 

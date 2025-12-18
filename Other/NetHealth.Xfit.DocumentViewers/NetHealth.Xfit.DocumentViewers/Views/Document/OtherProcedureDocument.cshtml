@@ -1,0 +1,55 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model OtherProcedureDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.OtherProcedureInstanceID)
+     @Html.DisplayFor(m => m.FacilityProcedureID)
+     @Html.DisplayFor(m => m.FacilityProcedureName)
+     @Html.DisplayFor(m => m.TimeOutTaken)
+     @Html.DisplayFor(m => m.TimeOutTakenText)
+     @Html.DisplayFor(m => m.PainControl)
+     @Html.DisplayFor(m => m.PainControlText)
+     @Html.DisplayFor(m => m.ProceduralPain)
+     @Html.DisplayFor(m => m.ProceduralPainText)
+     @Html.DisplayFor(m => m.PostProceduralPain)
+     @Html.DisplayFor(m => m.PostProceduralPainText)
+     @Html.DisplayFor(m => m.ResponseToTreatment)
+     @Html.DisplayFor(m => m.ResponseToTreatmentText)
+     @Html.DisplayFor(m => m.ResponseToTreatmentComments)
+     @Html.DisplayFor(m => m.BandageType)
+     @Html.DisplayFor(m => m.BandageTypeText)
+     @Html.DisplayFor(m => m.Bleeding)
+     @Html.DisplayFor(m => m.BleedingText)
+     @Html.DisplayFor(m => m.CompressionLayers)
+     @Html.DisplayFor(m => m.CompressionLayersText)
+     @Html.DisplayFor(m => m.CompressionProductType)
+     @Html.DisplayFor(m => m.CompressionProductTypeText)
+     @Html.DisplayFor(m => m.DressingApplied)
+     @Html.DisplayFor(m => m.DressingAppliedText)
+     @Html.DisplayFor(m => m.DressingAppliedTextField)
+     @Html.DisplayFor(m => m.ExtremityLocation)
+     @Html.DisplayFor(m => m.ExtremityLocationText)
+     @Html.DisplayFor(m => m.HemostasisAchieved)
+     @Html.DisplayFor(m => m.HemostasisAchievedText)
+     @Html.DisplayFor(m => m.Instruments)
+     @Html.DisplayFor(m => m.WrapCompression)
+     @Html.DisplayFor(m => m.WrapCompressionText)
+     @Html.DisplayFor(m => m.PerformedByCode)
+     @Html.DisplayFor(m => m.PerformedByText)
+     @Html.DisplayFor(m => m.PerformedBy)
+     @Html.DisplayFor(m => m.ProcedureName)
+     @Html.DisplayFor(m => m.EntityType)
+     @Html.DisplayFor(m => m.EntityNumber)
+     @Html.DisplayFor(m => m.EntityLocationDescription)
+     @Html.DisplayFor(m => m.EntityLocation)
+     @Html.DisplayFor(m => m.EntityTypeDescription)
+  </div>
+ </div> 

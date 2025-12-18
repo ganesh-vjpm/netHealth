@@ -1,0 +1,13 @@
+﻿@using Microsoft.AspNetCore.Html;
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+@model DateTime?
+
+@if (Model.HasValue && Model.Value != DateTime.MinValue)
+{       var labelText = ViewData[HtmlHelpers.LabelKey]?.ToString();
+        var id = ViewData[HtmlHelpers.IdKey]?.ToString();
+    await Html.RenderPartialAsync("DisplayTemplates/DivRow", new {
+        label = !string.IsNullOrWhiteSpace(labelText) ? new HtmlString(labelText): Html.GetSplitPropertyName(),
+        id = !string.IsNullOrWhiteSpace(id) ? new HtmlString(id) : Html.GetIDFromProperty(),
+        value = string.Format("{0:MM/dd/yyyy}", Model)
+    });
+}

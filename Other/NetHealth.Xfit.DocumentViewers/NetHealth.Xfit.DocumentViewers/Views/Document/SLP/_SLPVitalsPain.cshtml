@@ -1,0 +1,95 @@
+@model SLPVitalsPainModel
+@using NetHealth.WoundExpert.ExtensionMethods;
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+@using NetHealth.Xfit.DocumentViewers.Domain.Models.Documents.Shared;
+
+<h6 class="mb-2 border-bottom">Vitals/Pain</h6>
+<div class="row px-4">
+    @if (Model.PreTreatmentExists)
+    {
+        <div class="col-4 ">
+            <h6 class="border-bottom">Pre-Treatment</h6>
+            <div class="col">
+                @if (Model.PreTreatmentPosition.Count > 0)
+                {
+                    <div class="pb-1">
+                        <span class="fw-bold">Position: </span>
+                        @Html.FormatOptionListBase(Model.PreTreatmentPosition)
+                    </div>
+                }
+
+                @Html.DisplayFor(m => m.PreTreatmentBPPosition)
+                @Html.DisplayFor(m => m.PreTreatmentHr)
+                @Html.DisplayFor(m => m.PreTreatmentRr)
+                @Html.DisplayFor(m => m.PreTreatmentO2Sat)
+                @Html.DisplayFor(m => m.PreTreatmentSupplementalO2)
+                @Html.DisplayFor(m => m.PreTreatmentLitersO2)
+                @Html.DisplayFor(m => m.PreTreatmentPain)
+
+            </div>
+        </div>
+    }
+
+    @if (Model.DuringTreatmentExists)
+    {
+        <div class="col-4">
+            <h6 class="border-bottom">During Treatment</h6>
+            <div class="col">
+                @if (Model.DuringTreatmentPosition.Count > 0)
+                {
+                    <div class="pb-1">
+                        <span class="fw-bold">Position: </span>
+                        @Html.FormatOptionListBase(Model.DuringTreatmentPosition)
+                    </div>
+                }
+
+                @Html.DisplayFor(m => m.DuringTreatmentBPPosition)
+                @Html.DisplayFor(m => m.DuringTreatmentHr)
+                @Html.DisplayFor(m => m.DuringTreatmentRr)
+                @Html.DisplayFor(m => m.DuringTreatmentO2Sat)
+                @Html.DisplayFor(m => m.DuringTreatmentSupplementalO2)
+                @Html.DisplayFor(m => m.DuringTreatmentLitersO2)
+                @Html.DisplayFor(m => m.DuringTreatmentPain)
+
+            </div>
+        </div>
+    }
+
+    @if (Model.PostTreatmentExists)
+    {
+        <div class="col-4">
+            <h6 class="border-bottom">Post-Treatment</h6>
+            <div class="col">
+                @if (Model.PostTreatmentPosition.Count > 0)
+                {
+                    <div class="pb-1">
+                        <span class="fw-bold">Position: </span>
+                        @Html.FormatOptionListBase(Model.PostTreatmentPosition)
+                    </div>
+                }
+
+                @Html.DisplayFor(m => m.PostTreatmentBPPosition)
+                @Html.DisplayFor(m => m.PostTreatmentHr)
+                @Html.DisplayFor(m => m.PostTreatmentRr)
+                @Html.DisplayFor(m => m.PostTreatmentO2Sat)
+                @Html.DisplayFor(m => m.PostTreatmentSupplementalO2)
+                @Html.DisplayFor(m => m.PostTreatmentLitersO2)
+                @Html.DisplayFor(m => m.PostTreatmentPain)
+
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.VitalSignsRemainedStable.HasValue)
+{
+    <div class="row px-4 mt-3">
+        <div class="col">
+            @Html.DisplayFor(m => m.VitalSignsRemainedStable)
+        </div>
+    </div>
+}
+
+<div class="pb-1 mb-2 px-4 text-justify">
+    @Html.DisplayFor(m => m.VitalsPainComments, "Multiline")
+</div>

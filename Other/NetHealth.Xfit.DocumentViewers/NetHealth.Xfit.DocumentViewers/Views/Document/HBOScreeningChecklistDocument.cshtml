@@ -1,0 +1,33 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model HBOScreeningChecklistDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.HBOScreeningCheckListID)
+     @Html.DisplayFor(m => m.HBOConsult)
+     @Html.DisplayFor(m => m.HBOConsultDate)
+     @Html.DisplayFor(m => m.ScreeningOption)
+     @Html.DisplayFor(m => m.ScreeningOptionDescription)
+     @Html.DisplayFor(m => m.RuledOutOption)
+     @Html.DisplayFor(m => m.RuledOutOptionDescription)
+     @Html.DisplayFor(m => m.PatientRefusedOption)
+     @Html.DisplayFor(m => m.PatientRefusedOptionDescription)
+     @Html.DisplayFor(m => m.PendingDecisionOptionDescription)
+     @Html.DisplayFor(m => m.FurtherDiagnosticTesting)
+     @Html.DisplayFor(m => m.InsuranceApproval)
+     @Html.DisplayFor(m => m.WaitListOption)
+     @Html.DisplayFor(m => m.WaitListOptionDescription)
+     @Html.DisplayFor(m => m.StartDate)
+     @Html.DisplayFor(m => m.EndDate)
+     @Html.DisplayFor(m => m.NumberOfTreatments)
+     @Html.DisplayFor(m => m.WaitListDescription)
+     @Html.DisplayFor(m => m.WaitListNotes)
+  </div>
+ </div> 

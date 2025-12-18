@@ -1,0 +1,77 @@
+@model SpeakingValveTrialsModel
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.Domain.Models.Documents.Shared
+
+<h6 class="mb-2 border-bottom">Speaking Valve Trials</h6>
+
+<div class="px-4">
+    @Html.DisplayFor(m => m.RespiratoryTherapistPresent)
+
+    @if (Model.PmvType?.Any() == true)
+    {
+        <div class="pb-1">
+            <span class="fw-bold">PMV Type: </span>
+            @Html.FormatOptionListBase(Model.PmvType)
+        </div>
+    }
+
+    @if (Model.PatientPosition?.Any() == true)
+    {
+        <div class="pb-1">
+            <span class="fw-bold">Patient Position: </span>
+            @Html.FormatOptionListBase(Model.PatientPosition)
+        </div>
+    }
+
+    @if (Model.VoicingSuccess?.Any() == true)
+    {
+        <div class="pb-1">
+            <span class="fw-bold">Voicing Success: </span>
+            @Html.FormatOptionListBase(Model.VoicingSuccess)
+        </div>
+    }
+</div>
+
+<div class="row px-4 mb-2">
+    <div class="col">
+        @Html.DisplayFor(m => m.VoicingComments, "Multiline")
+    </div>
+</div>
+
+<div class="px-4">
+    <div class="col">
+        @if (Model.ToleranceSectionExists)
+        {
+            <h6 class="border-bottom">Tolerance</h6>
+        }
+        @if (Model.SignsofDistress?.Any() == true)
+        {
+            <div class="pb-1">
+                <span class="fw-bold">Signs of Distress: </span>
+                @Html.FormatOptionListBase(Model.SignsofDistress)
+            </div>
+        }
+
+        @if (Model.OverallToleranceofTrials?.Any() == true)
+        {
+            <div class="pb-1">
+                <span class="fw-bold">Overall Tolerance of Trials: </span>
+                @Html.FormatOptionListBase(Model.OverallToleranceofTrials)
+            </div>
+        }
+        @Html.DisplayFor(m => m.SignsofDistressComments, "Multiline")
+
+        @if (Model.DurationofTrials?.Any() == true)
+        {
+            <div class="pb-1">
+                <span class="fw-bold">Duration of Trials: </span>
+                @string.Join(", ", Model.DurationofTrials)
+            </div>
+        }
+        @Html.DisplayFor(m => m.SpeakingValveTrialsComments, "Multiline")
+    </div>
+</div>
+
+<div class="pb-1 mb-2 px-4">
+</div>

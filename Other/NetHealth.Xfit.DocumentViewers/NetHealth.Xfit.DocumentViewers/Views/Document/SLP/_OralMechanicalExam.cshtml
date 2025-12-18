@@ -1,0 +1,78 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.Domain.Models.Documents.Shared
+@model OralMechanicalExamModel
+
+@if (Model?.HasOralMechanicalExamData == true)
+{
+    <div class="pt-4">
+        <div class="row">
+            <div class="col">
+                <h5 class="mb-3 border-bottom">Oral Mech Exam</h5>
+            </div>
+        </div>
+
+        @Html.DisplayFor(m => m.OralExamUnRemarkable)
+        @Html.DisplayFor(m => m.FacialSymmetry)
+        @if (Model.LabialRomStrengthCoordination?.Any() == true)
+        {
+            @Html.DisplayFor(m => m.LabialRomStrengthCoordination)
+        }
+        else
+        {
+            @Html.DisplayFor(m => m.LabialIntact)
+            @Html.DisplayFor(m => m.LabialRom)
+            @Html.DisplayFor(m => m.LabialStrength)
+            @Html.DisplayFor(m => m.LabialCoordination)
+        }
+        @Html.DisplayFor(m => m.NaturalDentitionIntact)
+        @Html.DisplayFor(m => m.NaturalDentition)
+        @if (Model.LingualRomStrengthCoordination?.Any() == true)
+        {
+            @Html.DisplayFor(m => m.LingualRomStrengthCoordination)
+        }
+        else
+        {
+            @Html.DisplayFor(m => m.LingualIntact)
+            @Html.DisplayFor(m => m.LingualRom)
+            @Html.DisplayFor(m => m.LingualStrength)
+            @Html.DisplayFor(m => m.LingualCoordination)
+        }
+
+
+        @if (Model.VelarRomStrengthCoordination?.Any() == true)
+        {
+            @Html.DisplayFor(m => m.VelarRomStrengthCoordination)
+        }
+        else
+        {
+            @Html.DisplayFor(m => m.VelarIntact)
+            @Html.DisplayFor(m => m.VelarElevation)
+        }
+
+        @* Vocal Quality *@
+        @Html.DisplayFor(m => m.VocalWFL)
+        @Html.DisplayFor(m => m.VocalQuality)
+
+        @Html.DisplayFor(m => m.LaryngealAnatomy)
+
+        @* Comments - show OralMechComments if available *@
+        @if (!string.IsNullOrWhiteSpace(Model.OralMechComments))
+        {
+            <div class="row mt-3">
+                <div class="col">
+                    @Html.DisplayFor(m => m.OralMechComments)
+                </div>
+            </div>
+        }
+        else if (!string.IsNullOrWhiteSpace(Model.OralExamComments))
+        {
+            <div class="row mt-3">
+                <div class="col">
+                    @Html.DisplayFor(m => m.OralExamComments)
+                </div>
+            </div>
+        }
+    </div>
+}

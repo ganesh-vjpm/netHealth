@@ -1,0 +1,25 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model SGMProductOrderDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.CustomerInfo)
+     @Html.DisplayFor(m => m.BillingShippingInfo)
+     @Html.DisplayFor(m => m.Orders)
+     @Html.DisplayFor(m => m.ProductName)
+     @Html.DisplayFor(m => m.VendorName)
+     @Html.DisplayFor(m => m.RequiredFieldsMissing)
+     @Html.DisplayFor(m => m.AlreadySent)
+     @Html.DisplayFor(m => m.PhysicianUserID)
+     @Html.DisplayFor(m => m.PreliminaryOrderSent)
+     @Html.DisplayFor(m => m.MissingRequiredFields)
+     @Html.DisplayFor(m => m.MissingRecommendedFields)
+  </div>
+ </div> 

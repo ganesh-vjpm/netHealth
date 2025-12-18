@@ -1,4 +1,4 @@
-// spec: specs/Clinical Assessment Documents/activities-balance-confidence.md
+// spec: specs/Redoc/activities-balance-confidence.md
 // seed: tests/seed.spec.ts
 
 import { test, expect } from '@playwright/test';
@@ -6,29 +6,28 @@ import { RandomUtils } from '../../../utils/randomUtils';
 import { Redoc } from '../../../pages/redoc';
 import devConfig from '../../../config/dev.config';
 
-test.describe('Activities Balance Confidence Document - Mandatory Fields Smoke Test @newDoc', () => {
+test.describe('Activities Balance Confidence Document - Enhanced Workflow with Document Versioning @newDoc', () => {
   
-  test('Save mandatory fields and verify in Document Viewer', async ({ page }) => {
+  test('Complete Document Lifecycle with Version Verification', async ({ page }) => {
     const patientFName = RandomUtils.generateFirstName();
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = patientLName + ', ' + patientFName;
     const primaryTherapist = '1Provider, 1Test';
 
-    // Increase test timeout
-    test.setTimeout(180000); // 3 minutes
+    test.setTimeout(240000); // 4 minutes
     const redoc = new Redoc(page);
 
-    // 1-3. Launch the XFIT application and navigate (already authenticated via storageState)
+    console.log('=== PART 1: Initial Setup and Document Creation (Version 1) ===');
+    
+    // Launch XFIT application and create patient
     await page.goto(devConfig.baseURL);
     await page.waitForTimeout(3000);
-    
-    // 4. Create a Patient
     await redoc.patientCreation(patientFName, patientLName);
 
-    // 5-6. Start a Visit with primary therapist
+    // Start a Visit
     await redoc.startVisit(primaryTherapist);
 
-    // 7. Navigate to Activities Balance Confidence document using evaluate to find the link
+    // Navigate to document
     await page.waitForTimeout(3000);
     try {
       await page.click("//a[@class='collapse-arrow collapse-icon']/i[@class='fa fa-angle-double-right']", { timeout: 2000 });
@@ -36,109 +35,79 @@ test.describe('Activities Balance Confidence Document - Mandatory Fields Smoke T
       console.log("Collapse arrow not found, skipping click.");
     }
     await page.click("//a[text()='Activities-specific Balance Confidence Scale']");
-    await page.waitForTimeout(2000);
-
-    // Switch to the iframe where the document is loaded
-    const iframe = page.frameLocator('iframe').first();
-    
-    // 8. Verify document page loaded by waiting for iframe content
-    await page.waitForTimeout(2000);
-    // Document structure may not have h2, just verify iframe loaded
-    console.log('Document iframe loaded');
-
-    // 8-9. The Activities Balance Confidence document has NO mandatory fields
-    // Based on source code analysis of ActivitiesBalanceConfidenceDocument.cs:
-    // - All properties are nullable (int?, float?, string)
-    // - Save() method accepts NULL values for all fields
-    // - Document can be saved completely empty
-    // Click Save button (it's in the main page context, not iframe)
-    console.log('Clicking Save button...');
-    
+    await expect(page.locator("//div[@class='document_ABCTest editor-inline']/h3[text()='Activities-specific Balance Confidence (ABC) Scale']")).toBeVisible();
     await page.getByRole('button', { name: 'Save', exact: true }).click();
-    
-    // Wait for save to process
     await page.waitForTimeout(5000);
-    
-    // 10-11. Verify the document check icon appears next to "Activities-specific Balance Confidence Scale"
-    // This confirms the document was saved successfully
-    const checkIcon = page.locator(`//a[text()='Activities-specific Balance Confidence Scale']/../..//i[@class="vertdoc-menu-icon fa fa-check"]`);
-    await expect(checkIcon).toBeVisible({ timeout: 15000 });
-    console.log('✓ Document saved successfully (check icon visible)');
+    await expect(page.locator("//a[text()='Activities-specific Balance Confidence Scale']/../..//i[@class='vertdoc-menu-icon fa fa-check']")).toBeVisible();
+    console.log('✓ Version 1 saved successfully');
 
-    // 12. Click the search icon next to the document name
-    const searchIcon = page.locator(`//a[text()='Activities-specific Balance Confidence Scale']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`);
-    await searchIcon.click();
-    await page.waitForTimeout(2000);
-
-    // 13. Click on the document link to open in Document Viewer
-    const [page1] = await Promise.all([
-      page.waitForEvent('popup'),
-      page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click()
-    ]);
+    // Open Document Viewer
+    await page.click("//a[text()='Activities-specific Balance Confidence Scale']/../..//span/i[@class='vertdoc-menu-icon fa fa-search']");
+    await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
     
-    // Wait for the popup to fully load
+    const page1Promise = page.waitForEvent('popup');
+    const page1 = await page1Promise;
     await page1.waitForLoadState('load');
     await page1.waitForTimeout(3000);
     
-    // 14. In the Document Viewer popup, verify the document details
-    // Try to find the heading with various possible formats
-    const headingSelectors = [
-      "//h4[contains(@class,'border-bottom') and contains(normalize-space(.),'Activities-specific Balance Confidence')]",
-      "//h4[contains(normalize-space(.),'Activities-specific Balance Confidence')]",
-      "//h3[contains(normalize-space(.),'Activities-specific Balance Confidence')]",
-      "//*[contains(@class,'document-title') or contains(@class,'doc-title')]"
-    ];
-    
-    let headingFound = false;
-    for (const selector of headingSelectors) {
-      try {
-        await expect(page1.locator(selector).first()).toBeVisible({ timeout: 5000 });
-        headingFound = true;
-        console.log('✓ Document heading found');
-        break;
-      } catch (e) {
-        continue;
-      }
-    }
-    
-    if (!headingFound) {
-      console.log('⚠ Document heading not found with expected selectors, but continuing verification');
-    }
-    
-    // Verify patient name and primary therapist
-    const patientVerificationSelectors = [
-      `//strong[text()='Patient Name']/../span[contains(text(),'${patientFName}')]`,
-      `//*[contains(text(),'Patient Name')]/following-sibling::*[contains(text(),'${patientFName}')]`,
-      `//*[contains(text(),'${patientFullName}')]`
-    ];
-    
-    let patientVerified = false;
-    for (const selector of patientVerificationSelectors) {
-      try {
-        await expect(page1.locator(selector).first()).toBeVisible({ timeout: 5000 });
-        patientVerified = true;
-        console.log('✓ Patient name verified in Document Viewer');
-        break;
-      } catch (e) {
-        continue;
-      }
-    }
-    
-    if (!patientVerified) {
-      // If none of the selectors work, just verify the page loaded successfully
-      console.log('⚠ Patient name verification with standard selectors failed');
-      console.log('Document Viewer URL:', page1.url());
-      // Verify at least the page is not an error page
-      await expect(page1.locator('body')).toBeVisible();
-    }
-    
-    console.log('✓ Document Viewer opened successfully');
-    
-    // Close popup and cleanup
-    await page1.close();
-    await redoc.deletePatient(patientFName, patientLName)
+    await expect(page1.locator(`//h4[contains(@class,'border-bottom') and contains(normalize-space(.),'Activities-specific Balance Confidence')]`).first()).toBeVisible();
+    await expect(page1.locator(`//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`)).toBeVisible();
+    await expect(page1.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`)).toBeVisible();
+    console.log('✓ Version 1 - Document saved with no fields (as expected)');
 
-    console.log('✅ Test completed successfully!');
+    
+    await page1.close();
+    console.log('✓ Version 1 Document Viewer closed');
+
+    // Reopen document
+    await page.click("//a[text()='Activities-specific Balance Confidence Scale']");
+    await expect(page.locator("//div[@class='document_ABCTest editor-inline']/h3[text()='Activities-specific Balance Confidence (ABC) Scale']")).toBeVisible();
+    await page.waitForTimeout(2000);
+    console.log('✓ Document reopened');
+
+    // Add Version 2 data
+    await page.locator("//input[@id='walkAroundHouse']").fill("50");
+    console.log('✓ Entered 50 for Walk around the house');
+    
+    await page.locator("//input[@id='walkUpDownStairs']").fill("45");
+    console.log('✓ Entered 45 for Walk up or down stairs');
+
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.waitForTimeout(5000);
+    await expect(page.locator("//a[text()='Activities-specific Balance Confidence Scale']/../..//i[@class='vertdoc-menu-icon fa fa-check']")).toBeVisible();
+    console.log('✓ Version 2 saved successfully');
+    await page.click("//a[text()='Activities-specific Balance Confidence Scale']/../..//span/i[@class='vertdoc-menu-icon fa fa-search']");
+    await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
+    
+    const page2Promise = page.waitForEvent('popup');
+    const page2 = await page2Promise;
+    await page2.waitForLoadState('load');
+    await page2.waitForTimeout(3000);
+    
+    // Verify Version 2 contains all data
+    await expect(page2.locator(`//h3[text()='Current Version']/..//div[@class='apply-background active']`)).toBeVisible();
+    await expect(page2.locator(`//h3[text()='Older Versions']`)).toBeVisible();
+    
+    await expect(page2.locator(`//h4[contains(@class,'border-bottom') and contains(normalize-space(.),'Activities-specific Balance Confidence')]`).first()).toBeVisible({ timeout: 5000 });
+    await expect(page2.locator(`//strong[text()='Patient Name']/../..//span[contains(text(),'${patientFullName}')]`)).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`)).toBeVisible();
+    await expect(page2.locator(`//div[contains(text(),'1. Walk around the house?')]/../div[contains(text(),'50')]`)).toBeVisible();
+    await expect(page2.locator(`//div[contains(text(),'2. Walk up or down stairs?')]/../div[contains(text(),'45')]`)).toBeVisible();
+
+    // open Version 1 from Version 2 viewer
+    await page2.click("//h3[text()='Older Versions']/..//div/a");
+    await expect(page2.locator(`//h4[contains(@class,'border-bottom') and contains(normalize-space(.),'Activities-specific Balance Confidence')]`).first()).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`)).toBeVisible();
+    await expect(page2.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`)).toBeVisible();
+    await expect(page2.locator(`//div[contains(text(),'1. Walk around the house?')]/../div[contains(text(),'50')]`)).not.toBeVisible();
+
+    await page2.close();
+    console.log('✓ Version 1 Document Viewer closed');
+    
+    // Delete patient and verify
+    await redoc.deletePatient(patientFName, patientLName);
+    console.log('✓ Patient deleted successfully');
+    console.log('\n✅ TEST COMPLETED SUCCESSFULLY!');
 
   });
 });

@@ -1,0 +1,26 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model ChiefComplaintDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row">
+    <div class="col-12">
+        @await Html.PartialAsync("_InformationObtainedFrom", Model)
+    </div>
+</div>
+
+<div class="pt-2">
+    <div class="row">
+        <div class="col-12">
+            <h5 class="mb-0 border-bottom">Chief Complaint Description</h5>
+             @Model.ChiefComplaintNotes
+        </div>
+    </div>
+</div>

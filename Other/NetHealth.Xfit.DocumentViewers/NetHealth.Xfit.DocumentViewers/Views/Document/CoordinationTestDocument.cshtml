@@ -1,0 +1,168 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model CoordinationTestDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row">
+    <div class="col">
+        <!-- Within Functional Limits Section -->
+        @if (Model.WithinFunctionalLimit.HasValue && Model.WithinFunctionalLimit.Value)
+        {
+            <div class="row mb-3">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">Coordination</h5>
+                    @Html.Label("Within Functional Limits")
+                </div>
+            </div>
+        }
+
+        <!-- CPT4 Code Groups -->
+        @if (Model.CoordinationCpt4CodeGroupAssistant?.Cpt4CodeModels?.Any() == true)
+        {
+            <div class="row mb-3">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">@Html.GetAssistantLabel()</h5>
+                    @Html.GetCpt4CodeTableHtml(Model.CoordinationCpt4CodeGroupAssistant)
+                </div>
+            </div>
+        }
+
+        @if (Model.CoordinationCpt4CodeGroup?.Cpt4CodeModels?.Any() == true)
+        {
+            <div class="row mb-3">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">@Html.GetTreatmentLabel()</h5>
+                    @Html.GetCpt4CodeTableHtml(Model.CoordinationCpt4CodeGroup)
+                </div>
+            </div>
+        }
+
+        <!-- Finger to Nose Pointing Section -->
+        @if (!string.IsNullOrWhiteSpace(Model.FingerToNoseRightText) || !string.IsNullOrWhiteSpace(Model.FingerToNoseLeftText))
+        {
+            <div class="row mb-4">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">Finger to Nose Pointing</h5>
+                    @if (!string.IsNullOrWhiteSpace(Model.FingerToNoseRightText))
+                    {
+                        @Html.DisplayValueOnly(m => m.FingerToNoseRightText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.FingerToNoseLeftText))
+                    {
+                        @Html.DisplayValueOnly(m => m.FingerToNoseLeftText)
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Reach Overhead Section -->
+        @if (!string.IsNullOrWhiteSpace(Model.ReachOverheadRightText) || !string.IsNullOrWhiteSpace(Model.ReachOverheadLeftText))
+        {
+            <div class="row mb-4">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">Reach Overhead and Return to Horizontal</h5>
+                    @if (!string.IsNullOrWhiteSpace(Model.ReachOverheadRightText))
+                    {
+                        @Html.DisplayValueOnly(m => m.ReachOverheadRightText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.ReachOverheadLeftText))
+                    {
+                        @Html.DisplayValueOnly(m => m.ReachOverheadLeftText)
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Rapid Alternating Movements Section -->
+        @if (!string.IsNullOrWhiteSpace(Model.RapidAlternatingRightForearmText) || 
+             !string.IsNullOrWhiteSpace(Model.RapidAlternatingLeftForearmText) ||
+             !string.IsNullOrWhiteSpace(Model.RapidAlternatingRightIndexText) ||
+             !string.IsNullOrWhiteSpace(Model.RapidAlternatingLeftIndexText) ||
+             !string.IsNullOrWhiteSpace(Model.RapidAlternatingRightToeText) ||
+             !string.IsNullOrWhiteSpace(Model.RapidAlternatingLeftToeText))
+        {
+            <div class="row mb-4">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">Rapid Alternating Movements</h5>
+                    @if (!string.IsNullOrWhiteSpace(Model.RapidAlternatingRightForearmText))
+                    {
+                        @Html.DisplayValueOnly(m => m.RapidAlternatingRightForearmText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.RapidAlternatingLeftForearmText))
+                    {
+                        @Html.DisplayValueOnly(m => m.RapidAlternatingLeftForearmText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.RapidAlternatingRightIndexText))
+                    {
+                        @Html.DisplayValueOnly(m => m.RapidAlternatingRightIndexText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.RapidAlternatingLeftIndexText))
+                    {
+                        @Html.DisplayValueOnly(m => m.RapidAlternatingLeftIndexText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.RapidAlternatingRightToeText))
+                    {
+                        @Html.DisplayValueOnly(m => m.RapidAlternatingRightToeText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.RapidAlternatingLeftToeText))
+                    {
+                        @Html.DisplayValueOnly(m => m.RapidAlternatingLeftToeText)
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Figure 8 Tracing Section -->
+        @if (!string.IsNullOrWhiteSpace(Model.Figure8TracingRightLegText) || !string.IsNullOrWhiteSpace(Model.Figure8TracingLeftLegText))
+        {
+            <div class="row mb-4">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">Figure 8 Tracing in Supine</h5>
+                    @if (!string.IsNullOrWhiteSpace(Model.Figure8TracingRightLegText))
+                    {
+                        @Html.DisplayValueOnly(m => m.Figure8TracingRightLegText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Figure8TracingLeftLegText))
+                    {
+                        @Html.DisplayValueOnly(m => m.Figure8TracingLeftLegText)
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Heel Shin Sliding Section -->
+        @if (!string.IsNullOrWhiteSpace(Model.HeelShinSlidingRightLegText) || !string.IsNullOrWhiteSpace(Model.HeelShinSlidingLeftLegText))
+        {
+            <div class="row mb-4">
+                <div class="col">
+                    <h5 class="mb-3 border-bottom">Heel Shin Sliding</h5>
+                    @if (!string.IsNullOrWhiteSpace(Model.HeelShinSlidingRightLegText))
+                    {
+                        @Html.DisplayValueOnly(m => m.HeelShinSlidingRightLegText)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.HeelShinSlidingLeftLegText))
+                    {
+                        @Html.DisplayValueOnly(m => m.HeelShinSlidingLeftLegText)
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- Comments Section - Only show if comments have value -->
+        @if (!string.IsNullOrWhiteSpace(Model.CoordinationComments))
+        {
+            <div class="row mb-4">
+                <div class="col-12">
+                    @Html.DisplayFor(m => m.CoordinationComments, "Multiline")
+                </div>
+            </div>
+        }
+    </div>
+</div> 

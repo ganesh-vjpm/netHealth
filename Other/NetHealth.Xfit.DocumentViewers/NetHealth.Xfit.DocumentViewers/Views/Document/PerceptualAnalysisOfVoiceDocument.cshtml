@@ -1,0 +1,204 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model PerceptualAnalysisOfVoiceDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="container-fluid">
+    <!-- Audio Recording and Patient Status -->
+    @if (Model.HasAudioRecording)
+    {
+        <div class="row px-4 mb-2">
+            <div class="col">
+                @if (Model.AudioRecordingCaptured == true)
+                {
+                    <div class="pb-1">
+                        <span class="fw-bold">Audio Recording Captured</span>
+                    </div>
+                }
+                @if (Model.PatientAphonic == true)
+                {
+                    <div class="pb-1">
+                        <span class="fw-bold">Patient is Aphonic</span>
+                    </div>
+                }
+                @if (Model.VocalTasks != null && Model.VocalTasks.Count > 0)
+                {
+                    <div class="pb-1">
+                        <span class="fw-bold">Vocal Tasks: </span>
+                        @string.Join(", ", Model.VocalTasks.Select(vt => vt.Text))
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Quality Indicators Section -->
+    @if (Model.HasQualityIndicators)
+    {
+        <h6 class="mb-2 border-bottom">Quality Indicators</h6>
+        <div class="row px-4 mb-2">
+            <div class="col">
+                
+                <!-- Roughness -->
+                @if (Model.HasRoughnessQuality)
+                {
+                    <div class="pb-2">
+                        <span class="fw-bold">Roughness</span> (Perceived Irregularity in the Voice Source):
+                        @if (!string.IsNullOrEmpty(Model.RoughnessFormattedQualityAndSeverity))
+                        {
+                            <span> @Model.RoughnessFormattedQualityAndSeverity</span>
+                        }
+                        @Html.DisplayFor(m => m.RoughnessComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Breathiness -->
+                @if (Model.HasBreathinessQuality)
+                {
+                    <div class="pb-2">
+                        <span class="fw-bold">Breathiness</span> (Audible Air Escape in the Voice):
+                        @if (!string.IsNullOrEmpty(Model.BreathinessFormattedQualityAndSeverity))
+                        {
+                            <span> @Model.BreathinessFormattedQualityAndSeverity</span>
+                        }
+                        @Html.DisplayFor(m => m.BreathinessComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Strain -->
+                @if (Model.HasStrainQuality)
+                {
+                    <div class="pb-2">
+                        <span class="fw-bold">Strain</span> (Perceived excessive vocal effort):
+                        @if (!string.IsNullOrEmpty(Model.StrainFormattedQualityAndSeverity))
+                        {
+                            <span> @Model.StrainFormattedQualityAndSeverity</span>
+                        }
+                        @Html.DisplayFor(m => m.StrainComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Pitch -->
+                @if (Model.HasPitchQuality)
+                {
+                    <div class="pb-2">
+                        <span class="fw-bold">Pitch</span> (Perceptual correlate of fundamental frequency):
+                        @if (!string.IsNullOrEmpty(Model.PitchFormattedQualityAndSeverity))
+                        {
+                            <span> @Model.PitchFormattedQualityAndSeverity</span>
+                        }
+                        @if (Model.HasPitchSubItems)
+                        {
+                            @Html.DisplayCheckboxAnswers(
+                                Model.PitchFalsetto, "Falsetto",
+                                Model.PitchGlotallFry, "Glottal fry",
+                                Model.PitchTremor, "Tremor",
+                                Model.PitchModulationDifficulty, "Modulation difficulty"
+                            )
+                        }
+                        @Html.DisplayFor(m => m.PitchComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Loudness -->
+                @if (Model.HasLoudnessQuality)
+                {
+                    <div class="pb-2">
+                        <span class="fw-bold">Loudness</span> (Perceptual correlate of sound intensity):
+                        @if (!string.IsNullOrEmpty(Model.LoudnessFormattedQualityAndSeverity))
+                        {
+                            <span> @Model.LoudnessFormattedQualityAndSeverity</span>
+                        }
+                        @if (Model.HasLoudnessSubItems)
+                        {
+                            @Html.DisplayCheckboxAnswers(
+                                Model.LoudnessHypophonic, "Hypophonic",
+                                Model.LoudnessExcessiveLoudness, "Excessive loudness",
+                                Model.LoudnessModulationDifficulty, "Modulation difficulty"
+                            )
+                        }
+                        @Html.DisplayFor(m => m.LoudnessComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Resonance -->
+                @if (Model.HasResonanceQuality)
+                {
+                    <div class="pb-2">
+                        <span class="fw-bold">Resonance</span> (Perception of nasality):
+                        @if (!string.IsNullOrEmpty(Model.ResonanceFormattedQualityAndSeverity))
+                        {
+                            <span> @Model.ResonanceFormattedQualityAndSeverity</span>
+                        }
+                        @if (Model.HasResonanceSubItems)
+                        {
+                            @Html.DisplayCheckboxAnswers(
+                                Model.ResonanceHyponasal, "Hyponasal",
+                                Model.ResonanceHypernasal, "Hypernasal",
+                                Model.ResonanceMixedNasality, "Mixed nasality",
+                                Model.ResonanceNasalEmission, "Nasal emission",
+                                Model.ResonanceNasalTurbulence, "Nasal turbulence",
+                                Model.ResonanceCompensatoryArticulationErrors, "Compensatory articulation errors",
+                                Model.ResonanceCulDeSacResonance, "Cul de Sac Resonance"
+                            )
+                        }
+                        @Html.DisplayFor(m => m.ResonanceComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Voicing -->
+                @if (Model.HasVoicingQuality)
+                {
+                    <div class="pb-2">
+                        <span class="fw-bold">Voicing</span> (Glottal contact):
+                        @if (!string.IsNullOrEmpty(Model.VoicingFormattedQualityAndSeverity))
+                        {
+                            <span> @Model.VoicingFormattedQualityAndSeverity</span>
+                        }
+                        @if (Model.HasVoicingSubItems)
+                        {
+                            @Html.DisplayCheckboxAnswers(
+                                Model.VoicingDelayedOnset, "Delayed Onset",
+                                Model.VoicingWetGurgly, "Wet/Gurgly",
+                                Model.VoicingPhonationBreaks, "Phonation Breaks",
+                                Model.VoicingDiplophonia, "Diplophonia",
+                                Model.VoicingVocalDecay, "Vocal Decay"
+                            )
+                        }
+                        @Html.DisplayFor(m => m.VoicingComments, "Multiline")
+                    </div>
+                }
+
+                <!-- Overall Severity -->
+                @if (Model.HasOverallQuality)
+                {
+                    <div class="pb-2">
+                        <span class="fw-bold">Overall Severity</span>
+                        @if (!string.IsNullOrEmpty(Model.OverallFormattedQualityAndSeverity))
+                        {
+                            <span> @Model.OverallFormattedQualityAndSeverity</span>
+                        }
+                        @Html.DisplayFor(m => m.OverallComments, "Multiline")
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- General Comments -->
+    @if (!string.IsNullOrEmpty(Model.PerceptualAnalysisOfVoiceComments))
+    {
+        <div class="row px-4 mb-2">
+            <div class="col">
+                @Html.DisplayFor(m => m.PerceptualAnalysisOfVoiceComments, "Multiline")
+            </div>
+        </div>
+    }
+</div> 

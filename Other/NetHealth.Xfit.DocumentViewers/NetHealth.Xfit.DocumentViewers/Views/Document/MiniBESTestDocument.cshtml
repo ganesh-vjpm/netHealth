@@ -1,0 +1,198 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model MiniBESTestDocumentModel
+
+@{ 
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+} 
+
+<div class="container-fluid">
+    <!-- Overall Score Header -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <span class="fw-bold me-3">Mini BESTest of DYNAMIC BALANCE Score</span>
+                <span class="fw-bold pl-3">@(Model.MiniBESManualScore?.ToString()) / 28</span>
+            </div>
+        </div>
+    </div>
+
+@if (Model.HasAnyData)
+{
+    <!-- ANTICIPATORY Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="fw-bold border-bottom border-dark pb-1 mb-3 d-flex justify-content-between">
+                <span>ANTICIPATORY</span>
+                <span>Sub Score: @(Model.AnticipatorySubScore?.ToString()) / 6</span>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">1.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.SitToStand)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.SitToStandDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">2.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.RiseToToes)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.RiseToToesDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">3.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.StandOnLeftLeg)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.StandOnLeftLegDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1"></div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.StandOnRightLeg)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.StandOnRightLegDisplay)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REACTIVE POSTURAL CONTROL Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="fw-bold border-bottom border-dark pb-1 mb-3 d-flex justify-content-between">
+                <span>REACTIVE POSTURAL CONTROL</span>
+                <span>Sub Score: @(Model.ReactivePosturalControlSubScore?.ToString()) / 6</span>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">4.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.CompensatorySteppingCorrectionForward)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.CompensatorySteppingCorrectionForwardDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">5.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.CompensatorySteppingCorrectionBackward)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.CompensatorySteppingCorrectionBackwardDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">6.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.CompensatorySteppingCorrectionLateralLeft)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.CompensatorySteppingCorrectionLateralLeftDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1"></div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.CompensatorySteppingCorrectionLateralRight)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.CompensatorySteppingCorrectionLateralRightDisplay)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SENSORY ORIENTATION Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="fw-bold border-bottom border-dark pb-1 mb-3 d-flex justify-content-between">
+                <span>SENSORY ORIENTATION</span>
+                <span>Sub Score: @(Model.SensoryOrientationSubScore?.ToString()) / 6</span>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">7.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.EyesOpenFirmSurface)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.EyesOpenFirmSurfaceDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">8.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.EyesClosedFirmSurface)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.EyesClosedFirmSurfaceDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">9.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.InclineEyesClosed)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.InclineEyesClosedDisplay)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DYNAMIC GAIT Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="fw-bold border-bottom border-dark pb-1 mb-3 d-flex justify-content-between">
+                <span>DYNAMIC GAIT</span>
+                <span>Sub Score: @(Model.DynamicGaitSubScore?.ToString()) / 10</span>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">10.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.ChangeInGaitSpeed)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.ChangeInGaitSpeedDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">11.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.WalkingWithHeadTurnsHorizontal)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.WalkingWithHeadTurnsHorizontalDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">12.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.WalkWithPivotTurns)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.WalkWithPivotTurnsDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">13.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.StepsOverObstacles)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.StepsOverObstaclesDisplay)</div>
+            </div>
+            
+            <div class="row">
+                <div class="col-1 fw-bold text-right">14.</div>
+                <div class="col-3">@Html.DisplayNameFor(m => m.TimedUpandGowithDualTasks)</div>
+                <div class="col-8">@Html.DisplayValueOnlySpan(m => m.TimedUpandGowithDualTasksDisplay)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Score -->
+    <div class="row mb-4">
+        <div class="col-12 text-right">
+            <span class="fw-bold fst-italic">Total Score: @(Model.MiniBESTestScore?.ToString()) / 28</span>
+        </div>
+    </div>
+
+    @if (Model.HasAssistiveDevice)
+    {
+        <!-- Assistive Device -->
+        <div class="row mb-3">
+            <div class="col-12">
+                @Html.DisplayFor(m => m.AssistiveDeviceUsed, "Multiline")
+            </div>
+        </div>
+    }
+
+    @if (Model.HasComments)
+    {
+        <!-- Comments -->
+        <div class="row mb-3">
+            <div class="col-12">
+                @Html.DisplayFor(m => m.MiniBESComments, "Multiline")
+            </div>
+        </div>
+    }
+
+} 
+
+    <!-- Permission Text -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="font-italic">
+                Used with permission from Faye Horak, PHD, PT
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,170 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model ModifiedFallsEfficacyScaleDocumentModel
+
+@{ 
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+} 
+
+<div class="container-fluid">
+    <!-- Header with Score -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <span class="fw-bold me-3">Modified Falls Efficacy Scale Score<span class="font-italic">*</span></span>
+                <span class="fw-bold pl-3">@(Model.ModifiedFallsEfficacyScaleManualScore?.ToString()) / 10</span>
+            </div>
+        </div>
+    </div>
+
+@if (Model.HasAnyData)
+{
+    <!-- Questions Table -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <!-- Header Row -->
+            <div class="row border-bottom border-dark pb-2 mb-2">
+                <div class="col-1"></div>
+                <div class="col-4 fw-bold">Activities</div>
+                <div class="col-2 fw-bold text-center">Score<span class="font-italic">*</span></div>
+            </div>
+            
+            <!-- Question 1 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">1.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.GetDressedAndUndressed)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.GetDressedAndUndressed)</div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">2.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.PrepareSimpleMeal)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.PrepareSimpleMeal)</div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">3.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.TakeBathOrShower)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.TakeBathOrShower)</div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">4.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.GetInOrOutOfChair)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.GetInOrOutOfChair)</div>
+            </div>
+            
+            <!-- Question 5 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">5.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.GetInOrOutOfBed)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.GetInOrOutOfBed)</div>
+            </div>
+            
+            <!-- Question 6 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">6.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.AnswerDoorOrTelephone)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.AnswerDoorOrTelephone)</div>
+            </div>
+            
+            <!-- Question 7 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">7.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.WalkAroundHouse)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.WalkAroundHouse)</div>
+            </div>
+            
+            <!-- Question 8 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">8.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.ReachIntoCabinetsOrCloset)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.ReachIntoCabinetsOrCloset)</div>
+            </div>
+            
+            <!-- Question 9 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">9.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.LightHousekeeping)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.LightHousekeeping)</div>
+            </div>
+            
+            <!-- Question 10 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">10.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.SimpleShopping)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.SimpleShopping)</div>
+            </div>
+            
+            <!-- Question 11 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">11.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.UsingPublicTransport)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.UsingPublicTransport)</div>
+            </div>
+            
+            <!-- Question 12 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">12.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.CrossingRoads)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.CrossingRoads)</div>
+            </div>
+            
+            <!-- Question 13 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">13.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.LightGardening)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.LightGardening)</div>
+            </div>
+            
+            <!-- Question 14 -->
+            <div class="row">
+                <div class="col-1 fw-bold text-right">14.</div>
+                <div class="col-4 fw-bold">@Html.DisplayNameFor(m => m.UsingFrontOrRearStepsAtHome)</div>
+                <div class="col-2 text-center">@Html.DisplayValueOnlySpan(m => m.UsingFrontOrRearStepsAtHome)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Total Score -->
+    <div class="row mb-3">
+        <div class="col-7 text-right">
+            <span class="fw-bold">Total Score<span class="font-italic">*</span>: @(Model.ModifiedFallsEfficacyScaleTotalScore?.ToString()) / 10</span>
+        </div>
+    </div>
+} 
+
+    <!-- Score Legend -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="font-italic small">
+                *0 = Not Confident at All, 5 = Fairly Confident and 10 = Completely Confident
+            </div>
+        </div>
+    </div>
+
+    @if (Model.HasComments)
+    {
+        <!-- Comments -->
+        <div class="row mb-3">
+            <div class="col-12">
+                @Html.DisplayFor(m => m.ModifiedFallsEfficacyScaleComments, "Multiline")
+            </div>
+        </div>
+    }
+
+    <!-- Permission Text -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="font-italic">
+                Used with permission from Mary E. Tinetti, M.D.
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+﻿@model dynamic
+@{
+    var hideLabel = (ViewData["HideLabel"] as bool?) ?? false;
+    var label = Model.GetType().GetProperty("label")?.GetValue(Model).ToString() ?? "";
+    var value = Model.GetType().GetProperty("value")?.GetValue(Model).ToString() ?? "";
+    var id = Model.GetType().GetProperty("id")?.GetValue(Model).ToString() ?? "";
+
+    // Check if the helper already determined this field should be shown even if empty
+    var showFieldEvenIfEmpty = (ViewData["ShowFieldEvenIfEmpty"] as bool?) ?? false;
+
+    // Only render if we have a value OR if the helper determined this field should be shown
+    var shouldRender = !string.IsNullOrWhiteSpace(value) || showFieldEvenIfEmpty;
+}
+@if (shouldRender)
+{
+    <div id="@id" class="pb-1">
+        @if (!hideLabel && !string.IsNullOrWhiteSpace(label))
+        {
+            <strong>@label</strong>
+        }
+        <span>@value</span>
+    </div>
+}

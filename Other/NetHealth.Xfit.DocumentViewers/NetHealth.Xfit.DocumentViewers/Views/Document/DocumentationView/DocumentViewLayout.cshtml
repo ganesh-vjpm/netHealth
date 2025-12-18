@@ -1,0 +1,11 @@
+﻿@model DocumentationViewModel
+@{ 
+    Layout = "";
+}
+    @{
+        foreach(var doc in Model.Documents)
+        {
+              await Html.RenderPartialAsync("_PageLayout", Model); 
+
+        }
+    }

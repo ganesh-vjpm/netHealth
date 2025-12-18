@@ -1,0 +1,64 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model NPWTMaintenanceDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.NPWTProcedureMaintenancePatientInstanceID)
+     @Html.DisplayFor(m => m.NPWTProcedureApplicationPatientInstanceDocumentID)
+     @Html.DisplayFor(m => m.CanisterChangedCode)
+     @Html.DisplayFor(m => m.CanisterChanged)
+     @Html.DisplayFor(m => m.CanisterExudateVolume)
+     @Html.DisplayFor(m => m.DateResumed)
+     @Html.DisplayFor(m => m.DateSuspended)
+     @Html.DisplayFor(m => m.DressingChangeCode)
+     @Html.DisplayFor(m => m.DressingChange)
+     @Html.DisplayFor(m => m.SetClockCode)
+     @Html.DisplayFor(m => m.SetClock)
+     @Html.DisplayFor(m => m.TypeCode)
+     @Html.DisplayFor(m => m.Type)
+     @Html.DisplayFor(m => m.CoverageSize)
+     @Html.DisplayFor(m => m.DailyTherapyHours)
+     @Html.DisplayFor(m => m.DateApplicationInitiated)
+     @Html.DisplayFor(m => m.DateDiscontinued)
+     @Html.DisplayFor(m => m.DrainTypeCode)
+     @Html.DisplayFor(m => m.DrainType)
+     @Html.DisplayFor(m => m.PressureSettingCode)
+     @Html.DisplayFor(m => m.PressureSetting)
+     @Html.DisplayFor(m => m.PressureTypeCode)
+     @Html.DisplayFor(m => m.PressureType)
+     @Html.DisplayFor(m => m.SpongeSizeCode)
+     @Html.DisplayFor(m => m.SpongeSize)
+     @Html.DisplayFor(m => m.SpongeTypeCode)
+     @Html.DisplayFor(m => m.SpongeType)
+     @Html.DisplayFor(m => m.SpongeUsedPrior)
+     @Html.DisplayFor(m => m.SpongeUsed)
+     @Html.DisplayFor(m => m.CoversAdditionalWoundsCode)
+     @Html.DisplayFor(m => m.CoversAdditionalWounds)
+     @Html.DisplayFor(m => m.AdditionalInjuries)
+     @Html.DisplayFor(m => m.PrimaryContact)
+     @Html.DisplayFor(m => m.PrimaryContactCode)
+     @Html.DisplayFor(m => m.PrimaryContactOther)
+     @Html.DisplayFor(m => m.SpongeTypeCombination)
+     @Html.DisplayFor(m => m.QtySpongeGauzeRemoved)
+     @Html.DisplayFor(m => m.DressingReappliedCode)
+     @Html.DisplayFor(m => m.DressingReapplied)
+     @Html.DisplayFor(m => m.QtySpongesGauzeInserted)
+     @Html.DisplayFor(m => m.ResponseToTreatment)
+     @Html.DisplayFor(m => m.PerformedByCode)
+     @Html.DisplayFor(m => m.PerformedByText)
+     @Html.DisplayFor(m => m.PerformedBy)
+     @Html.DisplayFor(m => m.ProcedureName)
+     @Html.DisplayFor(m => m.EntityType)
+     @Html.DisplayFor(m => m.EntityNumber)
+     @Html.DisplayFor(m => m.EntityLocationDescription)
+     @Html.DisplayFor(m => m.EntityLocation)
+     @Html.DisplayFor(m => m.EntityTypeDescription)
+  </div>
+ </div> 

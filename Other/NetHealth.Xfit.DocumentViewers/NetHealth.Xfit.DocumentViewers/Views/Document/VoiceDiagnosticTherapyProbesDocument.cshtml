@@ -1,0 +1,43 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model VoiceDiagnosticTherapyProbesDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="container-fluid">
+    <h6 class="mb-2 border-bottom">Diagnostic Therapy Probes - Voice</h6>
+    <div class="row px-4 mb-2">
+        <div class="col">
+            @Html.DisplayFor(m => m.VegetativeVocalizationText)
+            @Html.DisplayFor(m => m.LoudnessAdjustmentText)
+            @Html.DisplayFor(m => m.PitchAdjustmentText)
+            @Html.DisplayFor(m => m.ManualLaryngealManipulationText)
+            @Html.DisplayFor(m => m.ManualOrofacialManipulationText)
+            @Html.DisplayFor(m => m.CuedSelfEvaluationText)
+            @Html.DisplayFor(m => m.EasyOnsetText)
+            @Html.DisplayFor(m => m.ShiftingToneFocusText)
+            @Html.DisplayFor(m => m.HardGlottalOnsetText)
+            @Html.DisplayFor(m => m.PosturalAdjustmentText)
+            @Html.DisplayFor(m => m.BreathingPatternModificationText)
+            @Html.DisplayFor(m => m.PushPullText)
+            @Html.DisplayFor(m => m.YawnSighText)
+            @Html.DisplayFor(m => m.CuedRelaxationText)
+            @Html.DisplayFor(m => m.ChewingTechniqueText)
+        </div>
+    </div>
+
+    <!-- Comments Section -->
+    @if (!string.IsNullOrEmpty(Model.DiagnosticTherapyProbeComments))
+    {
+        <div class="row px-4 mb-2">
+            <div class="col">
+                @Html.DisplayFor(m => m.DiagnosticTherapyProbeComments, "Multiline")
+            </div>
+        </div>
+    }
+</div> 

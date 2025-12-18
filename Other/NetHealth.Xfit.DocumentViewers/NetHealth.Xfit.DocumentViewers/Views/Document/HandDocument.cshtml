@@ -1,0 +1,1790 @@
+@using NetHealth.Xfit.DocumentViewers.Domain.Models.Documents
+@using NetHealth.Xfit.DocumentViewers.Domain.Models.Documents.Shared
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@model HandDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+    
+    var handRangeOfMotionViewModel = Model.CreateHandRangeOfMotionViewModel();
+}
+
+@*HAND: OVERVIEW*@
+@if (Model.AssociatedJoints?.Count > 0 || !string.IsNullOrWhiteSpace(Model.ScreeningComments) || !string.IsNullOrWhiteSpace(Model.Observations) || !string.IsNullOrWhiteSpace(Model.Palpation))
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-12">
+                    @{
+                        var associatedJointsModel = new AssociatedJointsViewModel 
+                        { 
+                            AssociatedJoints = Model.AssociatedJoints, 
+                            JointDisplayName = "Hand", 
+                            ScreeningComments = Model.ScreeningComments, 
+                            Observations = Model.Observations,
+                            Palpation = Model.Palpation 
+                        };
+                    }
+                    <partial name="_AssociatedJoints" model="associatedJointsModel" />
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+@if (handRangeOfMotionViewModel.ShouldShowFingerRangeOfMotionSection)
+{
+    <div class="row">
+        <div class="col-12">
+            <h5 class="mb-3">Range of Motion:</h5>
+            <h5 class="mb-3 border-bottom">Finger Range of Motion</h5>
+            <div class="row">
+                @if (handRangeOfMotionViewModel.ShouldShowRightHandTable)
+                {
+                    <div class="col-md-6">
+                        <h3>RIGHT</h3>
+
+                        <!-- Thumb Table -->
+                        @if (handRangeOfMotionViewModel.ShowThumb && handRangeOfMotionViewModel.ThumbData.HasRightSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                        {
+                            <div class="table-responsive mb-4">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2">JOINT</th>
+                                            <th colspan="2" class="text-center">MPJ</th>
+                                            <th colspan="2" class="text-center">IPJ</th>
+                                            <th rowspan="2" class="text-center">RADIAL Abd</th>
+                                            <th rowspan="2" class="text-center">PALMAR Abd</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="table-secondary">
+                                            <td colspan="7"><strong>THUMB</strong></td>
+                                        </tr>
+                                        @if (handRangeOfMotionViewModel.ThumbData.ShouldShowInitialRowRight(handRangeOfMotionViewModel.ShowInitial))
+                                        {
+                                            <tr>
+                                                <td>Initial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialMpjAromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialMpjPromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialIpjAromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialIpjPromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialRadialAbdRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialPalmarAbdRight)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.ThumbData.ShouldShowCurrentRowRight(handRangeOfMotionViewModel.ShowCurrent))
+                                        {
+                                            <tr>
+                                                <td>Current</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentMpjAromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentMpjPromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentIpjAromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentIpjPromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentRadialAbdRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentPalmarAbdRight)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.ThumbData.ShouldShowGoalRowRight(handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr>
+                                                <td>Goal</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalMpjAromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalMpjPromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalIpjAromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalIpjPromRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalRadialAbdRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalPalmarAbdRight)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+
+                        <!-- Fingers Table -->
+                        @if (handRangeOfMotionViewModel.ShouldShowFingerHeadersRight)
+                        {
+                            <div class="table-responsive mb-4">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2">JOINT</th>
+                                            <th colspan="2" class="text-center">MCP</th>
+                                            <th colspan="2" class="text-center">PIP</th>
+                                            <th colspan="2" class="text-center">DIP</th>
+                                            <th colspan="2" class="text-center">TOTAL MOTION</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Index Finger -->
+                                        @if (handRangeOfMotionViewModel.ShowIndex && handRangeOfMotionViewModel.IndexData.HasRightSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>INDEX</strong></td>
+                                            </tr>
+                                            @if (handRangeOfMotionViewModel.IndexData.ShouldShowInitialRowRight(handRangeOfMotionViewModel.ShowInitial))
+                                            {
+                                                <tr>
+                                                    <td>Initial</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.IndexData.ShouldShowCurrentRowRight(handRangeOfMotionViewModel.ShowCurrent))
+                                            {
+                                                <tr>
+                                                    <td>Current</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.IndexData.ShouldShowGoalRowRight(handRangeOfMotionViewModel.ShowGoal))
+                                            {
+                                                <tr>
+                                                    <td>Goal</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                        }
+
+                                        <!-- Middle Finger -->
+                                        @if (handRangeOfMotionViewModel.ShowMiddle && handRangeOfMotionViewModel.MiddleData.HasRightSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>MIDDLE</strong></td>
+                                            </tr>
+                                            @if (handRangeOfMotionViewModel.MiddleData.ShouldShowInitialRowRight(handRangeOfMotionViewModel.ShowInitial))
+                                            {
+                                                <tr>
+                                                    <td>Initial</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.MiddleData.ShouldShowCurrentRowRight(handRangeOfMotionViewModel.ShowCurrent))
+                                            {
+                                                <tr>
+                                                    <td>Current</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.MiddleData.ShouldShowGoalRowRight(handRangeOfMotionViewModel.ShowGoal))
+                                            {
+                                                <tr>
+                                                    <td>Goal</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                        }
+
+                                        <!-- Ring Finger -->
+                                        @if (handRangeOfMotionViewModel.ShowRing && handRangeOfMotionViewModel.RingData.HasRightSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>RING</strong></td>
+                                            </tr>
+                                            @if (handRangeOfMotionViewModel.RingData.ShouldShowInitialRowRight(handRangeOfMotionViewModel.ShowInitial))
+                                            {
+                                                <tr>
+                                                    <td>Initial</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.RingData.ShouldShowCurrentRowRight(handRangeOfMotionViewModel.ShowCurrent))
+                                            {
+                                                <tr>
+                                                    <td>Current</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.RingData.ShouldShowGoalRowRight(handRangeOfMotionViewModel.ShowGoal))
+                                            {
+                                                <tr>
+                                                    <td>Goal</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                        }
+
+                                        <!-- Small Finger -->
+                                        @if (handRangeOfMotionViewModel.ShowSmall && handRangeOfMotionViewModel.SmallData.HasRightSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>SMALL</strong></td>
+                                            </tr>
+                                            @if (handRangeOfMotionViewModel.SmallData.ShouldShowInitialRowRight(handRangeOfMotionViewModel.ShowInitial))
+                                            {
+                                                <tr>
+                                                    <td>Initial</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.SmallData.ShouldShowCurrentRowRight(handRangeOfMotionViewModel.ShowCurrent))
+                                            {
+                                                <tr>
+                                                    <td>Current</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.SmallData.ShouldShowGoalRowRight(handRangeOfMotionViewModel.ShowGoal))
+                                            {
+                                                <tr>
+                                                    <td>Goal</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalMcpAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalMcpPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalPipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalPipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalDipAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalDipPromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalTotalMotionAromRight)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalTotalMotionPromRight)</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (handRangeOfMotionViewModel.ShouldShowLeftHandTable)
+                {
+                    <div class="col-md-6">
+                        <h3>LEFT</h3>
+
+                        <!-- Thumb Table -->
+                        @if (handRangeOfMotionViewModel.ShowThumb && handRangeOfMotionViewModel.ThumbData.HasLeftSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                        {
+                            <div class="table-responsive mb-4">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2">JOINT</th>
+                                            <th colspan="2" class="text-center">MPJ</th>
+                                            <th colspan="2" class="text-center">IPJ</th>
+                                            <th rowspan="2" class="text-center">RADIAL Abd</th>
+                                            <th rowspan="2" class="text-center">PALMAR Abd</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="table-secondary">
+                                            <td colspan="7"><strong>THUMB</strong></td>
+                                        </tr>
+                                        @if (handRangeOfMotionViewModel.ThumbData.ShouldShowInitialRowLeft(handRangeOfMotionViewModel.ShowInitial))
+                                        {
+                                            <tr>
+                                                <td>Initial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialMpjAromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialMpjPromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialIpjAromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialIpjPromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialRadialAbdLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbInitialPalmarAbdLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.ThumbData.ShouldShowCurrentRowLeft(handRangeOfMotionViewModel.ShowCurrent))
+                                        {
+                                            <tr>
+                                                <td>Current</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentMpjAromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentMpjPromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentIpjAromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentIpjPromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentRadialAbdLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbCurrentPalmarAbdLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.ThumbData.ShouldShowGoalRowLeft(handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr>
+                                                <td>Goal</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalMpjAromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalMpjPromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalIpjAromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalIpjPromLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalRadialAbdLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.ThumbGoalPalmarAbdLeft)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+
+                        <!-- Fingers Table -->
+                        @if (handRangeOfMotionViewModel.ShouldShowFingerHeadersLeft)
+                        {
+                            <div class="table-responsive mb-4">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2">JOINT</th>
+                                            <th colspan="2" class="text-center">MCP</th>
+                                            <th colspan="2" class="text-center">PIP</th>
+                                            <th colspan="2" class="text-center">DIP</th>
+                                            <th colspan="2" class="text-center">TOTAL MOTION</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                            <th class="text-center">AROM</th>
+                                            <th class="text-center">PROM</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Index Finger -->
+                                        @if (handRangeOfMotionViewModel.ShowIndex && handRangeOfMotionViewModel.IndexData.HasLeftSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>INDEX</strong></td>
+                                            </tr>
+                                            @if (handRangeOfMotionViewModel.IndexData.ShouldShowInitialRowLeft(handRangeOfMotionViewModel.ShowInitial))
+                                            {
+                                                <tr>
+                                                    <td>Initial</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexInitialTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.IndexData.ShouldShowCurrentRowLeft(handRangeOfMotionViewModel.ShowCurrent))
+                                            {
+                                                <tr>
+                                                    <td>Current</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexCurrentTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.IndexData.ShouldShowGoalRowLeft(handRangeOfMotionViewModel.ShowGoal))
+                                            {
+                                                <tr>
+                                                    <td>Goal</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.IndexGoalTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                        }
+
+                                        <!-- Middle Finger -->
+                                        @if (handRangeOfMotionViewModel.ShowMiddle && handRangeOfMotionViewModel.MiddleData.HasLeftSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>MIDDLE</strong></td>
+                                            </tr>
+                                            @if (handRangeOfMotionViewModel.MiddleData.ShouldShowInitialRowLeft(handRangeOfMotionViewModel.ShowInitial))
+                                            {
+                                                <tr>
+                                                    <td>Initial</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleInitialTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.MiddleData.ShouldShowCurrentRowLeft(handRangeOfMotionViewModel.ShowCurrent))
+                                            {
+                                                <tr>
+                                                    <td>Current</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleCurrentTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.MiddleData.ShouldShowGoalRowLeft(handRangeOfMotionViewModel.ShowGoal))
+                                            {
+                                                <tr>
+                                                    <td>Goal</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.MiddleGoalTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                        }
+
+                                        <!-- Ring Finger -->
+                                        @if (handRangeOfMotionViewModel.ShowRing && handRangeOfMotionViewModel.RingData.HasLeftSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>RING</strong></td>
+                                            </tr>
+                                            @if (handRangeOfMotionViewModel.RingData.ShouldShowInitialRowLeft(handRangeOfMotionViewModel.ShowInitial))
+                                            {
+                                                <tr>
+                                                    <td>Initial</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingInitialTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.RingData.ShouldShowCurrentRowLeft(handRangeOfMotionViewModel.ShowCurrent))
+                                            {
+                                                <tr>
+                                                    <td>Current</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingCurrentTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.RingData.ShouldShowGoalRowLeft(handRangeOfMotionViewModel.ShowGoal))
+                                            {
+                                                <tr>
+                                                    <td>Goal</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.RingGoalTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                        }
+
+                                        <!-- Small Finger -->
+                                        @if (handRangeOfMotionViewModel.ShowSmall && handRangeOfMotionViewModel.SmallData.HasLeftSideData(handRangeOfMotionViewModel.ShowInitial, handRangeOfMotionViewModel.ShowCurrent, handRangeOfMotionViewModel.ShowGoal))
+                                        {
+                                            <tr class="table-secondary">
+                                                <td colspan="9"><strong>SMALL</strong></td>
+                                            </tr>
+                                            @if (handRangeOfMotionViewModel.SmallData.ShouldShowInitialRowLeft(handRangeOfMotionViewModel.ShowInitial))
+                                            {
+                                                <tr>
+                                                    <td>Initial</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallInitialTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.SmallData.ShouldShowCurrentRowLeft(handRangeOfMotionViewModel.ShowCurrent))
+                                            {
+                                                <tr>
+                                                    <td>Current</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallCurrentTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                            @if (handRangeOfMotionViewModel.SmallData.ShouldShowGoalRowLeft(handRangeOfMotionViewModel.ShowGoal))
+                                            {
+                                                <tr>
+                                                    <td>Goal</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalMcpAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalMcpPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalPipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalPipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalDipAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalDipPromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalTotalMotionAromLeft)</td>
+                                                    <td>@Html.DisplayValueOnlySpan(m => m.SmallGoalTotalMotionPromLeft)</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Distance to Palmar Crease/Composite Flexion Section -->
+    @if (handRangeOfMotionViewModel.FlexionData.HasAnyData())
+    {
+        <div class="row mt-4">
+            <div class="col-12">
+                <h6 class="mb-3">Distance to Palmar Crease/Composite Flexion <span class="text-muted">&nbsp;&nbsp;&nbsp;&nbsp;@Html.DisplayValueOnlySpan(Model.DistanceDisplayUnit)</span></h6>
+                <div class="row">
+                    @if (handRangeOfMotionViewModel.FlexionData.HasRightSideData())
+                    {
+                        <div class="col-md-6">
+                            <h6>RIGHT</h6>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>JOINT</th>
+                                            <th>AROM</th>
+                                            <th>PROM</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (handRangeOfMotionViewModel.FlexionData.HasIndexRightData())
+                                        {
+                                            <tr>
+                                                <td>Index</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionIndexAromRight, m => m.DistanceUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionIndexPromRight, m => m.DistanceUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.FlexionData.HasMiddleRightData())
+                                        {
+                                            <tr>
+                                                <td>Middle</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionMiddleAromRight, m => m.DistanceUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionMiddlePromRight, m => m.DistanceUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.FlexionData.HasRingRightData())
+                                        {
+                                            <tr>
+                                                <td>Ring</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionRingAromRight, m => m.DistanceUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionRingPromRight, m => m.DistanceUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.FlexionData.HasSmallRightData())
+                                        {
+                                            <tr>
+                                                <td>Small</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionSmallAromRight, m => m.DistanceUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionSmallPromRight, m => m.DistanceUnit)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+
+                    @if (handRangeOfMotionViewModel.FlexionData.HasLeftSideData())
+                    {
+                        <div class="col-md-6">
+                            <h6>LEFT</h6>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>JOINT</th>
+                                            <th>AROM</th>
+                                            <th>PROM</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (handRangeOfMotionViewModel.FlexionData.HasIndexLeftData())
+                                        {
+                                            <tr>
+                                                <td>Index</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionIndexAromLeft, m => m.DistanceUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionIndexPromLeft, m => m.DistanceUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.FlexionData.HasMiddleLeftData())
+                                        {
+                                            <tr>
+                                                <td>Middle</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionMiddleAromLeft, m => m.DistanceUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionMiddlePromLeft, m => m.DistanceUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.FlexionData.HasRingLeftData())
+                                        {
+                                            <tr>
+                                                <td>Ring</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionRingAromLeft, m => m.DistanceUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionRingPromLeft, m => m.DistanceUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.FlexionData.HasSmallLeftData())
+                                        {
+                                            <tr>
+                                                <td>Small</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionSmallAromLeft, m => m.DistanceUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.FlexionSmallPromLeft, m => m.DistanceUnit)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Opposition Section -->
+    @if (handRangeOfMotionViewModel.ShouldShowOppositionSection)
+    {
+        <div class="row mt-4">
+            <div class="col-12">
+                <h6 class="mb-3">Opposition</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                @if (handRangeOfMotionViewModel.OppositionData.HasIndexData())
+                                {
+                                    <th>Index</th>
+                                }
+                                @if (handRangeOfMotionViewModel.OppositionData.HasMiddleData())
+                                {
+                                    <th>Middle</th>
+                                }
+                                @if (handRangeOfMotionViewModel.OppositionData.HasRingData())
+                                {
+                                    <th>Ring</th>
+                                }
+                                @if (handRangeOfMotionViewModel.OppositionData.HasSmallData())
+                                {
+                                    <th>Small</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (handRangeOfMotionViewModel.OppositionData.HasRightSideData())
+                            {
+                                <tr>
+                                    <td>Patient can touch right</td>
+                                    @if (handRangeOfMotionViewModel.OppositionData.HasIndexData())
+                                    {
+                                        <td>@Html.DisplayCheckboxAnswers(Model.OppositionIndexTipRight, "Tip", Model.OppositionIndexBaseRight, "Base")</td>
+                                    }
+                                    @if (handRangeOfMotionViewModel.OppositionData.HasMiddleData())
+                                    {
+                                        <td>@Html.DisplayCheckboxAnswers(Model.OppositionMiddleTipRight, "Tip", Model.OppositionMiddleBaseRight, "Base")</td>
+                                    }
+                                    @if (handRangeOfMotionViewModel.OppositionData.HasRingData())
+                                    {
+                                        <td>@Html.DisplayCheckboxAnswers(Model.OppositionRingTipRight, "Tip", Model.OppositionRingBaseRight, "Base")</td>
+                                    }
+                                    @if (handRangeOfMotionViewModel.OppositionData.HasSmallData())
+                                    {
+                                        <td>@Html.DisplayCheckboxAnswers(Model.OppositionSmallTipRight, "Tip", Model.OppositionSmallBaseRight, "Base")</td>
+                                    }
+                                </tr>
+                            }
+                            @if (handRangeOfMotionViewModel.OppositionData.HasLeftSideData())
+                            {
+                                <tr>
+                                    <td>Patient can touch left</td>
+                                    @if (handRangeOfMotionViewModel.OppositionData.HasIndexData())
+                                    {
+                                        <td>@Html.DisplayCheckboxAnswers(Model.OppositionIndexTipLeft, "Tip", Model.OppositionIndexBaseLeft, "Base")</td>
+                                    }
+                                    @if (handRangeOfMotionViewModel.OppositionData.HasMiddleData())
+                                    {
+                                        <td>@Html.DisplayCheckboxAnswers(Model.OppositionMiddleTipLeft, "Tip", Model.OppositionMiddleBaseLeft, "Base")</td>
+                                    }
+                                    @if (handRangeOfMotionViewModel.OppositionData.HasRingData())
+                                    {
+                                        <td>@Html.DisplayCheckboxAnswers(Model.OppositionRingTipLeft, "Tip", Model.OppositionRingBaseLeft, "Base")</td>
+                                    }
+                                    @if (handRangeOfMotionViewModel.OppositionData.HasSmallData())
+                                    {
+                                        <td>@Html.DisplayCheckboxAnswers(Model.OppositionSmallTipLeft, "Tip", Model.OppositionSmallBaseLeft, "Base")</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Range of Motion Comments -->
+    @if (!string.IsNullOrWhiteSpace(Model.RangeOfMotionComments))
+    {
+        <div class="row mt-4">
+            <div class="col-12">
+                @Html.DisplayFor(m => m.RangeOfMotionComments, "Multiline")
+            </div>
+        </div>
+    }
+}
+
+<!-- STRENGTH & SENSIBILITY SECTION -->
+@if (Model.ShouldShowStrengthAndSensibilitySection())
+{
+    <div class="row mt-4">
+        <div class="col-12">
+            <h5 class="mb-3">Strength & Sensibility:</h5>
+        
+        <!-- Strength Section -->
+        <div class="mb-4">
+            <div class="mb-3">
+                <h6 class="d-inline">Strength</h6>
+                <span>&nbsp;&nbsp;&nbsp;&nbsp; @Html.DisplayValueOnlySpan(m => m.StrengthUnitHeader)</span>
+            </div>
+            
+            <!-- Dynamometer Tables -->
+            
+            @if (handRangeOfMotionViewModel.ShouldShowDynamometerSection)
+            {
+                <div class="row">
+                    @if (handRangeOfMotionViewModel.DynamometerData.HasRightSideData())
+                    {
+                        <div class="col-md-6">
+                            <h6>RIGHT</h6>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Dynamometer</th>
+                                            <th>Trial 1</th>
+                                            <th>Trial 2</th>
+                                            <th>Trial 3</th>
+                                            <th>Average</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos1RightData())
+                                        {
+                                            <tr>
+                                                <td>Position 1</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos1Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos1Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos1Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos1Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos2RightData())
+                                        {
+                                            <tr>
+                                                <td>Position 2</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos2Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos2Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos2Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos2Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos3RightData())
+                                        {
+                                            <tr>
+                                                <td>Position 3</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos3Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos3Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos3Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos3Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos4RightData())
+                                        {
+                                            <tr>
+                                                <td>Position 4</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos4Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos4Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos4Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos4Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos5RightData())
+                                        {
+                                            <tr>
+                                                <td>Position 5</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos5Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos5Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos5Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightPos5Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasTwoPointRightData())
+                                        {
+                                            <tr>
+                                                <td>Tip to Tip (2 Point)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRight2PointTrial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRight2PointTrial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRight2PointTrial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRight2PointAverage, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasLateralRightData())
+                                        {
+                                            <tr>
+                                                <td>Lateral Pinch</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightLateralTrial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightLateralTrial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightLateralTrial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRightLateralAverage, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasThreePointRightData())
+                                        {
+                                            <tr>
+                                                <td>3 Point Pinch</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRight3PointTrial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRight3PointTrial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRight3PointTrial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerRight3PointAverage, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (handRangeOfMotionViewModel.DynamometerData.HasLeftSideData())
+                    {
+                        <div class="col-md-6">
+                            <h6>LEFT</h6>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Dynamometer</th>
+                                            <th>Trial 1</th>
+                                            <th>Trial 2</th>
+                                            <th>Trial 3</th>
+                                            <th>Average</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos1LeftData())
+                                        {
+                                            <tr>
+                                                <td>Position 1</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos1Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos1Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos1Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos1Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos2LeftData())
+                                        {
+                                            <tr>
+                                                <td>Position 2</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos2Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos2Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos2Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos2Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos3LeftData())
+                                        {
+                                            <tr>
+                                                <td>Position 3</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos3Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos3Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos3Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos3Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos4LeftData())
+                                        {
+                                            <tr>
+                                                <td>Position 4</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos4Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos4Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos4Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos4Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasPos5LeftData())
+                                        {
+                                            <tr>
+                                                <td>Position 5</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos5Trial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos5Trial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos5Trial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftPos5Average, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasTwoPointLeftData())
+                                        {
+                                            <tr>
+                                                <td>Tip to Tip (2 Point)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeft2PointTrial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeft2PointTrial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeft2PointTrial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeft2PointAverage, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasLateralLeftData())
+                                        {
+                                            <tr>
+                                                <td>Lateral Pinch</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftLateralTrial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftLateralTrial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftLateralTrial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeftLateralAverage, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.DynamometerData.HasThreePointLeftData())
+                                        {
+                                            <tr>
+                                                <td>3 Point Pinch</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeft3PointTrial1, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeft3PointTrial2, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeft3PointTrial3, m => m.StrengthDisplayUnit)</td>
+                                                <td>@Html.DisplayValueWithUnit(m => m.DynamometerLeft3PointAverage, m => m.StrengthDisplayUnit)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            
+            <!-- Strength Comments -->
+            <div class="mb-3">
+                <h6>Strength Comments</h6>
+                @if (Model.RapidExchange)
+                {
+                    <div>Rapid exchange suggests inconsistent effort</div>
+                }
+                @if (Model.SubmaximalEffort)
+                {
+                    <div>5 position test suggests submaximal effort</div>
+                }
+                @Html.DisplayFor(m => m.StrengthTestingComments, "Multiline", new { HideLabel = true })
+            </div>
+        </div>
+        
+        <!-- Sensibility Section -->
+        <div class="mb-4">
+            <h6 class="mb-3">Sensibility</h6>
+            
+            <!-- Digit Pad Tables -->
+            @if (handRangeOfMotionViewModel.ShouldShowDigitPadTables)
+            {
+                <div class="row mb-4">
+                    @if (handRangeOfMotionViewModel.DiscriminationData.HasAnyData())
+                    {
+                        <div class="col-md-6">
+                            <h6>Digit Pad - Two Point Discrimination</h6>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Location</th>
+                                    <th>Right</th>
+                                    <th>Left</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasThumbRadialData())
+                                {
+                                    <tr>
+                                        <td>Thumb - Radial</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationThumbRadialRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationThumbRadialLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasThumbUlnarData())
+                                {
+                                    <tr>
+                                        <td>Thumb - Ulnar</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationThumbUlnarRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationThumbUlnarLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasIndexRadialData())
+                                {
+                                    <tr>
+                                        <td>Index - Radial</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationIndexRadialRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationIndexRadialLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasIndexUlnarData())
+                                {
+                                    <tr>
+                                        <td>Index - Ulnar</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationIndexUlnarRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationIndexUlnarLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasMiddleRadialData())
+                                {
+                                    <tr>
+                                        <td>Middle - Radial</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationMiddleRadialRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationMiddleRadialLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasMiddleUlnarData())
+                                {
+                                    <tr>
+                                        <td>Middle - Ulnar</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationMiddleUlnarRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationMiddleUlnarLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasRingRadialData())
+                                {
+                                    <tr>
+                                        <td>Ring - Radial</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationRingRadialRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationRingRadialLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasRingUlnarData())
+                                {
+                                    <tr>
+                                        <td>Ring - Ulnar</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationRingUlnarRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationRingUlnarLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasSmallRadialData())
+                                {
+                                    <tr>
+                                        <td>Small - Radial</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationSmallRadialRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationSmallRadialLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasSmallUlnarData())
+                                {
+                                    <tr>
+                                        <td>Small - Ulnar</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationSmallUlnarRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationSmallUlnarLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasPalmarRadialData())
+                                {
+                                    <tr>
+                                        <td>Palmar - Radial</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationPalmarRadialRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationPalmarRadialLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasPalmarUlnarData())
+                                {
+                                    <tr>
+                                        <td>Palmar - Ulnar</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationPalmarUlnarRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationPalmarUlnarLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasDorsalRadialData())
+                                {
+                                    <tr>
+                                        <td>Dorsal - Radial</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationDorsalRadialRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationDorsalRadialLeft)</td>
+                                    </tr>
+                                }
+                                @if (handRangeOfMotionViewModel.DiscriminationData.HasDorsalUlnarData())
+                                {
+                                    <tr>
+                                        <td>Dorsal - Ulnar</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationDorsalUlnarRight)</td>
+                                        <td>@Html.DisplayValueOnlySpan(m => m.DiscriminationDorsalUlnarLeft)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                        </div>
+                    }
+                
+                    @if (handRangeOfMotionViewModel.MonofilamentData.HasAnyData())
+                    {
+                        <div class="col-md-6">
+                            <h6>Digit Pad - Monofilament</h6>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Location</th>
+                                            <th>Right</th>
+                                            <th>Left</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasThumbRadialData())
+                                        {
+                                            <tr>
+                                                <td>Thumb - Radial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentThumbRadialRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentThumbRadialLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasThumbUlnarData())
+                                        {
+                                            <tr>
+                                                <td>Thumb - Ulnar</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentThumbUlnarRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentThumbUlnarLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasIndexRadialData())
+                                        {
+                                            <tr>
+                                                <td>Index - Radial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentIndexRadialRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentIndexRadialLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasIndexUlnarData())
+                                        {
+                                            <tr>
+                                                <td>Index - Ulnar</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentIndexUlnarRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentIndexUlnarLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasMiddleRadialData())
+                                        {
+                                            <tr>
+                                                <td>Middle - Radial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentMiddleRadialRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentMiddleRadialLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasMiddleUlnarData())
+                                        {
+                                            <tr>
+                                                <td>Middle - Ulnar</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentMiddleUlnarRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentMiddleUlnarLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasRingRadialData())
+                                        {
+                                            <tr>
+                                                <td>Ring - Radial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentRingRadialRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentRingRadialLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasRingUlnarData())
+                                        {
+                                            <tr>
+                                                <td>Ring - Ulnar</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentRingUlnarRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentRingUlnarLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasSmallRadialData())
+                                        {
+                                            <tr>
+                                                <td>Small - Radial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentSmallRadialRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentSmallRadialLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasSmallUlnarData())
+                                        {
+                                            <tr>
+                                                <td>Small - Ulnar</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentSmallUlnarRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentSmallUlnarLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasPalmarRadialData())
+                                        {
+                                            <tr>
+                                                <td>Palmar - Radial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentPalmarRadialRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentPalmarRadialLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasPalmarUlnarData())
+                                        {
+                                            <tr>
+                                                <td>Palmar - Ulnar</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentPalmarUlnarRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentPalmarUlnarLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasDorsalRadialData())
+                                        {
+                                            <tr>
+                                                <td>Dorsal - Radial</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentDorsalRadialRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentDorsalRadialLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.MonofilamentData.HasDorsalUlnarData())
+                                        {
+                                            <tr>
+                                                <td>Dorsal - Ulnar</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentDorsalUlnarRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.MonofilamentDorsalUlnarLeft)</td>
+                                            </tr>
+                                        }
+                            </tbody>
+                        </table>
+                    </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Specific Hand Nerve Testing Section -->
+@if (handRangeOfMotionViewModel.ShowSpecificHandNerveTesting)
+{
+    <div class="row mt-4">
+        <div class="col-12">
+            <h5 class="mb-3">Specific Hand Nerve Testing</h5>
+            
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm">
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="border: none; padding-left: 0;">Nerve Distribution</th>
+                            @if (handRangeOfMotionViewModel.NerveTestingData.HasLightTouchData())
+                            {
+                                <th class="text-center" style="border: none;">Light Touch</th>
+                            }
+                            @if (handRangeOfMotionViewModel.NerveTestingData.HasDeepPressureData())
+                            {
+                                <th class="text-center" style="border: none;">Deep Pressure</th>
+                            }
+                            @if (handRangeOfMotionViewModel.NerveTestingData.HasPinPrickData())
+                            {
+                                <th class="text-center" style="border: none;">Pin Prick</th>
+                            }
+                            @if (handRangeOfMotionViewModel.NerveTestingData.HasTemperatureData())
+                            {
+                                <th class="text-center" style="border: none; padding-right: 0;">Temperature</th>
+                            }
+                        </tr>
+                        <tr>
+                            <th></th>
+                            @if (handRangeOfMotionViewModel.NerveTestingData.HasLightTouchData())
+                            {
+                                <th class="text-center">Right / Left</th>
+                            }
+                            @if (handRangeOfMotionViewModel.NerveTestingData.HasDeepPressureData())
+                            {
+                                <th class="text-center">Right / Left</th>
+                            }
+                            @if (handRangeOfMotionViewModel.NerveTestingData.HasPinPrickData())
+                            {
+                                <th class="text-center">Right / Left</th>
+                            }
+                            @if (handRangeOfMotionViewModel.NerveTestingData.HasTemperatureData())
+                            {
+                                <th class="text-center">Right / Left</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (handRangeOfMotionViewModel.NerveTestingData.HasRadialData())
+                        {
+                            <tr>
+                                <td class="fw-bold text-center">Radial</td>
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasLightTouchData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveRadialLightTouchRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveRadialLightTouchLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasDeepPressureData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveRadialDeepPressureRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveRadialDeepPressureLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasPinPrickData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveRadialPinPrickRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveRadialPinPrickLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasTemperatureData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveRadialTemperatureRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveRadialTemperatureLeftText)
+                                    </td>
+                                }
+                            </tr>
+                        }
+                        @if (handRangeOfMotionViewModel.NerveTestingData.HasMedianData())
+                        {
+                            <tr>
+                                <td class="fw-bold text-center">Median</td>
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasLightTouchData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveMedianLightTouchRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveMedianLightTouchLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasDeepPressureData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveMedianDeepPressureRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveMedianDeepPressureLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasPinPrickData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveMedianPinPrickRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveMedianPinPrickLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasTemperatureData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveMedianTemperatureRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveMedianTemperatureLeftText)
+                                    </td>
+                                }
+                            </tr>
+                        }
+                        @if (handRangeOfMotionViewModel.NerveTestingData.HasUlnarData())
+                        {
+                            <tr>
+                                <td class="fw-bold text-center">Ulnar</td>
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasLightTouchData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveUlnarLightTouchRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveUlnarLightTouchLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasDeepPressureData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveUlnarDeepPressureRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveUlnarDeepPressureLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasPinPrickData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveUlnarPinPrickRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveUlnarPinPrickLeftText)
+                                    </td>
+                                }
+                                @if (handRangeOfMotionViewModel.NerveTestingData.HasTemperatureData())
+                                {
+                                    <td class="text-center">
+                                        @Html.DisplayValueOnlySpan(Model.HandNerveUlnarTemperatureRightText) / @Html.DisplayValueOnlySpan(Model.HandNerveUlnarTemperatureLeftText)
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Sensibility Comments -->
+<div class="mb-3">
+    @Html.DisplayFor(m => m.SensitivityComments, "Multiline")
+</div>
+}
+<!-- Edema & Special Tests Section -->
+@if (handRangeOfMotionViewModel.ShowEdemaMeasurements || handRangeOfMotionViewModel.ShowVolumetricDisplacement || handRangeOfMotionViewModel.ShowDexterityResults)
+{
+    <div class="row mt-4">
+        <div class="col-12">
+            <h5 class="mb-3">Edema & Special Tests</h5>
+            
+            <!-- Edema Unit Display -->
+            @if (handRangeOfMotionViewModel.ShowEdemaMeasurements)
+            {
+                <div class="mb-3">
+                    <strong>Edema</strong>&nbsp; &nbsp;&nbsp; &nbsp; @Html.DisplayValueOnlySpan(m => m.EdemaHeaderDisplayUnit)
+                </div>
+                
+                <!-- Metacarpal Phalanges Summary -->
+                @if (handRangeOfMotionViewModel.ShowMetacarpalPhalanges)
+                {
+                    <div class="mb-3">
+                        <strong>Metacarpal Phalanges</strong>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        @if (Model.MetacarpalPhalangesRight.HasValue)
+                        {
+                            <span class="ms-5">
+                                Right: @Html.DisplayValueWithUnit(m => m.MetacarpalPhalangesRight, m => m.EdemaDisplayUnit)
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            </span>
+                        }
+                        @if (Model.MetacarpalPhalangesLeft.HasValue)
+                        {
+                            <span class="ms-5">
+                                Left: @Html.DisplayValueWithUnit(m => m.MetacarpalPhalangesLeft, m => m.EdemaDisplayUnit)
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            </span>
+                        }
+                        @if (Model.MetacarpalPhalangesDifference.HasValue)
+                        {
+                            <span class="ms-5">
+                                Difference: @Html.DisplayValueWithUnit(m => m.MetacarpalPhalangesDifference, m => m.EdemaDisplayUnit)
+                            </span>
+                        }
+                    </div>
+                }
+                
+                <!-- Edema Measurements Tables -->
+                <div class="row">
+                    @if (handRangeOfMotionViewModel.EdemaData.HasRightSideData())
+                    {
+                        <div class="col-md-6">
+                            <h6>RIGHT</h6>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Site</th>
+                                            <th>Index</th>
+                                            <th>Middle</th>
+                                            <th>Ring</th>
+                                            <th>Small</th>
+                                            <th>Site</th>
+                                            <th>Thumb</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasP1RightData())
+                                        {
+                                            <tr>
+                                                <td><strong>P1 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1IndexRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1MiddleRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1RingRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1SmallRight)</td>
+                                                <td><strong>P1 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1ThumbRight)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasPipRightData())
+                                        {
+                                            <tr>
+                                                <td><strong>PIP @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaPIPIndexRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaPIPMiddleRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaPIPRingRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaPIPSmallRight)</td>
+                                                <td><strong>PIP @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaIPJThumbRight)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasP2RightData())
+                                        {
+                                            <tr>
+                                                <td><strong>P2 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2IndexRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2MiddleRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2RingRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2SmallRight)</td>
+                                                <td><strong>P2 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2ThumbRight)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasDipRightData())
+                                        {
+                                            <tr>
+                                                <td><strong>DIP @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaDIPIndexRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaDIPMiddleRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaDIPRingRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaDIPSmallRight)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasP3RightData())
+                                        {
+                                            <tr>
+                                                <td><strong>P3 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP3IndexRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP3MiddleRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP3RingRight)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP3SmallRight)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                    
+                    @if (handRangeOfMotionViewModel.EdemaData.HasLeftSideData())
+                    {
+                        <div class="col-md-6">
+                            <h6>LEFT</h6>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Site</th>
+                                            <th>Index</th>
+                                            <th>Middle</th>
+                                            <th>Ring</th>
+                                            <th>Small</th>
+                                            <th>Site</th>
+                                            <th>Thumb</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasP1LeftData())
+                                        {
+                                            <tr>
+                                                <td><strong>P1 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1IndexLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1MiddleLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1RingLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1SmallLeft)</td>
+                                                <td><strong>P1 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP1ThumbLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasPipLeftData())
+                                        {
+                                            <tr>
+                                                <td><strong>PIP @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaPIPIndexLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaPIPMiddleLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaPIPRingLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaPIPSmallLeft)</td>
+                                                <td><strong>PIP @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaIPJThumbLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasP2LeftData())
+                                        {
+                                            <tr>
+                                                <td><strong>P2 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2IndexLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2MiddleLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2RingLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2SmallLeft)</td>
+                                                <td><strong>P2 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP2ThumbLeft)</td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasDipLeftData())
+                                        {
+                                            <tr>
+                                                <td><strong>DIP @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaDIPIndexLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaDIPMiddleLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaDIPRingLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaDIPSmallLeft)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        }
+                                        @if (handRangeOfMotionViewModel.EdemaData.HasP3LeftData())
+                                        {
+                                            <tr>
+                                                <td><strong>P3 @Html.DisplayValueOnlySpan(m => m.EdemaDisplayUnit)</strong></td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP3IndexLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP3MiddleLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP3RingLeft)</td>
+                                                <td>@Html.DisplayValueOnlySpan(m => m.EdemaP3SmallLeft)</td>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            
+            <!-- Volumetric Displacement -->
+            @if (handRangeOfMotionViewModel.ShowVolumetricDisplacement)
+            {
+                <div class="mb-3">
+                    <strong>Volumetric Displacement</strong>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    @if (Model.VolumetricDisplacementRight.HasValue)
+                    {
+                        <span class="ms-5">
+                            Right: @Html.DisplayValueOnlySpan(m => m.VolumetricDisplacementRight) (ml)
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        </span>
+                    }
+                    @if (Model.VolumetricDisplacementLeft.HasValue)
+                    {
+                        <span class="ms-5">
+                            Left: @Html.DisplayValueOnlySpan(m => m.VolumetricDisplacementLeft) (ml)
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        </span>
+                    }
+                    @if (Model.VolumetricDisplacementDifference.HasValue)
+                    {
+                        <span class="ms-5">
+                            Difference: @Html.DisplayValueOnlySpan(m => m.VolumetricDisplacementDifference) (ml)
+                        </span>
+                    }
+                </div>
+            }
+            
+            <!-- Dexterity and Coordination Test Results -->
+            @if (handRangeOfMotionViewModel.ShowDexterityResults)
+            {
+                <div class="mb-3">
+                    @Html.DisplayFor(m => m.DexterityCoordinationTestResults, "Multiline")
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<div class="pt-4">
+    <div class="row">
+        <div class="col-12">
+            <partial name="_SpecialTests" model="Model.SpecialTests" />
+        </div>
+    </div>
+</div>

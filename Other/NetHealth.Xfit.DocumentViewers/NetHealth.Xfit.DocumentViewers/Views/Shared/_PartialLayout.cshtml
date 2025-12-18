@@ -1,0 +1,41 @@
+﻿
+@model BaseDocumentModel
+@{ 
+    Layout = "";
+}
+
+
+<div class="container">
+    <header class="mb-3">
+         @if (Model != null && Model.ShowHeaderFooter) {
+         await Html.RenderPartialAsync("_DocumentHeader", Model.HeaderModel); 
+         }
+        @RenderSection("DocumentHeader", required: false)
+    </header>
+
+    <main role="main" class="mb-3">
+        @RenderBody()
+         @if (Model != null) {
+        await Html.RenderPartialAsync("_DocumentLayout", Model); 
+         }
+     
+    </main>
+
+    <footer>
+        @if (Model.ShowAddendums)
+            {
+                await Html.RenderPartialAsync("_Addendums", Model.Addendums, new ViewDataDictionary(ViewData) { { "Is24HourTime" , Model.Is24HourTime } });
+            }
+         @{await Html.RenderPartialAsync("_EnteredBy", Model);}
+         @{await Html.RenderPartialAsync("_ElectronicSignatures", Model);}
+         @{await Html.RenderPartialAsync("_DocumentTrailWithElectronicSignatures", Model);}
+         @RenderSection("Footer", required: false)
+        
+         @if (Model != null && Model.ShowHeaderFooter) {
+        
+            await Html.RenderPartialAsync("_DocumentFooter", Model.FooterLayout); 
+        
+         }
+
+    </footer>
+</div>

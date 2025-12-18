@@ -1,0 +1,72 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model HROSDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.HROSPatientInstanceID)
+     @Html.DisplayFor(m => m.UnableToProvideHistory)
+     @Html.DisplayFor(m => m.ChiefComplaint)
+     @Html.DisplayFor(m => m.useHrosDoc)
+     @Html.DisplayFor(m => m.Medications)
+     @Html.DisplayFor(m => m.HPIElements)
+     @Html.DisplayFor(m => m.HPIConditions)
+     @Html.DisplayFor(m => m.HistoryOfPresentIllness)
+     @Html.DisplayFor(m => m.HROSPatientSystems)
+     @Html.DisplayFor(m => m.MaritalStatusCode)
+     @Html.DisplayFor(m => m.MaritalStatus)
+     @Html.DisplayFor(m => m.Vaccinations)
+     @Html.DisplayFor(m => m.Hospitalizations)
+     @Html.DisplayFor(m => m.DiabetesYears)
+     @Html.DisplayFor(m => m.DiabetesTreatInsulin)
+     @Html.DisplayFor(m => m.DiabetesTreatOralAgents)
+     @Html.DisplayFor(m => m.DiabetesTreatDiet)
+     @Html.DisplayFor(m => m.DiabetesTestDailyCode)
+     @Html.DisplayFor(m => m.DiabetesTestsPerDay)
+     @Html.DisplayFor(m => m.DiabetesBreakfast)
+     @Html.DisplayFor(m => m.DiabetesLunch)
+     @Html.DisplayFor(m => m.DiabetesDinner)
+     @Html.DisplayFor(m => m.DiabetesBedtime)
+     @Html.DisplayFor(m => m.AlcoholUseCode)
+     @Html.DisplayFor(m => m.DrugUseCode)
+     @Html.DisplayFor(m => m.CaffeineUseCode)
+     @Html.DisplayFor(m => m.EnergyLevelCode)
+     @Html.DisplayFor(m => m.PhysicalFunctionCode)
+     @Html.DisplayFor(m => m.SocialFunctionCode)
+     @Html.DisplayFor(m => m.MentalHealthCode)
+     @Html.DisplayFor(m => m.HealthPerceptionCode)
+     @Html.DisplayFor(m => m.DiabetesTestDaily)
+     @Html.DisplayFor(m => m.EnergyLevel)
+     @Html.DisplayFor(m => m.PhysicalFunction)
+     @Html.DisplayFor(m => m.SocialFunction)
+     @Html.DisplayFor(m => m.MentalHealth)
+     @Html.DisplayFor(m => m.HealthPerception)
+     @Html.DisplayFor(m => m.AlcoholUse)
+     @Html.DisplayFor(m => m.DrugUse)
+     @Html.DisplayFor(m => m.CaffeineUse)
+     @Html.DisplayFor(m => m.AlcoholUseText)
+     @Html.DisplayFor(m => m.DrugUseText)
+     @Html.DisplayFor(m => m.CaffeineUseText)
+     @Html.DisplayFor(m => m.FamilySocialHistoryHasAnswers)
+     @Html.DisplayFor(m => m.FamilySocialHistoryDirectiveItems)
+     @Html.DisplayFor(m => m.SmokingStatus)
+     @Html.DisplayFor(m => m.SmokingStatusValue)
+     @Html.DisplayFor(m => m.SmokingStatusText)
+     @Html.DisplayFor(m => m.UnableToObtainSmokingStatus)
+     @Html.DisplayFor(m => m.PQRSMeasure47UnableToDiscussPlan)
+     @Html.DisplayFor(m => m.PQRSMeasure47PlanDiscussed)
+     @Html.DisplayFor(m => m.PQRSMeasure47UnableToDiscussPlanAnswer)
+     @Html.DisplayFor(m => m.PQRSMeasure47PlanDiscussedAnswer)
+     @Html.DisplayFor(m => m.AllergyListInstanceID)
+     @Html.DisplayFor(m => m.AllergyNotes)
+     @Html.DisplayFor(m => m.Allergies)
+     @Html.DisplayFor(m => m.OldMedications)
+     @Html.DisplayFor(m => m.OldPastMedicalSurgicalHistory)
+  </div>
+ </div> 

@@ -1,0 +1,1 @@
+﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="SkinSubstituteTidesMedicalIVDocumentViewer.ascx.cs" Inherits="WebApplication.DocumentViewers.SkinSubstituteTidesMedicalIVDocumentViewer" %>

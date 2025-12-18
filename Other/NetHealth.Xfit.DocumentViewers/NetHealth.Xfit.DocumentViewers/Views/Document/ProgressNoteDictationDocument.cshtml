@@ -1,0 +1,31 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model ProgressNoteDictationDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.SubjectiveSection)
+     @Html.DisplayFor(m => m.ObjectiveSection)
+     @Html.DisplayFor(m => m.AssessmentSection)
+     @Html.DisplayFor(m => m.PlanSection)
+     @Html.DisplayFor(m => m.ProcedureSection)
+     @Html.DisplayFor(m => m.PhysicianDictationID)
+     @Html.DisplayFor(m => m.ExternalID)
+     @Html.DisplayFor(m => m.StatusCode)
+     @Html.DisplayFor(m => m.StatusValue)
+     @Html.DisplayFor(m => m.JobID)
+     @Html.DisplayFor(m => m.JobStorageManagerID)
+     @Html.DisplayFor(m => m.OriginalDictationUser)
+     @Html.DisplayFor(m => m.OriginalDictationAuthorID)
+     @Html.DisplayFor(m => m.OriginalDictationDateTime)
+     @Html.DisplayFor(m => m.StatusNote)
+     @Html.DisplayFor(m => m.DictationType)
+     @Html.DisplayFor(m => m.ProgressNoteMModalWorkTypeValue)
+  </div>
+ </div> 

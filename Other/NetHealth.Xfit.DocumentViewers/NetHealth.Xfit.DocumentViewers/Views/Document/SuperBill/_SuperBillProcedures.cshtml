@@ -1,0 +1,66 @@
+﻿@model CPT4ProcedureModel
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers;
+
+<div class="row">
+    <div class="col-1">
+        @(Model.CPT4Code)
+    </div>
+    <div class="col-8">
+        @(Model.Description)
+    </div>
+    <div class="col-2">
+        @{
+            string modifiers = "";
+            if (Model.Modifier.HasValue())
+                modifiers += Model.Modifier + ", ";
+            if (Model.Modifier2.HasValue())
+                modifiers += Model.Modifier2 + ", ";
+            if (Model.Modifier3.HasValue())
+                modifiers += Model.Modifier3 + ", ";
+            if (Model.Modifier4.HasValue())
+                modifiers += Model.Modifier4;
+            if(!string.IsNullOrEmpty(modifiers))
+                modifiers = modifiers.TrimEnd(',', ' ');
+          }
+         @modifiers
+    </div>
+    <div class="col-1">
+        @(Model.Quantity)
+    </div>
+</div>
+
+<div class="row">
+     @if ((Model.ICD9 != null && Model.ICD9.ICD9Code.HasValue()) || (Model.ICD9_2 != null && Model.ICD9_2.ICD9Code.HasValue()) || (Model.ICD9_3 != null && Model.ICD9_3.ICD9Code.HasValue()) || (Model.ICD9_4 != null && Model.ICD9_4.ICD9Code.HasValue()))
+    {
+        <div class="col-2 offset-1">
+            <h6>ICD-9 Diagnosis</h6>
+        </div>
+        <div class="col-8">
+            <h6>Description</h6>
+        </div>
+    }
+</div>
+
+@{await Html.RenderPartialAsync("~/Views/Document/SuperBill/_ICD9.cshtml",Model.ICD9);}
+@{await Html.RenderPartialAsync("~/Views/Document/SuperBill/_ICD9.cshtml", Model.ICD9_2);}
+@{await Html.RenderPartialAsync("~/Views/Document/SuperBill/_ICD9.cshtml",Model.ICD9_3);}
+@{await Html.RenderPartialAsync("~/Views/Document/SuperBill/_ICD9.cshtml", Model.ICD9_4);}
+
+<div class="row">
+    @if ((Model.ICD10 != null && Model.ICD10.ICD10Code.HasValue()) || (Model.ICD10_2 != null && Model.ICD10_2.ICD10Code.HasValue()) || (Model.ICD10_3 != null && Model.ICD10_3.ICD10Code.HasValue()) || (Model.ICD10_4 != null && Model.ICD10_4.ICD10Code.HasValue()))
+    {
+        <div class="col-2 offset-1">
+            <h6>ICD-10 Diagnosis</h6>
+        </div>
+        <div class="col-8">
+            <h6>Description</h6>
+    </div>
+    }
+</div>
+
+@{await Html.RenderPartialAsync("~/Views/Document/SuperBill/_ICD10.cshtml",Model.ICD10);}
+@{await Html.RenderPartialAsync("~/Views/Document/SuperBill/_ICD10.cshtml", Model.ICD10_2);}
+@{await Html.RenderPartialAsync("~/Views/Document/SuperBill/_ICD10.cshtml",Model.ICD10_3);}
+@{await Html.RenderPartialAsync("~/Views/Document/SuperBill/_ICD10.cshtml", Model.ICD10_4);}
+

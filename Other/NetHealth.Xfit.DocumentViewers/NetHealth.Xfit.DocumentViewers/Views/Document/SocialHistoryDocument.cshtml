@@ -1,0 +1,125 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model SocialHistoryDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+@* Information Obtained From Section *@
+<div class="row">
+    <div class="col-12">
+        @await Html.PartialAsync("_InformationObtainedFrom", Model)
+    </div>
+</div>
+
+@* PQRS Measure 47 Questions Section *@
+@if (Model.Properties.HasSetting(FacilitySettingsKeys.PQRSMeasure47))
+{
+    @if (Model.PQRSMeasure47UnableToDiscussPlan || Model.PQRSMeasure47PlanDiscussed)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Advanced Care Plan</h5>
+                <div class="row">
+                    <div class="col">
+                        @if (Model.PQRSMeasure47UnableToDiscussPlan)
+                        {
+                            @Html.DisplayValueOnly(m => m.PQRSMeasure47UnableToDiscussPlanAnswer)
+                        }
+                        @if (Model.PQRSMeasure47PlanDiscussed)
+                        {
+                            @Html.DisplayValueOnly(m => m.PQRSMeasure47PlanDiscussedAnswer)
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@* Social History Section *@
+@if (!string.IsNullOrEmpty(Model.SocialHistoryItemsDisplay))
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">Social History</h5>
+            <div class="row">
+                <div class="col">
+                    @Html.DisplayValueOnly(m => m.SocialHistoryItemsDisplay)
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@* Depression Screening Section *@
+@if (Model.Properties.HasSetting(FacilitySettingsKeys.MU_REPORTS))
+{
+    @if (Model.HasDepressionData)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Depression Screening</h5>
+                <div class="row">
+                    <div class="col">
+                        @if (Model.UnableToObtainDepressionScreening)
+                        {
+                            @Html.DisplayValueOnly(m => m.UnableToObtainDepressionScreeningDisplay)
+                        }
+                        else
+                        {
+                            @if (Model.HomeCare)
+                            {
+                                @Html.DisplayAs2ColumnFormat(m => m.HomeCare)
+                            }
+                            @Html.DisplayAs2ColumnFormat(m => m.DepressionScreeningTool)
+                            @Html.DisplayAs2ColumnFormat(m => m.DateOfScreeningFormatted)
+                            @if (Model.DepressionDiagnosis.HasValue)
+                            {
+                                @Html.DisplayAs2ColumnFormat(m => m.DepressionDiagnosisDisplay)
+                            }
+                            @Html.DisplayAs2ColumnFormat(m => m.DepressionFollowUpPlan)
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@* Social Driver of Health Screening (HRSN) Section *@
+@if (Model.Properties.HasSetting(FacilitySettingsKeys.MU_REPORTS))
+{
+    @if (Model.HasHrsnData)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3 border-bottom">Social Driver of Health Screening</h5>
+                <div class="row">
+                    <div class="col">
+                        @if (Model.UnableToObtainHrsnStatus.HasValue && Model.UnableToObtainHrsnStatus.Value)
+                        {
+                            @Html.DisplayValueOnly(m => m.UnableToObtainHrsnScreeningDisplay)
+                        }
+                        else
+                        {
+                            @Html.DisplayAs2ColumnFormat(m => m.HrsnScreeningTool)
+                            @Html.DisplayAs2ColumnFormat(m => m.HrsnScreenDateFormatted)
+                            @if (Model.HrsnPatientDiagnosis.HasValue)
+                            {
+                                @Html.DisplayAs2ColumnFormat(m => m.HrsnPatientDiagnosisDisplay)
+                            }
+                            @Html.DisplayAs2ColumnFormat(m => m.HrsnFollowUpPlan)
+                            @Html.DisplayAs2ColumnFormat(m => m.HrsnFollowUpDateFormatted)
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+} 

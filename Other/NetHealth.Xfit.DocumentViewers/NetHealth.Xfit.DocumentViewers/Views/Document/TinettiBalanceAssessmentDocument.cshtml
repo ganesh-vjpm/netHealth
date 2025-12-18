@@ -1,0 +1,185 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using NetHealth.WoundExpert.ExtensionMethods
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model TinettiBalanceAssessmentDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<div class="container-fluid">
+    <!-- Scores Section -->
+    <table class="table text-center font-weight-bold w-75">
+        <tr>
+            <td style="width: 33%;">Balance Score</td>
+            <td style="width: 33%;">Gait Score</td>
+            <td style="width: 34%;">Tinetti Balance Assessment Tool Score</td>
+        </tr>
+        <tr>
+            <td>@Html.DisplayValueOnlySpan(m => m.BalanceManualScore) / 16</td>
+            <td>@Html.DisplayValueOnlySpan(m => m.GaitManualScore) / 12</td>
+            <td>@Html.DisplayValueOnlySpan(m => m.TinettiBalanceAssessmentManualScore) / 28</td>
+        </tr>
+    </table>
+
+    <!-- Balance Section -->
+    @if (Model.HasBalanceAssessment)
+    {
+        <div class="border-bottom mb-2 mt-3">
+            <div class="d-flex justify-content-between">
+                <h6 class="mb-0"><em>Balance Section (Patient is seated in a hard, armless chair)</em></h6>
+                <h6 class="mb-0">Balance Score: @Html.DisplayValueOnlySpan(m => m.BalanceScore) / 16</h6>
+            </div>
+        </div>
+        <table class="table table-borderless">
+            <tbody>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">1.</td>
+                    <td style="width: 47%; font-weight: bold;">Sitting Balance</td>
+                    <td style="width: 50%;">@Model.FormatSittingBalance(Model.SittingBalance)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">2.</td>
+                    <td style="width: 47%; font-weight: bold;">Rises from Chair</td>
+                    <td style="width: 50%;">@Model.FormatRisesFromChair(Model.RisesFromChair)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">3.</td>
+                    <td style="width: 47%; font-weight: bold;">Attempts to Rise</td>
+                    <td style="width: 50%;">@Model.FormatAttemptsToRise(Model.AttemptsToRise)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">4.</td>
+                    <td style="width: 47%; font-weight: bold;">Immediate Standing Balance</td>
+                    <td style="width: 50%;">@Model.FormatImmediateStandingBalance(Model.ImmediateStandingBalance)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">5.</td>
+                    <td style="width: 47%; font-weight: bold;">Standing Balance</td>
+                    <td style="width: 50%;">@Model.FormatStandingBalance(Model.StandingBalance)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">6.</td>
+                    <td style="width: 47%; font-weight: bold;">Nudged</td>
+                    <td style="width: 50%;">@Model.FormatNudged(Model.Nudged)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">7.</td>
+                    <td style="width: 47%; font-weight: bold;">Eyes Closed</td>
+                    <td style="width: 50%;">@Model.FormatEyesClosed(Model.EyesClosed)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">8.</td>
+                    <td style="width: 47%; font-weight: bold;">Turning 360 Degrees</td>
+                    <td style="width: 50%;">
+                        @Model.FormatTurn360DegreesA(Model.Turn360DegreesA)<br />
+                        @Model.FormatTurn360DegreesB(Model.Turn360DegreesB)
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">9.</td>
+                    <td style="width: 47%; font-weight: bold;">Sitting Down</td>
+                    <td style="width: 50%;">@Model.FormatSittingDown(Model.SittingDown)</td>
+                </tr>
+            </tbody>
+        </table>
+    }
+
+    <!-- Gait Section -->
+    @if (Model.HasGaitAssessment)
+    {
+        <div class="border-bottom mb-2 mt-3">
+            <div class="d-flex justify-content-between">
+                <h6 class="mb-0"><em>Gait Section (Patient stands with therapist, walks across room (+ / - aids), first at usual pace, then rapid pace.)</em></h6>
+                <h6 class="mb-0">Gait Score: @Html.DisplayValueOnlySpan(m => m.GaitScore) / 12</h6>
+            </div>
+        </div>
+        <table class="table table-borderless">
+            <tbody>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">10.</td>
+                    <td style="width: 47%; font-weight: bold;">Initiation of Gait</td>
+                    <td style="width: 50%;">@Model.FormatInitiationOfGait(Model.InitiationOfGait)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">11.</td>
+                    <td style="width: 47%; font-weight: bold;">Step Length and Height</td>
+                    <td style="width: 50%;"></td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;"></td>
+                    <td style="width: 47%; font-weight: bold; padding-left: 15px;">a. Right Foot Swing</td>
+                    <td style="width: 50%;">
+                        @Model.FormatStepLengthAndHeightRight1(Model.StepLengthAndHeightRight1) <br />
+                        @Model.FormatStepLengthAndHeightRight2(Model.StepLengthAndHeightRight2)
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;"></td>
+                    <td style="width: 47%; font-weight: bold; padding-left: 15px;">b. Left Foot Swing</td>
+                    <td style="width: 50%;">
+                        @Model.FormatStepLengthAndHeightLeft1(Model.StepLengthAndHeightLeft1) <br />
+                        @Model.FormatStepLengthAndHeightLeft2(Model.StepLengthAndHeightLeft2)
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">12.</td>
+                    <td style="width: 47%; font-weight: bold;">Step Symmetry</td>
+                    <td style="width: 50%;">@Model.FormatStepSymmetry(Model.StepSymmetry)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">13.</td>
+                    <td style="width: 47%; font-weight: bold;">Step Continuity</td>
+                    <td style="width: 50%;">@Model.FormatStepContinuity(Model.StepContinuity)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">14.</td>
+                    <td style="width: 47%; font-weight: bold;">Path</td>
+                    <td style="width: 50%;">@Model.FormatPath(Model.Path)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">15.</td>
+                    <td style="width: 47%; font-weight: bold;">Trunk</td>
+                    <td style="width: 50%;">@Model.FormatTrunk(Model.Trunk)</td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; font-weight: bold;">16.</td>
+                    <td style="width: 47%; font-weight: bold;">Walking Stance</td>
+                    <td style="width: 50%;">@Model.FormatWalkingStance(Model.WalkingStance)</td>
+                </tr>
+            </tbody>
+        </table>
+    }
+
+    <!-- Total Score at Bottom -->
+    @if (Model.HasScores)
+    {
+        <div class="text-right font-weight-bold mt-3 mb-3">
+            <h5>Tinetti Balance Assessment Tool Score: @Html.DisplayValueOnlySpan(m => m.TinettiBalanceAssessmentScore) / 28</h5>
+        </div>
+    }
+
+    <!-- Additional Information -->
+    @if (Model.HasAdditionalInformation)
+    {
+        <div class="row px-4 mb-2">
+            <div class="col">
+                @Html.DisplayFor(m => m.AssistiveDeviceUsed)
+                @if (!string.IsNullOrEmpty(Model.TinettiBalanceAssessmentComments))
+                {
+                    @Html.DisplayFor(m => m.TinettiBalanceAssessmentComments, "Multiline")
+                }
+            </div>
+        </div>
+    }
+
+    <!-- Permission Text -->
+    <div class="form-section mt-3">
+        <p class="text-muted">
+            <em>Used with permission from Mary E. Tinetti, MD</em>
+        </p>
+    </div>
+</div> 

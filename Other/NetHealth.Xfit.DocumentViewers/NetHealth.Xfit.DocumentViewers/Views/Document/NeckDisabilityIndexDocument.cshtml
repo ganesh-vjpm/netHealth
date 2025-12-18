@@ -1,0 +1,132 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@model NetHealth.Xfit.DocumentViewers.Domain.NeckDisabilityIndexDocumentModel
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                @* Overall Score Section *@
+                <div class="row form-group mb-3">
+                    <div class="col-md-3 fw-bold">
+                        Neck Disability Index Score
+                    </div>
+                    <div class="col-md-9 fw-bold">
+                        @Html.DisplayValueOnlySpan(m => m.NeckDisabilityIndexManualScore)
+                        /
+                        @Html.DisplayValueOnlySpan(Model.NeckDisabilityIndexPossibleScore?.ToString())
+                    </div>
+                </div>
+
+                @if (Model.HasAnyData)
+                {
+                    @* Assessment Questions *@
+                    <div class="row form-group">
+                        <div class="col-md-12 mb-3">
+                            <div>
+
+                                @* Question 1: Pain Intensity *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">1.</div>
+                                    <div class="col-md-3 fw-bold">Pain Intensity</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.PainIntensityFormatted)</div>
+                                </div>
+
+                                @* Question 2: Personal Care *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">2.</div>
+                                    <div class="col-md-3 fw-bold">Personal Care (washing, dressing, etc.)</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.PersonalCareFormatted)</div>
+                                </div>
+
+                                @* Question 3: Lifting *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">3.</div>
+                                    <div class="col-md-3 fw-bold">Lifting</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.LiftingFormatted)</div>
+                                </div>
+
+                                @* Question 4: Reading *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">4.</div>
+                                    <div class="col-md-3 fw-bold">Reading</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.ReadingFormatted)</div>
+                                </div>
+
+                                @* Question 5: Headaches *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">5.</div>
+                                    <div class="col-md-3 fw-bold">Headaches</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.HeadachesFormatted)</div>
+                                </div>
+
+                                @* Question 6: Concentration *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">6.</div>
+                                    <div class="col-md-3 fw-bold">Concentration</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.ConcentrationFormatted)</div>
+                                </div>
+
+                                @* Question 7: Work *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">7.</div>
+                                    <div class="col-md-3 fw-bold">Work</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.WorkFormatted)</div>
+                                </div>
+
+                                @* Question 8: Driving *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">8.</div>
+                                    <div class="col-md-3 fw-bold">Driving</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.DrivingFormatted)</div>
+                                </div>
+
+                                @* Question 9: Sleeping *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">9.</div>
+                                    <div class="col-md-3 fw-bold">Sleeping</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.SleepingFormatted)</div>
+                                </div>
+
+                                @* Question 10: Recreation *@
+                                <div class="row form-group">
+                                    <div class="col-md-1 text-right fw-bold">10.</div>
+                                    <div class="col-md-3 fw-bold">Recreation</div>
+                                    <div class="col-md-8">@Html.DisplayValueOnlySpan(Model.RecreationFormatted)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @* Total Score Section *@
+                    <div class="row form-group mb-3">
+                        <div class="col-md-12 text-right fw-bold">
+                            <span class="mr-3">Total Score:</span>
+                            @Html.DisplayValueOnlySpan(Model.NeckDisabilityIndexScore?.ToString())
+                            /
+                            @Html.DisplayValueOnlySpan(Model.NeckDisabilityIndexPossibleScore?.ToString())
+                        </div>
+                    </div>
+
+                }
+                @* Comments Section *@
+
+                @if (Model.HasComments)
+                {
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            @Html.DisplayFor(m => m.NeckDisabilityIndexComments, "Multiline")
+                        </div>
+                    </div>
+                }
+
+                @* Permission Text *@
+                <div class="row mt-4">
+                    <div class="col-md-12 font-italic">
+                        NDI developed by: Vernon, H. & Mior, S. (1991). The Neck Disability Index: A study of reliability and validity.
+                        Journal of Manipulative and Physiological Therapeutics. 14, 409-415
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

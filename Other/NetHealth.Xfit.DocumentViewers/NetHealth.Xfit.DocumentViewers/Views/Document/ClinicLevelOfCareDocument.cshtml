@@ -1,0 +1,117 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@using System.Linq
+@model ClinicLevelOfCareDocumentModel
+
+@{
+    if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    }
+}
+
+<style>
+    .w-70 {
+        width: 70%;
+    }
+
+    .w-10 {
+        width: 10%;
+    }
+</style>
+
+<div class="row">
+    <div class="col">
+        <h5 class="mb-3 border-bottom">@(Model.DocumentName ?? "Clinic Level Of Care") Items</h5>
+    </div>
+</div>
+
+@if (Model.Items?.Count > 0)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            @{
+                var groupedItems = Model.Items.GroupBy(x => x.GroupName).ToList();
+                var showHeaderQuantity = true;
+                var showHeaderScore = true;
+            }
+
+            @foreach (var group in groupedItems)
+            {
+                <table class="table table-bordered w-100">
+                    <thead>
+                        <tr class="table-secondary">
+                            <th class="w-70 text-left">@group.Key</th>
+                            <th class="w-10 text-center">
+                                @if (showHeaderQuantity)
+                                {
+                                    @:Quantity
+                                    showHeaderQuantity = false;
+                                }
+                                else
+                                {
+                                    <span>&nbsp;</span>
+                                }
+                            </th>
+                            <th class="w-10 text-center">
+                                @if (showHeaderScore)
+                                {
+                                    @:Score
+                                    showHeaderScore = false;
+                                }
+                                else
+                                {
+                                    <span>&nbsp;</span>
+                                }
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in group)
+                        {
+                            <tr>
+                                <td class="w-70 text-left">
+                                    @item.Question
+                                </td>
+                                <td class="w-10 text-center">
+                                    @if (item.IsSelected && item.Multiple.HasValue)
+                                    {
+                                        @item.Multiple
+                                    }
+                                </td>
+
+                                <td class="w-10 text-center">
+                                    @if (item.Score.HasValue)
+                                    {
+                                        @item.Score
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+}
+
+<div class="row mb-4">
+    <div class="col-3">
+        <b>@(Model.FirstVisitLabel):</b>
+        @(Model.FirstVisitValue ? "Yes" : "No")
+    </div>
+    <div class="col-3">
+        @if (!string.IsNullOrEmpty(Model.ScoreFormatted))
+        {
+            @Html.DisplayFor(m => m.ScoreFormatted)
+        }
+        else
+        {
+            <b>@Html.DisplayName("Total Score:")</b>
+        }
+    </div>
+    <div class="col-6">
+        @Html.DisplayFor(m => m.LevelOfCareDescription)
+    </div>
+</div>

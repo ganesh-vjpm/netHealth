@@ -1,0 +1,20 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model NPWTConnectionsOrderDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.AllRequiredFieldsComplete)
+     @Html.DisplayFor(m => m.PreliminaryOrderSent)
+     @Html.DisplayFor(m => m.PhysicianID)
+     @Html.DisplayFor(m => m.VendorID)
+     @Html.DisplayFor(m => m.UseOrderAndSignatureService)
+     @Html.DisplayFor(m => m.isDraft)
+  </div>
+ </div> 

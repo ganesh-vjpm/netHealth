@@ -1,0 +1,234 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure  
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model FunctionalActivitiesDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+@* FOTO Survey Responses Section *@
+@if (Model.ShouldShowFotoEpisodes)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="mb-3 border-bottom">FOTO Survey Responses</h5>
+            <div style="padding-left: 20px;">
+                @foreach (var episode in Model.ValidFotoEpisodes)
+                {
+                    <div class="mb-4">
+                        <h6 class="mb-3">@episode.EpisodeDescription</h6>
+                        @if (episode.Questions?.Any() == true)
+                        {
+                            <table class="table" style="width: 80%;">
+                                @foreach (var question in episode.Questions)
+                                {
+                                    <tr>
+                                        <td colspan="3" class="fw-bold">@question.Question</td>
+                                    </tr>
+                                    <tr>
+                                        @if (!string.IsNullOrWhiteSpace(question.Initial))
+                                        {
+                                            <td>Initial: @question.Initial</td>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(question.Current))
+                                        {
+                                            <td>Current: @question.Current</td>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(question.Goal))
+                                        {
+                                            <td>Goal: @question.Goal</td>
+                                        }
+                                    </tr>
+                                }
+                            </table>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@* Section 1 - Functional Activities with 10-point scale *@
+@if (Model.ShouldShowSection1)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            @* Scale header for Section 1 *@
+            <table class="table mb-0" style="border-collapse: collapse;">
+                <tr style="height: 100px;">
+                    <td class="text-center align-bottom" style="font-size: 9.5px; width: 10%;">
+                        Dependent<br />(0)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Maximal<br />Assistance<br />(1)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Moderate to<br />Maximal<br />Assistance<br />(2)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Moderate<br />Assistance<br />(3)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Minimal to<br />Moderate<br />Assistance<br />(4)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Minimal<br />Assistance<br />(5)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Supervision<br />(6)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Cues<br />(7)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Modified<br />Independent<br />(8)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 10%;">
+                        Independent<br />(9)
+                    </td>
+                </tr>
+            </table>
+
+            @* Section 1 Activities *@
+            <table class="table" style="border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th style="width: 60%; text-align: center;" class="fw-bold">
+                            Functional Problems
+                        </th>
+                        <th style="width: 10%; text-align: center;" class="fw-bold">
+                            Prior
+                        </th>
+                        <th style="width: 10%; text-align: center;" class="fw-bold">
+                            Initial
+                        </th>
+                        <th style="width: 10%; text-align: center;" class="fw-bold">
+                            Current
+                        </th>
+                        <th style="width: 10%; text-align: center;" class="fw-bold">
+                            Goal
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var activity in Model.Section1Activities)
+                    {
+                        @if (!string.IsNullOrWhiteSpace(activity.FunctionalProblem))
+                        {
+                            <tr>
+                                <td style="text-align: right; padding-right: 20px;">
+                                    @activity.FunctionalProblem
+                                </td>
+                                <td class="text-center">
+                                    @(activity.Prior?.ToString() ?? "")
+                                </td>
+                                <td class="text-center">
+                                    @(activity.Initial?.ToString() ?? "")
+                                </td>
+                                <td class="text-center">
+                                    @(activity.Current?.ToString() ?? "")
+                                </td>
+                                <td class="text-center">
+                                    @(activity.Goal?.ToString() ?? "")
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@* Section 2 - Functional Activities with 6-point scale *@
+@if (Model.ShouldShowSection2)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            @* Scale header for Section 2 *@
+            <table class="table mb-0" style="border-collapse: collapse;">
+                <tr style="height: 40px;">
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 16.6%;">
+                        Unable<br /> (0)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 16.6%;">
+                        Extreme Difficulty<br />(1)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 16.6%;">
+                        Severe Difficulty<br />(2)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 16.6%;">
+                        Moderate Difficulty<br />(3)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 16.6%;">
+                        A Little Difficulty<br />(4)
+                    </td>
+                    <td class="text-center align-bottom" style="font-size: 9px; width: 16.6%;">
+                        No Difficulty<br />(5)
+                    </td>
+                </tr>
+            </table>
+
+            @* Section 2 Activities *@
+            <table class="table" style="border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th style="width: 60%; text-align: center;" class="fw-bold">
+                            Functional Problems
+                        </th>
+                        <th style="width: 10%; text-align: center;" class="fw-bold">
+                            Prior
+                        </th>
+                        <th style="width: 10%; text-align: center;" class="fw-bold">
+                            Initial
+                        </th>
+                        <th style="width: 10%; text-align: center;" class="fw-bold">
+                            Current
+                        </th>
+                        <th style="width: 10%; text-align: center;" class="fw-bold">
+                            Goal
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var activity in Model.Section2Activities)
+                    {
+                        @if (!string.IsNullOrWhiteSpace(activity.FunctionalProblem))
+                        {
+                            <tr>
+                                <td style="text-align: right; padding-right: 20px;">
+                                    @activity.FunctionalProblem
+                                </td>
+                                <td class="text-center">
+                                    @(activity.Prior?.ToString() ?? "")
+                                </td>
+                                <td class="text-center">
+                                    @(activity.Initial?.ToString() ?? "")
+                                </td>
+                                <td class="text-center">
+                                    @(activity.Current?.ToString() ?? "")
+                                </td>
+                                <td class="text-center">
+                                    @(activity.Goal?.ToString() ?? "")
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@* Functional Activity Comments Section *@
+@if (Model.ShouldShowComments)
+{
+    <div class="pt-4">
+        @Html.DisplayFor(m => m.FunctionalActivityComments, "Multiline")
+    </div>
+} 

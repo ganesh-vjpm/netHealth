@@ -55,10 +55,21 @@ export default defineConfig({
     // Network settings
     navigationTimeout: 30000,
     actionTimeout: 15000,
+
+    // Browser launch options
+    launchOptions: {
+      args: [
+        '--start-maximized', // Start browser maximized (Chromium)
+        '--force-device-scale-factor=1', // Prevent font scaling issues
+        '--high-dpi-support=1',
+        '--disable-font-subpixel-positioning',
+      ],
+    },
   },
 
   // Project definitions for different test types
   projects: [
+
     // Setup project - runs first to prepare auth states
     {
       name: 'setup',
@@ -69,10 +80,10 @@ export default defineConfig({
     {
       name: 'chromium',
       use: {
-        ...devices['Desktop Chrome'],
+        viewport: null, // Use null for full screen
         storageState: 'auth/clinician-auth.json', // Default auth state
       },
-      // dependencies: ['setup'], // Commented out for VS Code Testing module compatibility
+      dependencies: ['setup'],
     },
 
     // Firefox - Desktop

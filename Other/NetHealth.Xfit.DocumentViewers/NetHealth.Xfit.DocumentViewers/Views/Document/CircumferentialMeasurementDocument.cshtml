@@ -1,0 +1,101 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model CircumferentialMeasurementDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+} 
+
+@if (Model.HasLowerExtremityMeasurements)
+{
+    <div>
+        <div class="row">
+            <div class="col">
+                <h5 class="mb-3 border-bottom">Lower Extremity Measurements</h5>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.PreMetatarsalHeads)
+                @Html.DisplayAs2ColumnFormat(m => m.PostMetatarsalHeads)
+                @Html.DisplayAs2ColumnFormat(m => m.PreArch)
+                @Html.DisplayAs2ColumnFormat(m => m.PostArch)
+                @Html.DisplayAs2ColumnFormat(m => m.PreAnkle)
+                @Html.DisplayAs2ColumnFormat(m => m.PostAnkle)
+                @Html.DisplayAs2ColumnFormat(m => m.Pre10MedialMalleolus)
+                @Html.DisplayAs2ColumnFormat(m => m.Post10MedialMalleolus)
+                @Html.DisplayAs2ColumnFormat(m => m.Pre20MedialMalleolus)
+                @Html.DisplayAs2ColumnFormat(m => m.Post20MedialMalleolus)
+                @Html.DisplayAs2ColumnFormat(m => m.PreKnee)
+                @Html.DisplayAs2ColumnFormat(m => m.PostKnee)
+                @Html.DisplayAs2ColumnFormat(m => m.PreThigh)
+                @Html.DisplayAs2ColumnFormat(m => m.PostThigh)
+                @Html.DisplayAs2ColumnFormat(m => m.PreGroin)
+                @Html.DisplayAs2ColumnFormat(m => m.PostGroin)
+            </div>
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightMetatarsalHeads)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightMetatarsalHeads)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightArch)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightArch)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightAnkle)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightAnkle)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRight10MedialMalleolus)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRight10MedialMalleolus)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRight20MedialMalleolus)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRight20MedialMalleolus)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightKnee)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightKnee)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightThigh)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightThigh)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightGroin)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightGroin)
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.HasUpperExtremityMeasurements)
+{
+    <div>
+        <div class="row">
+            <div class="col">
+                <h5 class="mb-3 border-bottom">Upper Extremity Measurements</h5>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.PreMetacarpalHeads)
+                @Html.DisplayAs2ColumnFormat(m => m.PostMetacarpalHeads)
+                @Html.DisplayAs2ColumnFormat(m => m.PrePalm)
+                @Html.DisplayAs2ColumnFormat(m => m.PostPalm)
+                @Html.DisplayAs2ColumnFormat(m => m.PreWrist)
+                @Html.DisplayAs2ColumnFormat(m => m.PostWrist)
+                @Html.DisplayAs2ColumnFormat(m => m.Pre10Ulnar)
+                @Html.DisplayAs2ColumnFormat(m => m.Post10Ulnar)
+                @Html.DisplayAs2ColumnFormat(m => m.Pre20Ulnar)
+                @Html.DisplayAs2ColumnFormat(m => m.Post20Ulnar)
+                @Html.DisplayAs2ColumnFormat(m => m.PreElbow)
+                @Html.DisplayAs2ColumnFormat(m => m.PostElbow)
+            </div>
+            <div class="col-md-6">
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightMetacarpalHeads)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightMetacarpalHeads)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightPalm)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightPalm)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightWrist)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightWrist)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRight10Ulnar)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRight10Ulnar)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRight20Ulnar)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRight20Ulnar)
+                @Html.DisplayAs2ColumnFormat(m => m.PreRightElbow)
+                @Html.DisplayAs2ColumnFormat(m => m.PostRightElbow)
+            </div>
+        </div>
+    </div>
+} 

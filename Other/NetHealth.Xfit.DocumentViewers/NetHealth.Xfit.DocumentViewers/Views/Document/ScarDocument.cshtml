@@ -1,0 +1,36 @@
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model ScarDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ } 
+
+<div class="row"> 
+  <div class="col"> 
+     @Html.DisplayFor(m => m.ScarID)
+     @Html.DisplayFor(m => m.AssociatedBurnDocumentID)
+     @Html.DisplayFor(m => m.AssociatedBurnID)
+     @Html.DisplayFor(m => m.ScarNumber)
+     @Html.DisplayFor(m => m.BodyPartCode)
+     @Html.DisplayFor(m => m.BodyPart)
+     @Html.DisplayFor(m => m.BodyPartOther)
+     @Html.DisplayFor(m => m.Left_Right)
+     @Html.DisplayFor(m => m.Dorsal_Plantar)
+     @Html.DisplayFor(m => m.Medial_Lateral)
+     @Html.DisplayFor(m => m.Anterior_Posterior)
+     @Html.DisplayFor(m => m.Proximal_Distal)
+     @Html.DisplayFor(m => m.Inferior_Superior)
+     @Html.DisplayFor(m => m.Circumferential)
+     @Html.DisplayFor(m => m.DateAcquired)
+     @Html.DisplayFor(m => m.ScarStatusCode)
+     @Html.DisplayFor(m => m.ScarStatus)
+     @Html.DisplayFor(m => m.ActiveScar)
+     @Html.DisplayFor(m => m.DateInactive)
+     @Html.DisplayFor(m => m.DateResolved)
+     @Html.DisplayFor(m => m.PatientDischargeStatusCode)
+     @Html.DisplayFor(m => m.PatientDischargeStatus)
+  </div>
+ </div> 

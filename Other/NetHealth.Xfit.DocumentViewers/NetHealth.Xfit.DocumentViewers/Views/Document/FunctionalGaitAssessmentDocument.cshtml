@@ -1,0 +1,143 @@
+@using NetHealth.Xfit.DocumentViewers.HtmlHelpers
+@using NetHealth.Xfit.DocumentViewers.Infrastructure  
+@using NetHealth.Xfit.DocumentViewers.Domain
+@model FunctionalGaitAssessmentDocumentModel
+
+@{ 
+  if (Model.PartialLayout)
+    {
+        Layout = "~/Views/Shared/_PartialLayout.cshtml";
+    } 
+ }
+
+<div class="viewerFunctionalGait">
+    <style>
+        .viewerFunctionalGait .permissionText {
+            font-style: italic;
+        }
+
+        .viewerFunctionalGait .scoreTable tr td:nth-child(1) {
+            font-weight: bold;
+            text-align: right;
+            padding-right: 5px;
+        }
+
+        .viewerFunctionalGait .scoreTable tr td:nth-child(2) {
+            font-weight: bold;
+            padding-right: 10px;
+            width: 170px;
+        }
+    </style>
+
+    @* Overall Score Display *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <table class="table-borderless">
+                <tr>
+                    <td class="fw-bold">Functional Gait Assessment Score</td>
+                    <td class="pl-2 ps-3 fw-bold">
+                        @(Model.FunctionalGaitAssessmentManualScore?.ToString() ?? "")
+                        / 30
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    @* Assessment Worksheet *@
+    @if (Model.ShouldShowAssessmentWorksheet)
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <table class="scoreTable table">
+                    <tbody>
+                        <tr>
+                            <td>1.</td>
+                            <td>Gait Level Surface</td>
+                            <td>@Model.GaitLevelSurfaceDescription</td>
+                        </tr>
+                        <tr>
+                            <td>2.</td>
+                            <td>Change in Gait Speed</td>
+                            <td>@Model.ChangeInGaitSpeedDescription</td>
+                        </tr>
+                        <tr>
+                            <td>3.</td>
+                            <td>Gait with Horizontal Head Turns</td>
+                            <td>@Model.GaitWithHorizontalHeadTurnsDescription</td>
+                        </tr>
+                        <tr>
+                            <td>4.</td>
+                            <td>Gait with Vertical Head Turns</td>
+                            <td>@Model.GaitWithVerticalHeadTurnsDescription</td>
+                        </tr>
+                        <tr>
+                            <td>5.</td>
+                            <td>Gait and Pivot Turn</td>
+                            <td>@Model.GaitAndPivotTurnDescription</td>
+                        </tr>
+                        <tr>
+                            <td>6.</td>
+                            <td>Step over Obstacle</td>
+                            <td>@Model.StepOverObstacleDescription</td>
+                        </tr>
+                        <tr>
+                            <td>7.</td>
+                            <td>Gait with Narrow Base of Support</td>
+                            <td>@Model.GaitWithNarrowBaseOfSupportDescription</td>
+                        </tr>
+                        <tr>
+                            <td>8.</td>
+                            <td>Gait with Eyes Closed</td>
+                            <td>@Model.GaitWithEyesClosedDescription</td>
+                        </tr>
+                        <tr>
+                            <td>9.</td>
+                            <td>Ambulating Backwards</td>
+                            <td>@Model.AmbulatingBackwardsDescription</td>
+                        </tr>
+                        <tr>
+                            <td>10.</td>
+                            <td>Steps</td>
+                            <td>@Model.StepsDescription</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                @* Total Score Display *@
+                <table class="table-borderless w-100">
+                    <tr>
+                        <td class="text-end fw-bold">
+                            Total Score &nbsp;&nbsp;
+                            @(Model.FunctionalGaitAssessmentScore?.ToString() ?? "")
+                            / 30
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    }
+
+    @* Assistive Device Section *@
+    @if (Model.ShouldShowAssistiveDevice)
+    {
+        <div class="pt-4">
+            @Html.DisplayFor(m => m.AssistiveDeviceUsedDuringTest)
+        </div>
+    }
+
+    @* Comments Section *@
+    @if (Model.ShouldShowComments)
+    {
+        <div class="pt-4">
+            @Html.DisplayFor(m => m.FunctionalGaitAssessmentComments, "Multiline")
+        </div>
+    }
+
+    @* Permission Text *@
+    <div class="pt-4">
+        <div class="permissionText">
+            Used with permission from Anne Shumway-Cook
+        </div>
+    </div>
+</div> 
