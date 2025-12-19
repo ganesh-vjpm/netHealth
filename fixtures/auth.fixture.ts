@@ -17,7 +17,10 @@ export const test = base.extend<AuthFixtures>({
 
   // Login as admin on-demand (without using saved state)
   loginAsAdmin: async ({ browser }, use) => {
-    const context = await browser.newContext();
+    const context = await browser.newContext({
+      viewport: null, // Use null for full screen
+    });
+
     const page = await context.newPage();
     const loginPage = new LoginPage(page);
     
@@ -35,7 +38,9 @@ export const test = base.extend<AuthFixtures>({
 
   // Login as clinician on-demand (without using saved state)
   loginAsClinician: async ({ browser }, use) => {
-    const context = await browser.newContext();
+    const context = await browser.newContext({
+      viewport: null, // Use null for full screen
+    });
     const page = await context.newPage();
     const loginPage = new LoginPage(page);
     
