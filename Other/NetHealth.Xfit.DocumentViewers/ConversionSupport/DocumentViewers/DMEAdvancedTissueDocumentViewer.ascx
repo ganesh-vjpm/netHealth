@@ -1,1 +1,0 @@
-﻿<%@ Control Language="C#" AutoEventWireup="true" Inherits="DocumentViewers_DMEAdvancedTissueDocumentViewer" Codebehind="DMEAdvancedTissueDocumentViewer.ascx.cs" %>
