@@ -2,11 +2,11 @@
 // seed: tests/seed.spec.ts
 
 import { test, expect } from '@playwright/test';
-import { RandomUtils } from '../../utils/randomUtils';
-import { Redoc } from '../../pages/redoc';
-import devConfig from '../../config/dev.config';
+import { RandomUtils } from '../../../../utils/randomUtils';
+import { Redoc } from '../../../../pages/redoc';
+import devConfig from '../../../../config/dev.config';
 
-test.describe('Advanced Directives Document - Enhanced Workflow with Document Versioning ', () => {
+test.describe('Advanced Directives Document - Enhanced Workflow with Document Versioning @Redoc @DocViewer', () => {
   
   test('Complete Document Lifecycle with Version Verification', async ({ page }) => {
     const patientFName = RandomUtils.generateFirstName();
@@ -109,3 +109,6 @@ test.describe('Advanced Directives Document - Enhanced Workflow with Document Ve
 
   });
 });
+
+
+
