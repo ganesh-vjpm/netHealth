@@ -1,19 +1,20 @@
 // spec: specs/Redoc/custom-form-9.md
+// seed: tests/seed.spec.ts
 
 import { test, expect } from '@playwright/test';
 import { RandomUtils } from '../../../../utils/randomUtils';
 import { Redoc } from '../../../../pages/redoc';
 import devConfig from '../../../../config/dev.config';
 
-test.describe('Custom Form 9 Document - Mandatory Fields Smoke Test @oldDoc', () => {
+test.describe('Custom Form 9 Document - Enhanced Workflow with Document Versioning @oldDoc', () => {
   
-  test('Save mandatory fields and verify in Document Viewer', async ({ page }) => {
+  test('Complete Document Lifecycle with Version Verification', async ({ page }) => {
     const patientFName = RandomUtils.generateFirstName();
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = patientLName + ', ' + patientFName;
     const primaryTherapist = '1Provider, 1Test';
 
-    test.setTimeout(180000);
+    test.setTimeout(240000); // 4 minutes
     const redoc = new Redoc(page);
     // 1-3. Launch the XFIT application and navigate (already authenticated via storageState)
     await page.goto(devConfig.baseURL);

@@ -1,3 +1,6 @@
+// spec: specs/Clinical Assessment Documents/physical-exam.md
+// seed: tests/seed.spec.ts
+
 import { test, expect } from '@playwright/test';
 import { RandomUtils } from '../../../../utils/randomUtils';
 import { Redoc } from '../../../../pages/redoc';

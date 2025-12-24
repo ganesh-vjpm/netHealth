@@ -1,4 +1,5 @@
 // spec: specs/InProgress/plan.md
+// seed: tests/seed.spec.ts
 
 import { test, expect } from '@playwright/test';
 import { RandomUtils } from '../../../../utils/randomUtils';

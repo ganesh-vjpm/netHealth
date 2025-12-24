@@ -1,6 +1,7 @@
 // spec: specs/InProgress/swallowing.md
+// seed: tests/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
+import { test, expect} from '@playwright/test';
 import { RandomUtils } from '../../../../utils/randomUtils';
 import { Redoc } from '../../../../pages/redoc';
 import devConfig from '../../../../config/dev.config';
