@@ -69,9 +69,68 @@ test.describe('Oswestry Disability Index Document - Mandatory Fields Smoke Test 
     await expect(page1.locator("//h2[@id='ctl02_headerDocumentName' and text()='Oswestry Disability Index']")).toBeVisible();
     await expect(page1.locator("//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "']")).toBeVisible();
     await expect(page1.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
-    console.log('✓ Patient name verified in Document Viewer');
+    console.log('✓ Version 1 - Document saved with no fields (as expected)');
+
+    
     await page1.close();
+    console.log('✓ Version 1 Document Viewer closed');
+
+    // Reopen document
+    const linkFound2 = await page.evaluate(() => {
+      const docLink = Array.from(document.querySelectorAll('a')).find(el => el.textContent === 'Oswestry Disability Index');
+      if (docLink) {
+        docLink.click();
+        return true;
+      }
+      return false;
+    });
+    await page.waitForTimeout(2000);
+    console.log('✓ Document reopened');
+
+     // Add Version 2 data
+    await page.fill('#notes', 'Test notes entered');
+
+
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.waitForTimeout(5000);
+    await expect(page.locator("//a[text()='Oswestry Disability Index']/../..//i[contains(@class,'fa-check')]")).toBeVisible();
+    console.log('✓ Version 2 saved successfully');
+    
+    await page.locator(`xpath=//a[text()='Oswestry Disability Index']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`).click();
+    await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
+    
+    const page2Promise = page.waitForEvent('popup');
+    const page2 = await page2Promise;
+    await page2.waitForLoadState('load');
+    await page2.waitForTimeout(3000);
+    
+    // Verify Version 2 contains all data
+    await expect(page2.locator(`//a[@class='active' and text()='Current']`)).toBeVisible();
+    await expect(page2.locator(`//a[@id='OldVersionTab' and text()='Previous Versions']`)).toBeVisible();
+    
+    await expect(page2.locator("//h2[@id='ctl02_headerDocumentName' and text()='Oswestry Disability Index']")).toBeVisible({ timeout: 5000 });
+    await expect(page2.locator("//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "']")).toBeVisible();
+    await expect(page2.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Test notes entered')]")).toBeVisible();
+    console.log('✓ Version 2 - All data verified successfully');
+
+    // open Version 1 from Version 2 viewer
+    await page2.click("//a[@id='OldVersionTab' and text()='Previous Versions']");
+    await page2.waitForTimeout(2000);
+    await page2.selectOption('#ddlChangeTrail', { index: 1 });
+    await page2.waitForTimeout(2000);
+    await expect(page2.locator("(//h2[@id='ctl02_headerDocumentName' and text()='Oswestry Disability Index'])[last()]")).toBeVisible();
+    await expect(page2.locator("(//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "'])[last()]")).toBeVisible();
+    await expect(page2.locator("(//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "'])[last()]")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Test notes entered')]")).not.toBeVisible();
+    console.log('✓ Version 1 - Verified (as expected)');
+
+    await page2.close();
+    console.log('✓ Version 2 Document Viewer closed');
+    // Delete patient and verify
     await redoc.deletePatient(patientFName, patientLName);
-    console.log('✅ Test completed successfully!');
+    console.log('✓ Patient deleted successfully');
+    console.log('\n✅ TEST COMPLETED SUCCESSFULLY!');
   });
 });
+

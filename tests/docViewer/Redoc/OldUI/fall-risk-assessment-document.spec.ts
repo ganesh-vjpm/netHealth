@@ -82,8 +82,9 @@ test.describe('Fall Risk Assessment Document - Enhanced Workflow with Document V
     await page.waitForTimeout(2000);
     console.log('✓ Document reopened');
 
-    // Add Version 2 data - for this document we don't need to fill fields as it's a questionnaire
-    // Just save to create Version 2
+     // Add Version 2 data
+    await page.locator('#fallsPocComments').fill('Handicap problem');
+
 
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.waitForTimeout(5000);
@@ -105,6 +106,7 @@ test.describe('Fall Risk Assessment Document - Enhanced Workflow with Document V
     await expect(page2.locator("//h2[@id='ctl02_headerDocumentName' and text()='Fall Risk Assessment']")).toBeVisible({ timeout: 5000 });
     await expect(page2.locator("//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "']")).toBeVisible();
     await expect(page2.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Handicap problem')]")).toBeVisible();
     console.log('✓ Version 2 - All data verified successfully');
 
     // open Version 1 from Version 2 viewer
@@ -115,6 +117,7 @@ test.describe('Fall Risk Assessment Document - Enhanced Workflow with Document V
     await expect(page2.locator("(//h2[@id='ctl02_headerDocumentName' and text()='Fall Risk Assessment'])[last()]")).toBeVisible();
     await expect(page2.locator("(//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "'])[last()]")).toBeVisible();
     await expect(page2.locator("(//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "'])[last()]")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Handicap problem')]")).not.toBeVisible();
     console.log('✓ Version 1 - Verified (as expected)');
 
     await page2.close();

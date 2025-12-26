@@ -6,7 +6,7 @@ import { RandomUtils } from '../../../../utils/randomUtils';
 import { Redoc } from '../../../../pages/redoc';
 import devConfig from '../../../../config/dev.config';
 
-test.describe('Dizziness Handicap Inventory Document - Enhanced Workflow with Document Versioning @oldDoc', () => {
+test.describe('Allergy List Document - Enhanced Workflow with Document Versioning @oldDoc', () => {
   
   test('Complete Document Lifecycle with Version Verification', async ({ page }) => {
     const patientFName = RandomUtils.generateFirstName();
@@ -82,8 +82,8 @@ test.describe('Dizziness Handicap Inventory Document - Enhanced Workflow with Do
     await page.waitForTimeout(2000);
     console.log('✓ Document reopened');
 
-    // Add Version 2 data - for this document we don't need to fill fields as it's a questionnaire
-    // Just save to create Version 2
+     // Add Version 2 data
+    await page.locator('#dizzinessHandicapInventoryComments').fill('Dizziness Handicap problem');
 
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await page.waitForTimeout(5000);
@@ -105,6 +105,8 @@ test.describe('Dizziness Handicap Inventory Document - Enhanced Workflow with Do
     await expect(page2.locator("//h2[@id='ctl02_headerDocumentName' and text()='Dizziness Handicap Inventory']")).toBeVisible({ timeout: 5000 });
     await expect(page2.locator("//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "']")).toBeVisible();
     await expect(page2.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Dizziness Handicap problem')]")).toBeVisible();
+    
     console.log('✓ Version 2 - All data verified successfully');
 
     // open Version 1 from Version 2 viewer
@@ -115,6 +117,7 @@ test.describe('Dizziness Handicap Inventory Document - Enhanced Workflow with Do
     await expect(page2.locator("(//h2[@id='ctl02_headerDocumentName' and text()='Dizziness Handicap Inventory'])[last()]")).toBeVisible();
     await expect(page2.locator("(//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "'])[last()]")).toBeVisible();
     await expect(page2.locator("(//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "'])[last()]")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Dizziness Handicap problem')]")).not.toBeVisible();
     console.log('✓ Version 1 - Verified (as expected)');
 
     await page2.close();

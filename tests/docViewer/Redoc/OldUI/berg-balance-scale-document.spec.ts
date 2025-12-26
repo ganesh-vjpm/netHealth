@@ -83,8 +83,13 @@ test.describe('Berg Balance Scale Document - Enhanced Workflow with Document Ver
     console.log('✓ Document reopened');
 
     // Add Version 2 data
-    await iframe.locator("input[name='SittingToStanding']").first().click();
+    //await iframe.locator("input[name='SittingToStanding']").first().click();
+    
+    await page.locator('#documentEditorContent #notes').fill('Berg balance notes');
+    
+
     console.log('✓ Entered Sitting to Standing:  0');
+    await page.waitForTimeout(5000);
 
     await page.click("//button[@id='btnWorkflowSave']");
     await page.waitForTimeout(5000);
@@ -106,7 +111,8 @@ test.describe('Berg Balance Scale Document - Enhanced Workflow with Document Ver
     await expect(page2.locator("//h2[@id='ctl02_headerDocumentName' and text()='Berg Balance Scale']")).toBeVisible({ timeout: 5000 });
     await expect(page2.locator("//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "']")).toBeVisible();
     await expect(page2.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
-    await expect(page2.locator("//td[contains(text(),'Sitting to Standing')]/following-sibling::td[contains(text(),'0')]")).toBeVisible();
+    //await expect(page2.locator("//td[contains(text(),'Sitting to Standing')]/following-sibling::td[contains(text(),'0')]")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Berg balance notes')]")).toBeVisible();
     console.log('✓ Version 2 - All data verified successfully');
 
     // open Version 1 from Version 2 viewer
@@ -117,7 +123,8 @@ test.describe('Berg Balance Scale Document - Enhanced Workflow with Document Ver
     await expect(page2.locator("(//h2[@id='ctl02_headerDocumentName' and text()='Berg Balance Scale'])[last()]")).toBeVisible();
     await expect(page2.locator("(//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "'])[last()]")).toBeVisible();
     await expect(page2.locator("(//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "'])[last()]")).toBeVisible();
-    await expect(page2.locator("(//td[contains(text(),'Sitting to Standing')]/following-sibling::td[contains(text(),'0')])[last()]")).not.toBeVisible();
+    //await expect(page2.locator("(//td[contains(text(),'Sitting to Standing')]/following-sibling::td[contains(text(),'0')])[last()]")).not.toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Berg balance notes')]")).not.toBeVisible();
     console.log('✓ Version 1 - Verified no data (as expected)');
 
     await page2.close();

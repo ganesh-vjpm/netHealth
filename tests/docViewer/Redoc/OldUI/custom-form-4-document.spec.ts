@@ -88,6 +88,7 @@ test.describe('Custom Form 4 Document - Enhanced Workflow with Document Versioni
 
     // Add Version 2 data
     await iframe.locator("textarea").first().fill('Test notes');
+    
     console.log('✓ Entered notes data');
 
     await page.click("//button[@id='btnWorkflowSave']");

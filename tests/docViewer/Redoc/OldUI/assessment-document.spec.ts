@@ -66,7 +66,6 @@ test.describe('Assessment Document - Enhanced Workflow with Document Versioning 
     await expect(page1.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
     console.log('✓ Version 1 - Document saved with no fields (as expected)');
 
-    
     await page1.close();
     console.log('✓ Version 1 Document Viewer closed');
 

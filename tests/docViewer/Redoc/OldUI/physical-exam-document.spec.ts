@@ -51,77 +51,83 @@ test.describe('Physical Exam Document - Mandatory Fields Smoke Test @oldDoc', ()
     await expect(checkIcon).toBeVisible({ timeout: 15000 });
     console.log('✓ Document saved successfully (check icon visible)');
 
-    // 12. Click the search icon next to the document name
-    const searchIcon = page.locator(`//a[text()='Physical Exam']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`);
+     const searchIcon = page.locator(`xpath=//a[text()='Physical Exam']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`);
     await searchIcon.click();
-    await page.waitForTimeout(2000);
-
-    // 13. Click on the document link to open in Document Viewer
-    const [page1] = await Promise.all([
-      page.waitForEvent('popup'),
-      page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click()
-    ]);
+    await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
     
-    // Wait for the popup to fully load
+    const page1Promise = page.waitForEvent('popup');
+    const page1 = await page1Promise;
     await page1.waitForLoadState('load');
     await page1.waitForTimeout(3000);
     
-    // 14. In the Document Viewer popup, verify the document details
-    // Try to find the heading with various possible formats
-    const headingSelectors = [
-      "//h4[contains(@class,'border-bottom') and contains(normalize-space(.),'Physical Exam')]"
-    ];
+    await expect(page1.locator("//h2[@id='ctl02_headerDocumentName' and text()='Physical Exam Details']")).toBeVisible();
+    await expect(page1.locator("//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "']")).toBeVisible();
+    await expect(page1.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
     
-    let headingFound = false;
-    for (const selector of headingSelectors) {
-      try {
-        await expect(page1.locator(selector).first()).toBeVisible({ timeout: 5000 });
-        headingFound = true;
-        console.log('✓ Document heading found');
-        break;
-      } catch (e) {
-        continue;
-      }
-    }
+    console.log('✓ Version 1 - Document saved with no fields (as expected)');
+
     
-    if (!headingFound) {
-      console.log('⚠ Document heading not found with expected selectors, but continuing verification');
-    }
-    
-    // Verify patient name and primary therapist
-    const patientVerificationSelectors = [
-      `//strong[text()='Patient Name']/../span[contains(text(),'${patientFName}')]`,
-      `//*[contains(text(),'Patient Name')]/following-sibling::*[contains(text(),'${patientFName}')]`,
-      `//*[contains(text(),'${patientFullName}')]`
-    ];
-    
-    let patientVerified = false;
-    for (const selector of patientVerificationSelectors) {
-      try {
-        await expect(page1.locator(selector).first()).toBeVisible({ timeout: 5000 });
-        patientVerified = true;
-        console.log('✓ Patient name verified in Document Viewer');
-        break;
-      } catch (e) {
-        continue;
-      }
-    }
-    
-    if (!patientVerified) {
-      // If none of the selectors work, just verify the page loaded successfully
-      console.log('⚠ Patient name verification with standard selectors failed');
-      console.log('Document Viewer URL:', page1.url());
-      // Verify at least the page is not an error page
-      await expect(page1.locator('body')).toBeVisible();
-    }
-    
-    console.log('✓ Document Viewer opened successfully');
-    
-    // Close popup and cleanup
     await page1.close();
-    await redoc.deletePatient(patientFName, patientLName)
+    console.log('✓ Version 1 Document Viewer closed');
 
-    console.log('✅ Test completed successfully!');
+    // Reopen document
+    const linkFound2 = await page.evaluate(() => {
+      const docLink = Array.from(document.querySelectorAll('a')).find(el => el.textContent === 'Physical Exam');
+      if (docLink) {
+        docLink.click();
+        return true;
+      }
+      return false;
+    });
+    await page.waitForTimeout(2000);
+    console.log('✓ Document reopened');
 
+     // Add Version 2 data
+    
+    //await page.locator('#iFrameResizer1').contentFrame().getByText('Test', { exact: true }).fill('Physical exam notes');
+    await page.locator('#iFrameResizer0').contentFrame().locator('#ctl09_ctl00_ExamTabs_cgNotes_txtNotes').fill('Physical exam notes');
+    
+
+
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await page.waitForTimeout(5000);
+    await expect(page.locator("//a[text()='Physical Exam']/../..//i[contains(@class,'fa-check')]")).toBeVisible();
+    console.log('✓ Version 2 saved successfully');
+    
+    await page.locator(`xpath=//a[text()='Physical Exam']/../..//i[@class="vertdoc-menu-icon fa fa-search"]`).click();
+    await page.locator('[data-bind="click: documentId ? $parent.openPreviousDocumentVerticalWorkflow : null"]').click();
+    
+    const page2Promise = page.waitForEvent('popup');
+    const page2 = await page2Promise;
+    await page2.waitForLoadState('load');
+    await page2.waitForTimeout(3000);
+    
+    // Verify Version 2 contains all data
+    await expect(page2.locator(`//a[@class='active' and text()='Current']`)).toBeVisible();
+    await expect(page2.locator(`//a[@id='OldVersionTab' and text()='Previous Versions']`)).toBeVisible();
+    
+    await expect(page2.locator("//h2[@id='ctl02_headerDocumentName' and text()='Physical Exam Details']")).toBeVisible({ timeout: 5000 });
+    await expect(page2.locator("//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "']")).toBeVisible();
+    await expect(page2.locator("//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "']")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Physical exam notes')]")).toBeVisible();
+    console.log('✓ Version 2 - All data verified successfully');
+
+    // open Version 1 from Version 2 viewer
+    await page2.click("//a[@id='OldVersionTab' and text()='Previous Versions']");
+    await page2.waitForTimeout(2000);
+    await page2.selectOption('#ddlChangeTrail', { index: 1 });
+    await page2.waitForTimeout(2000);
+    await expect(page2.locator("(//h2[@id='ctl02_headerDocumentName' and text()='Physical Exam Details'])[last()]")).toBeVisible();
+    await expect(page2.locator("(//span[text()='Patient Name:']/../..//span[text()='" + patientFullName + "'])[last()]")).toBeVisible();
+    await expect(page2.locator("(//span[text()='Primary Therapist:']/../..//span[text()='" + primaryTherapist + "'])[last()]")).toBeVisible();
+    await expect(page2.locator("//*[contains(text(),'Physical exam notes')]")).not.toBeVisible();
+    console.log('✓ Version 1 - Verified (as expected)');
+
+    await page2.close();
+    console.log('✓ Version 2 Document Viewer closed');
+    // Delete patient and verify
+    await redoc.deletePatient(patientFName, patientLName);
+    console.log('✓ Patient deleted successfully');
+    console.log('\n✅ TEST COMPLETED SUCCESSFULLY!');
   });
 });

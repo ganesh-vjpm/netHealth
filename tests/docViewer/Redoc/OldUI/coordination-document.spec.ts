@@ -86,7 +86,8 @@ test.describe('Coordination Document - Enhanced Workflow with Document Versionin
     console.log('✓ Document reopened');
 
     // Add Version 2 data
-    await page.fill('#coordinationNotes', 'Test coordination notes');
+    //await page.fill('#coordinationNotes', 'Test coordination notes');
+    await page.fill('#txtNotes', 'Test coordination notes');
     console.log('✓ Entered Coordination Notes');
 
     await page.click("//button[@id='btnWorkflowSave']");

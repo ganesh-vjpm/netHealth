@@ -16,7 +16,6 @@ test.describe('Custom Form 3 Document - Enhanced Workflow with Document Versioni
 
     test.setTimeout(240000); // 4 minutes
     const redoc = new Redoc(page);
-
     console.log('=== PART 1: Initial Setup and Document Creation (Version 1) ===');
     
     // Launch XFIT application and create patient

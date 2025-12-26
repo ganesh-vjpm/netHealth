@@ -126,6 +126,7 @@ test.describe('Allergy List Document - Enhanced Workflow with Document Versionin
     await page2.close();
     console.log('✓ Version 1 Document Viewer closed');
     
+    
     // Delete patient and verify
     await redoc.deletePatient(patientFName, patientLName);
     console.log('✓ Patient deleted successfully');
