@@ -81,7 +81,7 @@ export default defineConfig({
       name: 'chromium',
       use: {
         viewport: null, // Use null for full screen
-        storageState: 'auth/clinician-auth.json', // Default auth state
+        storageState: 'auth/redoc-admin-auth.json', // Default auth state
       },
       dependencies: ['setup'],
     },
@@ -91,7 +91,7 @@ export default defineConfig({
       name: 'firefox',
       use: {
         ...devices['Desktop Firefox'],
-        storageState: 'auth/clinician-auth.json',
+        storageState: 'auth/redoc-admin-auth.json',
       },
       // dependencies: ['setup'],
     },
@@ -101,7 +101,7 @@ export default defineConfig({
       name: 'webkit',
       use: {
         ...devices['Desktop Safari'],
-        storageState: 'auth/clinician-auth.json',
+        storageState: 'auth/redoc-admin-auth.json',
       },
       // dependencies: ['setup'],
     },
@@ -111,7 +111,7 @@ export default defineConfig({
       name: 'mobile-chrome',
       use: {
         ...devices['Pixel 5'],
-        storageState: 'auth/clinician-auth.json',
+        storageState: 'auth/redoc-admin-auth.json',
       },
       // dependencies: ['setup'],
     },
@@ -121,7 +121,7 @@ export default defineConfig({
       name: 'mobile-safari',
       use: {
         ...devices['iPhone 13'],
-        storageState: 'auth/clinician-auth.json',
+        storageState: 'auth/redoc-admin-auth.json',
       },
       // dependencies: ['setup'],
     },
@@ -140,7 +140,7 @@ export default defineConfig({
       name: 'smoke',
       use: { 
         ...devices['Desktop Chrome'],
-        storageState: 'auth/clinician-auth.json',
+        storageState: 'auth/redoc-admin-auth.json',
       },
       grep: /@smoke/,
       // dependencies: ['setup'],
@@ -150,7 +150,7 @@ export default defineConfig({
       name: 'regression',
       use: { 
         ...devices['Desktop Chrome'],
-        storageState: 'auth/clinician-auth.json',
+        storageState: 'auth/redoc-admin-auth.json',
       },
       grep: /@regression/,
       grepInvert: /@smoke/, // Exclude smoke tests
@@ -161,7 +161,7 @@ export default defineConfig({
       name: 'critical',
       use: { 
         ...devices['Desktop Chrome'],
-        storageState: 'auth/clinician-auth.json',
+        storageState: 'auth/redoc-admin-auth.json',
       },
       grep: /@critical/,
       // dependencies: ['setup'],
@@ -171,7 +171,7 @@ export default defineConfig({
       name: 'ai-generated',
       use: { 
         ...devices['Desktop Chrome'],
-        storageState: 'auth/clinician-auth.json',
+        storageState: 'auth/redoc-admin-auth.json',
       },
       grep: /@ai-generated/,
       // dependencies: ['setup'],

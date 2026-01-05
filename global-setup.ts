@@ -17,17 +17,21 @@ async function globalSetup(config: FullConfig) {
     fs.mkdirSync(authDir, { recursive: true });
   }
 
-  // Setup authentication states for different user types
-  await setupAuth('admin', envConfig.users.admin);
-  await setupAuth('clinician', envConfig.users.clinician);
+  // Setup authentication states for Redoc application
+  console.log('\n📋 Setting up Redoc authentication...');
+  await setupAuth('redoc-admin', envConfig.redoc.users.admin, envConfig.redoc.baseURL, 'SQA');
+  
+  // Setup authentication states for WoundCare application
+  console.log('\n📋 Setting up WoundCare authentication...');
+  await setupAuth('wc-admin', envConfig.wc.users.admin, envConfig.wc.baseURL, 'SQA_WC');
 
-  console.log('✅ Global setup completed successfully!');
+  console.log('\n✅ Global setup completed successfully!');
 }
 
-async function setupAuth(userType: string, credentials: { username: string; password: string }) {
+async function setupAuth(userType: string, credentials: { username: string; password: string }, baseURL: string, facility: string) {
   const authFile = path.join(__dirname, 'auth', `${userType}-auth.json`);
 
-  console.log(`🔐 Setting up ${userType} authentication...`);
+  console.log(`🔐 Setting up ${userType} authentication for ${baseURL} with facility ${facility}...`);
 
   const browser = await chromium.launch();
   const context = await browser.newContext();
@@ -35,24 +39,36 @@ async function setupAuth(userType: string, credentials: { username: string; pass
 
   try {
     // Navigate to login page
-    await page.goto(envConfig.baseURL);
+    await page.goto(baseURL);
 
     // Step 1: Enter username and password
     await page.getByRole('textbox', { name: 'Username:' }).fill(credentials.username);
     await page.getByRole('textbox', { name: 'Password:' }).fill(credentials.password);
     await page.getByRole('button', { name: 'Login' }).click();
 
-    // Step 2: Select facility and complete login
+    // Step 2: Select facility if present (only for applications that have facility selection)
     const facilityDropdown = page.getByRole('combobox', { name: 'Facility:' });
-    await facilityDropdown.waitFor({ state: 'visible', timeout: 10000 });
-    await facilityDropdown.selectOption('SQA');
-    await page.getByRole('button', { name: 'Login' }).click();
+    const isFacilityVisible = await facilityDropdown.isVisible().catch(() => false);
+    
+    if (isFacilityVisible) {
+      await facilityDropdown.waitFor({ state: 'visible', timeout: 10000 });
+      await facilityDropdown.selectOption(facility);
+      await page.getByRole('button', { name: 'Login' }).click();
+    }
 
     // Wait for successful login - wait for the main app to load
-    // Check for the Add button or patient search which indicates successful login
     await page.waitForTimeout(5000);
+    
+    // Check for common post-login indicators
     const addButton = page.locator('a').filter({ hasText: /^Add$/ });
-    await addButton.waitFor({ state: 'visible', timeout: 30000 });
+    const isAddButtonVisible = await addButton.isVisible().catch(() => false);
+    
+    if (isAddButtonVisible) {
+      await addButton.waitFor({ state: 'visible', timeout: 30000 });
+    } else {
+      // For apps without Add button, wait for URL change or other indicator
+      await page.waitForLoadState('networkidle', { timeout: 30000 });
+    }
 
     // Save authentication state
     await context.storageState({ path: authFile });

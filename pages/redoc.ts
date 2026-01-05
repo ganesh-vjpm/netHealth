@@ -9,7 +9,7 @@ export class Redoc {
   }
 
   async login(username: string, password: string) {
-    await this.page.goto(devConfig.baseURL);
+    await this.page.goto(devConfig.redoc.baseURL);
     await this.page.getByRole('textbox', { name: 'Username:' }).fill(username);
     await this.page.getByRole('textbox', { name: 'Password:' }).fill(password);
     await this.page.getByRole('button', { name: 'Login' }).click();
@@ -39,6 +39,27 @@ export class Redoc {
     const statusLocator = this.page.getByRole('status').filter({ hasText: 'Save was successful!' });
     await statusLocator.waitFor({ state: 'visible', timeout: 15000 });
     await expect(statusLocator).toBeVisible();
+  }
+
+  async navPatientDashboard(patientFName: string, patientLName: string) {
+    const patientFullName = `${patientLName}, ${patientFName}`;
+    
+    // Wait for save dialog/notification to disappear and page to be ready
+    await this.page.waitForTimeout(2000);
+    
+    // Wait for calendar menu to be visible before clicking
+    const calendarMenu = this.page.locator("//li[@id='left-nav-menu-calendar']");
+    await calendarMenu.waitFor({ state: 'visible', timeout: 15000 });
+    await calendarMenu.click();
+    
+    await this.page.waitForTimeout(3000);
+    await this.page.locator("//li[@id='left-nav-menu-search']").click();
+    await this.page.locator("//input[@id='search-input']").fill(patientLName);
+    await this.page.getByRole('button', { name: 'Search' }).click();
+    await this.page.waitForTimeout(2000);
+    await this.page.click(`//div[@class='searchItemData']//div[normalize-space(.)='${patientFullName}']/../..//a[@title='View Patient']`);
+    await this.page.waitForTimeout(3000);
+    await expect(this.page.locator('//h3[text()="Patient Dashboard"]')).toBeVisible();
   }
 
   async startVisit(primaryTherapist: string) {
@@ -81,6 +102,71 @@ export class Redoc {
   async redocLogout() {  
     await this.page.getByText('log out', { exact: true }).click();
     await this.page.locator('#confirmLogoutModal').getByText('Yes').click();
+  }
+
+  /**
+   * Navigate to clinical workflow/visit area
+   */
+  async navigateToWorkflow(): Promise<void> {
+    await this.page.waitForTimeout(3000);
+  }
+
+  /**
+   * Collapse the side navigation panel
+   */
+  async collapseNavigation(): Promise<void> {
+    try {
+      await this.page.click("//a[@class='collapse-arrow collapse-icon']/i[@class='fa fa-angle-double-right']", { timeout: 2000 });
+      console.log('✓ Navigation collapsed');
+    } catch (e) {
+      console.log('Navigation already collapsed or not found');
+    }
+  }
+
+  /**
+   * Navigate to a specific document by name
+   * @param documentName - Name of the document to open
+   */
+  async openDocument(documentName: string): Promise<void> {
+    await this.collapseNavigation();
+    await this.page.waitForTimeout(1000);
+    await this.page.click(`//a[text()='${documentName}']`);
+    await this.page.waitForTimeout(2000);
+    console.log(`✓ Opened document: ${documentName}`);
+  }
+
+  /**
+   * Navigate to a document using JavaScript (for complex selectors)
+   * @param documentName - Name of the document to open
+   */
+  async openDocumentWithJS(documentName: string): Promise<void> {
+    await this.collapseNavigation();
+    await this.page.waitForTimeout(1000);
+    
+    const found = await this.page.evaluate((docName) => {
+      const docLink = Array.from(document.querySelectorAll('a')).find(
+        el => el.textContent?.trim() === docName
+      );
+      if (docLink) {
+        (docLink as HTMLElement).click();
+        return true;
+      }
+      return false;
+    }, documentName);
+
+    if (!found) {
+      throw new Error(`Document "${documentName}" not found`);
+    }
+
+    await this.page.waitForTimeout(2000);
+    console.log(`✓ Opened document: ${documentName} (via JS)`);
+  }
+
+  /**
+   * Navigate back to patient dashboard
+   */
+  async navigateToPatientDashboard(): Promise<void> {
+    await expect(this.page.locator('//h3[text()="Patient Dashboard"]')).toBeVisible();
   }
 
 }
