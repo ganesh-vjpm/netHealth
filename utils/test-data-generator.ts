@@ -12,7 +12,7 @@ export class TestDataGenerator {
       dob: faker.date.birthdate({ min: 18, max: 90, mode: 'age' }).toISOString().split('T')[0],
       gender: faker.helpers.arrayElement(['Male', 'Female', 'Other']),
       ssn: faker.string.numeric(9),
-      phone: faker.phone.number('###-###-####'),
+      phone: faker.phone.number(),
       email: faker.internet.email(),
       address: {
         street: faker.location.streetAddress(),

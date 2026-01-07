@@ -6,14 +6,14 @@ export class RandomUtils {
    * Generate a random first name
    */
   static generateFirstName(): string {
-    return faker.person.firstName();
+    return faker.person.firstName().replace(/'/g, "");
   }
 
   /**
    * Generate a random last name
    */
   static generateLastName(): string {
-    return faker.person.lastName();
+    return faker.person.lastName().replace(/'/g, "");
   }
 
   /**

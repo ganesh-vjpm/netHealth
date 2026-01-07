@@ -7,16 +7,6 @@ export class Redoc {
   constructor(page: Page) {
     this.page = page;
   }
-
-  async login(username: string, password: string) {
-    await this.page.goto(devConfig.baseURL);
-    await this.page.getByRole('textbox', { name: 'Username:' }).fill(username);
-    await this.page.getByRole('textbox', { name: 'Password:' }).fill(password);
-    await this.page.getByRole('button', { name: 'Login' }).click();
-    const facilityDropdown = this.page.getByRole('combobox', { name: 'Facility:' });
-    await facilityDropdown.selectOption('SQA');
-    await this.page.getByRole('button', { name: 'Login' }).click();
-  }
   
   async patientCreation(patientFName: string, patientLName: string) {
     await this.page.locator('a').filter({ hasText: /^Add$/ }).click();
@@ -39,6 +29,27 @@ export class Redoc {
     const statusLocator = this.page.getByRole('status').filter({ hasText: 'Save was successful!' });
     await statusLocator.waitFor({ state: 'visible', timeout: 15000 });
     await expect(statusLocator).toBeVisible();
+  }
+
+  async navPatientDashboard(patientFName: string, patientLName: string) {
+    const patientFullName = `${patientLName}, ${patientFName}`;
+    
+    // Wait for save dialog/notification to disappear and page to be ready
+    await this.page.waitForTimeout(2000);
+    
+    // Wait for calendar menu to be visible before clicking
+    const calendarMenu = this.page.locator("//li[@id='left-nav-menu-calendar']");
+    await calendarMenu.waitFor({ state: 'visible', timeout: 15000 });
+    await calendarMenu.click();
+    
+    await this.page.waitForTimeout(3000);
+    await this.page.locator("//li[@id='left-nav-menu-search']").click();
+    await this.page.locator("//input[@id='search-input']").fill(patientLName);
+    await this.page.getByRole('button', { name: 'Search' }).click();
+    await this.page.waitForTimeout(2000);
+    await this.page.click(`//div[@class='searchItemData']//div[normalize-space(.)='${patientFullName}']/../..//a[@title='View Patient']`);
+    await this.page.waitForTimeout(3000);
+    await expect(this.page.locator('//h3[text()="Patient Dashboard"]')).toBeVisible();
   }
 
   async startVisit(primaryTherapist: string) {
@@ -76,11 +87,6 @@ export class Redoc {
     await this.page.getByRole('button', { name: 'Yes', exact: true }).click();
     await this.page.waitForTimeout(8000);
     console.log('✓ Patient deletion completed');
-  }
-
-  async redocLogout() {  
-    await this.page.getByText('log out', { exact: true }).click();
-    await this.page.locator('#confirmLogoutModal').getByText('Yes').click();
   }
 
 }

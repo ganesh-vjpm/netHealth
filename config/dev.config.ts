@@ -1,17 +1,24 @@
 export default {
   name: 'Development',
-  baseURL: process.env.DEV_BASE_URL || 'https://redoc-integration.nhsinc.com/',
-  apiURL: process.env.DEV_API_URL || 'https://api-dev.nethealth.com',
-  timeout: 30000,
-  retries: 1,
-  users: {
-    admin: {
-      username: process.env.DEV_ADMIN_USER || 'mganesh',
-      password: process.env.DEV_ADMIN_PASS || 'Simplify!123',
-    },
-    clinician: {
-      username: process.env.DEV_CLINICIAN_USER || 'mganesh',
-      password: process.env.DEV_CLINICIAN_PASS || 'Simplify!123',
+  // Application-specific configurations
+  redoc: {
+    baseURL: process.env.REDOC_BASE_URL || 'https://redoc-integration.nhsinc.com/',
+    users: {
+      admin: {
+        username: process.env.REDOC_ADMIN_USER || 'mganesh',
+        password: process.env.REDOC_ADMIN_PASS || 'Simplify!1234',
+      }
     },
   },
+  wc: {
+    baseURL: process.env.WC_BASE_URL || 'https://wc-integration.nhsinc.com/',
+    users: {
+      admin: {
+        username: process.env.WC_ADMIN_USER || 'pbiswas',
+        password: process.env.WC_ADMIN_PASS || 'Simplify!1234',
+      }
+    },
+  },
+  timeout: 30000,
+  retries: 1,
 };
