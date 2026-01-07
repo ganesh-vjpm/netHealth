@@ -7,16 +7,6 @@ export class Redoc {
   constructor(page: Page) {
     this.page = page;
   }
-
-  async login(username: string, password: string) {
-    await this.page.goto(devConfig.redoc.baseURL);
-    await this.page.getByRole('textbox', { name: 'Username:' }).fill(username);
-    await this.page.getByRole('textbox', { name: 'Password:' }).fill(password);
-    await this.page.getByRole('button', { name: 'Login' }).click();
-    const facilityDropdown = this.page.getByRole('combobox', { name: 'Facility:' });
-    await facilityDropdown.selectOption('SQA');
-    await this.page.getByRole('button', { name: 'Login' }).click();
-  }
   
   async patientCreation(patientFName: string, patientLName: string) {
     await this.page.locator('a').filter({ hasText: /^Add$/ }).click();
@@ -97,76 +87,6 @@ export class Redoc {
     await this.page.getByRole('button', { name: 'Yes', exact: true }).click();
     await this.page.waitForTimeout(8000);
     console.log('✓ Patient deletion completed');
-  }
-
-  async redocLogout() {  
-    await this.page.getByText('log out', { exact: true }).click();
-    await this.page.locator('#confirmLogoutModal').getByText('Yes').click();
-  }
-
-  /**
-   * Navigate to clinical workflow/visit area
-   */
-  async navigateToWorkflow(): Promise<void> {
-    await this.page.waitForTimeout(3000);
-  }
-
-  /**
-   * Collapse the side navigation panel
-   */
-  async collapseNavigation(): Promise<void> {
-    try {
-      await this.page.click("//a[@class='collapse-arrow collapse-icon']/i[@class='fa fa-angle-double-right']", { timeout: 2000 });
-      console.log('✓ Navigation collapsed');
-    } catch (e) {
-      console.log('Navigation already collapsed or not found');
-    }
-  }
-
-  /**
-   * Navigate to a specific document by name
-   * @param documentName - Name of the document to open
-   */
-  async openDocument(documentName: string): Promise<void> {
-    await this.collapseNavigation();
-    await this.page.waitForTimeout(1000);
-    await this.page.click(`//a[text()='${documentName}']`);
-    await this.page.waitForTimeout(2000);
-    console.log(`✓ Opened document: ${documentName}`);
-  }
-
-  /**
-   * Navigate to a document using JavaScript (for complex selectors)
-   * @param documentName - Name of the document to open
-   */
-  async openDocumentWithJS(documentName: string): Promise<void> {
-    await this.collapseNavigation();
-    await this.page.waitForTimeout(1000);
-    
-    const found = await this.page.evaluate((docName) => {
-      const docLink = Array.from(document.querySelectorAll('a')).find(
-        el => el.textContent?.trim() === docName
-      );
-      if (docLink) {
-        (docLink as HTMLElement).click();
-        return true;
-      }
-      return false;
-    }, documentName);
-
-    if (!found) {
-      throw new Error(`Document "${documentName}" not found`);
-    }
-
-    await this.page.waitForTimeout(2000);
-    console.log(`✓ Opened document: ${documentName} (via JS)`);
-  }
-
-  /**
-   * Navigate back to patient dashboard
-   */
-  async navigateToPatientDashboard(): Promise<void> {
-    await expect(this.page.locator('//h3[text()="Patient Dashboard"]')).toBeVisible();
   }
 
 }

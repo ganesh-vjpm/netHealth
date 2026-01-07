@@ -65,7 +65,7 @@ export class DocumentViewerPage {
 
   private primaryTherapistLocator(therapistName: string): Locator {
     if (this.isOldUI) {
-      return this.page.locator(`//span[text()='Primary Therapist:']/../..//span[text()='${therapistName}']`);
+      return this.page.locator(`//span[text()='Primary Therapist:']/../..//span[text()='${therapistName}']| //span[contains(text(),'Physician')]/../..//span[text()='${therapistName}']`);
     }
     return this.page.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${therapistName}')]`);
   }
@@ -150,14 +150,6 @@ export class DocumentViewerPage {
       await this.page.waitForTimeout(2000);
     }
     console.log('✓ Opened older version');
-  }
-
-  /**
-   * Verify document title in viewer
-   */
-  async verifyDocumentTitle(): Promise<void> {
-    const titleLocator = this.isOldUI ? this.oldUIDocumentTitle : this.newUIDocumentTitle;
-    await expect(titleLocator).toBeVisible();
   }
 
   /**

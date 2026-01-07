@@ -119,16 +119,6 @@ export class DocumentBasePage extends BasePage {
 
   }
 
-
-
-  /**
-   * Wait for document to finish loading
-   */
-  async waitForDocumentToLoad(): Promise<void> {
-    await this.page.waitForTimeout(2000);
-    await expect(this.documentHeader).toBeVisible({ timeout: 10000 });
-  }
-
   /**
    * Save the current document
    */
@@ -157,17 +147,4 @@ export class DocumentBasePage extends BasePage {
     return popup;
   }
 
-  /**
-   * Verify document is saved (check mark visible)
-   */
-  async verifySaved(): Promise<void> {
-    await expect(this.saveCheckmark).toBeVisible({ timeout: 10000 });
-  }
-
-  /**
-   * Check if document is currently open
-   */
-  async isDocumentOpen(): Promise<boolean> {
-    return await this.isVisible(this.documentHeader);
-  }
 }

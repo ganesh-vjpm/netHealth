@@ -74,4 +74,15 @@ export class BasePage {
     }
     await this.page.waitForLoadState('networkidle');
   }
+
+async enterDateField(locator: Locator, text: string) {
+
+    await locator.waitFor({ state: 'visible' });
+    await locator.click();
+    await locator.press('Control+A');
+    await locator.press('Backspace');
+    await locator.type(text, { delay: 30 });
+    await locator.blur();
+}
+
 }
