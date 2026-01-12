@@ -85,4 +85,29 @@ async enterDateField(locator: Locator, text: string) {
     await locator.blur();
 }
 
+async findAndSelectDropdownValue(value : string) {
+  const lastElement = "//div[contains(@class,'menuable__content__active')]/div/div/div/div";
+  const xpathValue = `//div[contains(@class,'fixed menuable__content__active')]/div/div/div/div[contains(text(),'${value}')]/../..`;
+  while (true) {
+    const lenCount = await this.page.locator(`xpath=${lastElement}`).count();
+    const elementCount = await this.page.locator(`xpath=${xpathValue}`).count();
+    if (elementCount === 1) {
+      await this.page.locator(`xpath=${xpathValue}`).scrollIntoViewIfNeeded();
+      break;
+    } else {
+      await this.page.locator(`xpath=(${lastElement})[${lenCount}]`).scrollIntoViewIfNeeded();
+      await this.page.waitForTimeout(300);
+      const lenAfter = await this.page.locator(`xpath=${lastElement}`).count();
+      if (lenCount === lenAfter) {
+        if (elementCount !== 1) {
+          console.info(`Dropdown element not found with value: ${value}`);
+          return false;
+        }
+        break;
+      }  
+    }
+  }
+  await this.page.locator(`xpath=${xpathValue}`).click();
+  console.info(`Dropdown option clicked with value: ${value}`);
+}
 }
