@@ -25,7 +25,7 @@ test('FearAvoidanceDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Fear Avoidance Assessment';
+    const docName = 'Fear Avoidance Beliefs Questionnaire (FABQ)';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);

@@ -11,10 +11,10 @@ export class BarriersToGoalsDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Barriers to Goals Assessment Details"]');
+        return this.page.locator('//h4[text()="Barriers to Independence & Goals Details"]');
     }
     get notes(): Locator {
-        return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='barriersToGoalsNotes']`);
+        return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='BarriersToIndependence&GoalsNotes']`);
     }
     get openOlderVersionLink(): Locator {
         return this.page.locator('//h3[text()="Older Versions"]/..//div/a');

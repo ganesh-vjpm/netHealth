@@ -25,7 +25,7 @@ test('BarriersToGoalsDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Barriers to Goals Assessment';
+    const docName = 'Barriers to Independence & Goals';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -44,7 +44,7 @@ test('BarriersToGoalsDocument Testing', async ({ page }) => {
     const barriersToGoalsDocViewer = new BarriersToGoalsDocViewer(page1);
     await barriersToGoalsDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
     await page1.close();
-    await barriersToGoalsDocument.notesTextarea.fill('barriersToGoalsNotes');
+    await barriersToGoalsDocument.notesTextarea.fill('BarriersToIndependence&GoalsNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(5000);
     await documentBase.navDocViewerPage(docName);

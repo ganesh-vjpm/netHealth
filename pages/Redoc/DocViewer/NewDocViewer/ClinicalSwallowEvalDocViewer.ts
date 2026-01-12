@@ -11,7 +11,7 @@ export class ClinicalSwallowEvalDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Clinical Swallow Eval Assessment Details"]');
+        return this.page.locator('//h4[text()="Clinical Swallowing Evaluation Details"]');
     }
     get notes(): Locator {
         return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='clinicalSwallowEvalNotes']`);

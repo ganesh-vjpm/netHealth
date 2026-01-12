@@ -25,7 +25,7 @@ test('FootAnkleDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Foot Ankle Assessment';
+    const docName = 'Foot/Ankle';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);

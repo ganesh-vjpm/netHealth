@@ -11,7 +11,7 @@ export class FearAvoidanceDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Fear Avoidance Assessment Details"]');
+        return this.page.locator('//h4[text()="Fear Avoidance Beliefs Questionnaire (FABQ) Details"]');
     }
     get notes(): Locator {
         return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='fearAvoidanceNotes']`);

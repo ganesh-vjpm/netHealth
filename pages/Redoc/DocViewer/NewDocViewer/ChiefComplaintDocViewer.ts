@@ -11,7 +11,7 @@ export class ChiefComplaintDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Chief Complaint Assessment Details"]');
+        return this.page.locator('//h4[text()="Chief Complaint Details"]');
     }
     get notes(): Locator {
         return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='chiefComplaintNotes']`);

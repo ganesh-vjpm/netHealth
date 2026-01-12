@@ -25,7 +25,7 @@ test('FluencyEvaluationDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Fluency Evaluation Assessment';
+    const docName = 'Fluency Evaluation';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);

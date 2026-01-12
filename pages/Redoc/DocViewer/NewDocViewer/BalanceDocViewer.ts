@@ -11,10 +11,10 @@ export class BalanceDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Balance Assessment Details"]');
+        return this.page.locator('//h4[text()="Balance Details"]');
     }
     get notes(): Locator {
-        return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='balanceNotes']`);
+        return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='BalanceNotes']`);
     }
     get openOlderVersionLink(): Locator {
         return this.page.locator('//h3[text()="Older Versions"]/..//div/a');

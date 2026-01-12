@@ -1,45 +1,44 @@
 import { Page, Locator, expect } from '@playwright/test';
 
 export class CustomForm9DocViewer {
+    protected page: Page;
 
-    constructor(private page: Page) { }
-
-    get currentVersionActive(): Locator {
-        return this.page.locator('//h3[text()="Current Version"]');
+    constructor(page: Page) {
+        this.page = page;
     }
-    get olderVersionsHeading(): Locator {
-        return this.page.locator('//h3[text()="Older Versions"]');
-    }
-    get versionLink(): Locator {
-        return this.page.locator('//h3[text()="Older Versions"]/..//div/a');
+    get pageTitle(): Locator {
+        return this.page.locator('#ctl02_headerDocumentName').filter({ hasText: 'Custom Form 9' });
     }
     patientName(patientFullName: string): Locator {
-        return this.page.locator(
-            `//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`);
+        return this.page.locator(`//span[text()='Patient Name:']/../../td/span[contains(text(),'${patientFullName}')]`);
     }
-    primaryTherapist(primaryTherapist: string): Locator {
-        return this.page.locator(
-            `//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`);
+    primaryTherapist(therapistName: string): Locator {
+        return this.page.locator(`//span[text()='Primary Therapist:']/../../td/span[contains(text(),'${therapistName}')]`);
     }
     get notes(): Locator {
-        return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='CustomForm9Notes']`);
+        return this.page.locator(`//h2[text()='Notes']/..//div/span[text()='CustomForm9Notes']`);
+    }
+    get versionDropdown(): Locator {
+        return this.page.locator('#ddlChangeTrail');
+    }
+    get notCurrentRecord(): Locator {
+        return this.page.locator('#divOldVersionWarning span', { hasText: 'Not a Current Record' });
     }
 
-    async customForm9Version1Detail(patientFullName: string, primaryTherapist: string) {
-        await expect(this.patientName(patientFullName)).toBeVisible();
-        await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
+    async customForm9Version1Detail(patientFullName: string, therapistName: string) {
+        await expect(this.pageTitle.last()).toBeVisible();
+        await expect(this.patientName(patientFullName).last()).toBeVisible();
+        await expect(this.primaryTherapist(therapistName).last()).toBeVisible();
         await expect(this.notes).not.toBeVisible();
     }
-
-    async customForm9Version2Detail(patientFullName: string, primaryTherapist: string) {
-        await expect(this.currentVersionActive).toBeVisible();
-        await expect(this.olderVersionsHeading).toBeVisible();
+    async customForm9Version2Detail(patientFullName: string, therapistName: string) {
+        await expect(this.pageTitle).toBeVisible();
         await expect(this.patientName(patientFullName)).toBeVisible();
-        await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
+        await expect(this.primaryTherapist(therapistName)).toBeVisible();
         await expect(this.notes).toBeVisible();
     }
-
     async navigateToVersion1() {
-        await this.versionLink.click();
+        await this.versionDropdown.selectOption({ index: 1 });
+        await expect(this.notCurrentRecord).toBeVisible();
     }
 }

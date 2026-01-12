@@ -5,6 +5,7 @@ export class CustomForm9 {
     constructor(private page: Page) { }
 
     customForm9Notes(): Locator {
-        return this.page.locator(`//*[text()='Notes']/..//textarea`);
+        const iframe = this.page.frameLocator('iframe').first();
+        return iframe.locator("//*[text()='Notes']/..//textarea");
     }
 }

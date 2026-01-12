@@ -11,7 +11,7 @@ export class FunctionalActivitiesDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Functional Activities Assessment Details"]');
+        return this.page.locator('//h4[text()="Functional Activities Details"]');
     }
     get notes(): Locator {
         return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='functionalActivitiesNotes']`);

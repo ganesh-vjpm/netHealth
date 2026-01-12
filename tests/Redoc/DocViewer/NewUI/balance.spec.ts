@@ -25,7 +25,7 @@ test('BalanceDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Balance Assessment';
+    const docName = 'Balance';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -44,7 +44,7 @@ test('BalanceDocument Testing', async ({ page }) => {
     const balanceDocViewer = new BalanceDocViewer(page1);
     await balanceDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
     await page1.close();
-    await balanceDocument.notesTextarea.fill('balanceNotes');
+    await balanceDocument.notesTextarea.fill('BalanceNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(5000);
     await documentBase.navDocViewerPage(docName);

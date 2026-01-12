@@ -25,7 +25,7 @@ test('ClinicalSwallowEvalDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Clinical Swallow Eval Assessment';
+    const docName = 'Clinical Swallowing Evaluation';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
