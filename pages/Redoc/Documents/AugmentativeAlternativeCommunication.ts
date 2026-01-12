@@ -12,7 +12,7 @@ export class AugmentativeAlternativeCommunication {
     primaryTherapist(therapistName: string): Locator {
         return this.page.locator(`//span[text()='Primary Therapist:']/../../td/span[contains(text(),'${therapistName}')]`);
     }
-    augmentativeAlternativeCommunicationNotes(): Locator {
-        return this.page.locator('#doc-editor-notes');
+    get argmentativenotesTextarea(): Locator {
+        return this.page.locator('#txtNotes');
     }
 }

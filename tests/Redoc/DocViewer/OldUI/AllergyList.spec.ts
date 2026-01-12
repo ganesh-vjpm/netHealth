@@ -48,7 +48,7 @@ test('Document Testing', async ({ page }) => {
   await allergyListDocViewer.allergyListVersion1Detail(patientFullName, primaryTherapist);
   await page1.close();
 
-  await allergyListDocument.allergyListNotes().fill('Automation Test Notes for Allergy List Document');
+  await allergyListDocument.allergyListNotes().fill('AllergyListNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(3000);
   await documentBase.navDocViewerPage(docName);

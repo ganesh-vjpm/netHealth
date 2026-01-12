@@ -46,7 +46,7 @@ test('Document Testing', async ({ page }) => {
     await coordinationDocViewer.coordinationVersion1Detail(patientFullName, primaryTherapist);
     await page1.close();
 
-    await coordinationDocument.coordinationNotes().fill('Automation Test Notes for Coordination Document');
+    await coordinationDocument.coordinationNotes().fill('CoordinationNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(3000);
     await documentBase.navDocViewerPage(docName);

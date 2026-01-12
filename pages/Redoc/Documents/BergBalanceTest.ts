@@ -13,6 +13,6 @@ export class BergBalanceTest {
         return this.page.locator(`//span[text()='Primary Therapist:']/../../td/span[contains(text(),'${therapistName}')]`);
     }
     bergBalanceTestNotes(): Locator {
-        return this.page.locator('#doc-editor-notes');
+        return this.page.locator("//span[text()='Notes']/..//textarea");
     }
 }

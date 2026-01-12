@@ -25,7 +25,7 @@ test('AdultLanguageEvaluationDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Adult Language Evaluation Assessment';
+    const docName = 'Adult Language Evaluation';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -39,19 +39,23 @@ test('AdultLanguageEvaluationDocument Testing', async ({ page }) => {
     await page.waitForTimeout(3000);
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(2000);
-    await documentBase.navDocViewerPage(docName);
 
-    const [page1] = await Promise.all([page.context().waitForEvent('page')]);
+    const [page1] = await Promise.all([
+        page.context().waitForEvent('page'),
+        documentBase.navDocViewerPage(docName)
+    ]);
     const adultLanguageEvaluationDocViewer = new AdultLanguageEvaluationDocViewer(page1);
     await adultLanguageEvaluationDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
     await page1.close();
+    await adultLanguageEvaluationDocument.notesTextarea.fill('adultLanguageEvaluationNotes');
 
-    await adultLanguageEvaluationDocument.adultLanguageEvaluationNotes().fill('testing');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(5000);
-    await documentBase.navDocViewerPage(docName);
 
-    const [page2] = await Promise.all([page.context().waitForEvent('page')]);
+    const [page2] = await Promise.all([
+        page.context().waitForEvent('page'),
+        documentBase.navDocViewerPage(docName)
+    ]);
     const adultLanguageEvaluationDocViewer1 = new AdultLanguageEvaluationDocViewer(page2);
     await adultLanguageEvaluationDocViewer1.verifyCurrentVersion(patientFullName, primaryTherapist);
     await adultLanguageEvaluationDocViewer1.openOlderVersion();
@@ -62,3 +66,4 @@ test('AdultLanguageEvaluationDocument Testing', async ({ page }) => {
     await search.patientdashboardnavigation(patientLName, patientFName);
     await patientDelete.deletePatient();
 });
+ 

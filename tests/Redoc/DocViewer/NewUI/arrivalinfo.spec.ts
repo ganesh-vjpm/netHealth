@@ -25,7 +25,7 @@ test('ArrivalInfoDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Arrival Info Assessment';
+    const docName = 'Arrival Information';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('ArrivalInfoDocument Testing', async ({ page }) => {
     await arrivalInfoDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
     await page1.close();
 
-    await arrivalInfoDocument.arrivalInfoNotes().fill('testing');
+    await arrivalInfoDocument.notesTextarea.fill('arrivalInfoNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(5000);
     await documentBase.navDocViewerPage(docName);

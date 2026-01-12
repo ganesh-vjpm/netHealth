@@ -9,7 +9,7 @@ export class DocumentBase extends BasePage {
     return this.page.locator('h4').filter({ hasText: 'Document Workflow' });
   }
   getDocumentByName(documentName: string) {
-    return this.page.getByText(documentName);
+    return this.page.locator(`//div[@class='vwf-center-doc-name']/a[text()='${documentName}']`);
   }
   getSearchIcon(documentName: string) {
     return this.page.locator(`//a[text()='${documentName}']/../..//i[@class='vertdoc-menu-icon fa fa-search']`);

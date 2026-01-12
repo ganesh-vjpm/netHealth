@@ -12,7 +12,7 @@ export class ArrivalInfo {
     primaryTherapist(therapistName: string): Locator {
         return this.page.locator(`//span[text()='Primary Therapist:']/../../td/span[contains(text(),'${therapistName}')]`);
     }
-    arrivalInfoNotes(): Locator {
-        return this.page.locator('#doc-editor-notes');
+    get notesTextarea(): Locator {
+        return this.page.locator('#txtNotes');
     }
 }

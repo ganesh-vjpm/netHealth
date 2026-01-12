@@ -46,7 +46,7 @@ test('Document Testing', async ({ page }) => {
     await assessmentDocViewer.assessmentVersion1Detail(patientFullName, primaryTherapist);
     await page1.close();
 
-    await assessmentDocument.assessmentNotes().fill('Automation Test Notes for Assessment Document');
+    await assessmentDocument.assessmentNotes().fill('AssessmentNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(3000);
     await documentBase.navDocViewerPage(docName);

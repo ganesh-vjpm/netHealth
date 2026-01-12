@@ -16,7 +16,7 @@ export class AllergyListDocViewer {
         return this.page.locator(`//span[text()='Primary Therapist:']/../../td/span[contains(text(),'${therapistName}')]`);
     }
     get notes(): Locator {
-        return this.page.locator('#ctl03_divNotes').filter({ hasText: 'Notes' });
+        return this.page.locator(`//h2[text()='Notes']/..//div[@class='cgBodyNoBG']/span[text()='AllergyListNotes']`);
     }
     get versionDropdown(): Locator {
         return this.page.locator('#ddlChangeTrail');

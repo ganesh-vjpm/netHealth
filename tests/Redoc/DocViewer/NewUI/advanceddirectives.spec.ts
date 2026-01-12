@@ -25,7 +25,7 @@ test('AdvancedDirectivesDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Advanced Directives Assessment';
+    const docName = 'Advanced Directives';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -45,8 +45,8 @@ test('AdvancedDirectivesDocument Testing', async ({ page }) => {
     const advancedDirectivesDocViewer = new AdvancedDirectivesDocViewer(page1);
     await advancedDirectivesDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
     await page1.close();
-
-    await advancedDirectivesDocument.advancedDirectivesNotes().fill('testing');
+    await advancedDirectivesDocument.advancedDirectivesIcon.click();
+    await advancedDirectivesDocument.advancedDirectivesTextarea.fill('AdvancedDirectivesNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(5000);
     await documentBase.navDocViewerPage(docName);

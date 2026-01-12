@@ -11,30 +11,25 @@ export class AdvancedDirectivesDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Advanced Directives Assessment Details"]');
+        return this.page.locator('//h4[text()="Advanced Directives Details"]');
     }
-
     get notesHeading(): Locator {
         return this.page.getByRole('heading', { name: 'Notes' });
     }
     get notes(): Locator {
         return this.page.getByText('testing');
     }
-
     get openOlderVersionLink(): Locator {
         return this.page.locator('//h3[text()="Older Versions"]/..//div/a');
     }
-
     patientName(patientFullName: string): Locator {
-        return this.page.locator(
-            `//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`
-        );
+        return this.page.locator(`//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`);
     }
-
     primaryTherapist(primaryTherapist: string): Locator {
-        return this.page.locator(
-            `//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`
-        );
+        return this.page.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`);
+    }
+    get advancedDirectivesNotes(): Locator {
+    return this.page.locator("//*[text()='Advanced Directives and Instructions']/..//div/span[contains(text(),'AdvancedDirectivesNotes')]");
     }
     async verifyCurrentVersion(patientFullName: string, primaryTherapist: string) {
         await expect(this.currentVersionActive).toBeVisible();
@@ -42,7 +37,7 @@ export class AdvancedDirectivesDocViewer {
         await expect(this.assessmentDetailsTitle).toBeVisible();
         await expect(this.patientName(patientFullName)).toBeVisible();
         await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
-        await expect(this.notesHeading).toBeVisible();
+        await expect(this.advancedDirectivesNotes).toBeVisible();
     }
 
     async openOlderVersion() {
@@ -53,6 +48,6 @@ export class AdvancedDirectivesDocViewer {
         await expect(this.assessmentDetailsTitle).toBeVisible();
         await expect(this.patientName(patientFullName)).toBeVisible();
         await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
-        await expect(this.notesHeading).not.toBeVisible();
+        await expect(this.advancedDirectivesNotes).not.toBeVisible();
     }
 }

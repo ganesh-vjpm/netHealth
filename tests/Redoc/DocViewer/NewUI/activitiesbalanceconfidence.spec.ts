@@ -25,7 +25,7 @@ test('ActivitiesBalanceConfidenceDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Activities Balance Confidence Assessment';
+    const docName = 'Activities-specific Balance Confidence Scale';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -45,19 +45,16 @@ test('ActivitiesBalanceConfidenceDocument Testing', async ({ page }) => {
     const activitiesBalanceConfidenceDocViewer = new ActivitiesBalanceConfidenceDocViewer(page1);
     await activitiesBalanceConfidenceDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
     await page1.close();
-
-    await activitiesBalanceConfidenceDocument.activitiesBalanceConfidenceNotes().fill('testing');
+    await activitiesBalanceConfidenceDocument.notesTextarea.fill('activitiesBalanceConfidenceNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(5000);
     await documentBase.navDocViewerPage(docName);
-
     const [page2] = await Promise.all([page.context().waitForEvent('page')]);
     const activitiesBalanceConfidenceDocViewer1 = new ActivitiesBalanceConfidenceDocViewer(page2);
     await activitiesBalanceConfidenceDocViewer1.verifyCurrentVersion(patientFullName, primaryTherapist);
     await activitiesBalanceConfidenceDocViewer1.openOlderVersion();
     await activitiesBalanceConfidenceDocViewer1.verifyOlderVersion(patientFullName, primaryTherapist);
     await page2.close();
-
     await calendarHome.navSearch();
     await search.patientdashboardnavigation(patientLName, patientFName);
     await patientDelete.deletePatient();

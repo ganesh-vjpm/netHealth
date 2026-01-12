@@ -46,7 +46,7 @@ test('Document Testing', async ({ page }) => {
     await customForm2DocViewer.customForm2Version1Detail(patientFullName, primaryTherapist);
     await page1.close();
 
-    await customForm2Document.customForm2Notes().fill('Automation Test Notes for Custom Form 2 Document');
+    await customForm2Document.customForm2Notes().fill('CustomForm2Notes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(3000);
     await documentBase.navDocViewerPage(docName);

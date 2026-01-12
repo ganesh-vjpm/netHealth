@@ -27,7 +27,7 @@ test('Document Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Berg Balance Test';
+    const docName = 'Berg Balance Scale';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -45,8 +45,8 @@ test('Document Testing', async ({ page }) => {
     const bergBalanceTestDocViewer = new BergBalanceTestDocViewer(page1);
     await bergBalanceTestDocViewer.bergBalanceTestVersion1Detail(patientFullName, primaryTherapist);
     await page1.close();
-
-    await bergBalanceTestDocument.bergBalanceTestNotes().fill('Automation Test Notes for Berg Balance Test Document');
+    await page.waitForTimeout(2000);
+    await bergBalanceTestDocument.bergBalanceTestNotes().fill('BergBalanceTestNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(3000);
     await documentBase.navDocViewerPage(docName);

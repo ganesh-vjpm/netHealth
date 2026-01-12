@@ -13,6 +13,6 @@ export class Assessment {
         return this.page.locator(`//span[text()='Primary Therapist:']/../../td/span[contains(text(),'${therapistName}')]`);
     }
     assessmentNotes(): Locator {
-        return this.page.locator('#doc-editor-notes');
+        return this.page.locator("//*[text()='Notes']/..//textarea");
     }
 }

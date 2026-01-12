@@ -4,7 +4,7 @@ export class ActivitiesBalanceConfidence {
     constructor(private page: Page) {
     }
     get pageTitle(): Locator {
-        return this.page.locator('#ctl02_headerDocumentName').filter({ hasText: 'Activities Balance Confidence' });
+        return this.page.locator('#ctl02_headerDocumentName').filter({ hasText: 'Activities-specific Balance Confidence Scale' });
     }
     patientName(patientFullName: string): Locator {
         return this.page.locator(`//span[text()='Patient Name:']/../../td/span[contains(text(),'${patientFullName}')]`);
@@ -12,7 +12,7 @@ export class ActivitiesBalanceConfidence {
     primaryTherapist(therapistName: string): Locator {
         return this.page.locator(`//span[text()='Primary Therapist:']/../../td/span[contains(text(),'${therapistName}')]`);
     }
-    activitiesBalanceConfidenceNotes(): Locator {
-        return this.page.locator('#doc-editor-notes');
+    get notesTextarea(): Locator {
+        return this.page.locator('#txtNotes');
     }
 }

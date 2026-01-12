@@ -11,14 +11,11 @@ export class AdultLanguageEvaluationDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Adult Language Evaluation Assessment Details"]');
+        return this.page.locator('//h4[text()="Adult Language Evaluation Details"]');
     }
 
-    get notesHeading(): Locator {
-        return this.page.getByRole('heading', { name: 'Notes' });
-    }
     get notes(): Locator {
-        return this.page.getByText('testing');
+        return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='adultLanguageEvaluationNotes']`);
     }
 
     get openOlderVersionLink(): Locator {
@@ -33,8 +30,7 @@ export class AdultLanguageEvaluationDocViewer {
 
     primaryTherapist(primaryTherapist: string): Locator {
         return this.page.locator(
-            `//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`
-        );
+            `//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`);
     }
     async verifyCurrentVersion(patientFullName: string, primaryTherapist: string) {
         await expect(this.currentVersionActive).toBeVisible();
@@ -42,7 +38,7 @@ export class AdultLanguageEvaluationDocViewer {
         await expect(this.assessmentDetailsTitle).toBeVisible();
         await expect(this.patientName(patientFullName)).toBeVisible();
         await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
-        await expect(this.notesHeading).toBeVisible();
+        await expect(this.notes).toBeVisible();
     }
 
     async openOlderVersion() {
@@ -53,6 +49,7 @@ export class AdultLanguageEvaluationDocViewer {
         await expect(this.assessmentDetailsTitle).toBeVisible();
         await expect(this.patientName(patientFullName)).toBeVisible();
         await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
-        await expect(this.notesHeading).not.toBeVisible();
+        await expect(this.notes).not.toBeVisible();
     }
 }
+ 

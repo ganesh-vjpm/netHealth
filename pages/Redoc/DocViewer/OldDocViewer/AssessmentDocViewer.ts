@@ -16,7 +16,7 @@ export class AssessmentDocViewer {
         return this.page.locator(`//span[text()='Primary Therapist:']/../../td/span[contains(text(),'${therapistName}')]`);
     }
     get notes(): Locator {
-        return this.page.locator('#ctl03_divNotes').filter({ hasText: 'Notes' });
+        return this.page.locator(`//h2[text()='Notes']/..//div/span[text()='AssessmentNotes']`);
     }
     get versionDropdown(): Locator {
         return this.page.locator('#ddlChangeTrail');

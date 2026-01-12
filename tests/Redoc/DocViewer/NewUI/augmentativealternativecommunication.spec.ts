@@ -25,7 +25,7 @@ test('AugmentativeAlternativeCommunicationDocument Testing', async ({ page }) =>
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Augmentative Alternative Communication Assessment';
+    const docName = 'Augmentative and Alternative Communication';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('AugmentativeAlternativeCommunicationDocument Testing', async ({ page }) =>
     await augmentativeAlternativeCommunicationDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
     await page1.close();
 
-    await augmentativeAlternativeCommunicationDocument.augmentativeAlternativeCommunicationNotes().fill('testing');
+    await augmentativeAlternativeCommunicationDocument.argmentativenotesTextarea.fill('augmentativeAlternativeCommunicationNotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(5000);
     await documentBase.navDocViewerPage(docName);
