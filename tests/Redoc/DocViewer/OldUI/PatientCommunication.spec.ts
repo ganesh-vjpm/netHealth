@@ -29,7 +29,7 @@ test('PatientCommunicationDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Patient Communication';
+    const docName = 'Patient Communication Log';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -40,6 +40,7 @@ test('PatientCommunicationDocument Testing', async ({ page }) => {
     await patientDashboard.navStartVisit();
     await startVisit.startVisit(patientFullName, primaryTherapist);
     await documentBase.navDocumentWorkflowPage(docName);
+    await patientCommunicationDocument.communicationType.selectOption('Incoming Call');
     await documentBase.saveDocument(docName);
     await documentBase.navDocViewerPage(docName);
 

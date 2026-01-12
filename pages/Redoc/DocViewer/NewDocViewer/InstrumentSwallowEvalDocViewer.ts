@@ -11,7 +11,7 @@ export class InstrumentSwallowEvalDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]');
     }
     get assessmentDetailsTitle(): Locator {
-        return this.page.locator('//h4[text()="Instrument Swallow Eval Assessment Details"]');
+        return this.page.locator('//h4[text()="Instrumental Swallowing Evaluation Details"]');
     }
     get notes(): Locator {
         return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='instrumentSwallowEvalNotes']`);
@@ -20,12 +20,10 @@ export class InstrumentSwallowEvalDocViewer {
         return this.page.locator('//h3[text()="Older Versions"]/..//div/a');
     }
     patientName(patientFullName: string): Locator {
-        return this.page.locator(
-            `//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`);
+        return this.page.locator(`//strong[text()='Patient Name']/../span[contains(text(),'${patientFullName}')]`);
     }
     primaryTherapist(primaryTherapist: string): Locator {
-        return this.page.locator(
-            `//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`);
+        return this.page.locator(`//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`);
     }
     async verifyCurrentVersion(patientFullName: string, primaryTherapist: string) {
         await expect(this.currentVersionActive).toBeVisible();
@@ -42,6 +40,7 @@ export class InstrumentSwallowEvalDocViewer {
         await expect(this.assessmentDetailsTitle).toBeVisible();
         await expect(this.patientName(patientFullName)).toBeVisible();
         await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
+        await this.page.waitForTimeout(2000);
         await expect(this.notes).not.toBeVisible();
     }
 }

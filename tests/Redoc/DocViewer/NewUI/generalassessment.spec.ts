@@ -25,7 +25,7 @@ test('GeneralAssessmentDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'General Assessment Assessment';
+    const docName = 'General Assessment';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);

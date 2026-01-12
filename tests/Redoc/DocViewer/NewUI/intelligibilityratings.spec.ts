@@ -25,7 +25,7 @@ test('IntelligibilityRatingsDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Intelligibility Ratings Assessment';
+    const docName = 'Intelligibility Ratings';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);

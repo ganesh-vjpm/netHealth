@@ -25,7 +25,7 @@ test('InfantPediatricFeedingDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Infant Pediatric Feeding Assessment';
+    const docName = 'Infant/Pediatric Feeding';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);

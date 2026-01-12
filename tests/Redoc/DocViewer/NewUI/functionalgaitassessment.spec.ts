@@ -25,7 +25,7 @@ test('FunctionalGaitAssessmentDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Functional Gait Assessment Assessment';
+    const docName = 'Functional Gait Assessment';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
@@ -44,7 +44,7 @@ test('FunctionalGaitAssessmentDocument Testing', async ({ page }) => {
     const functionalGaitAssessmentDocViewer = new FunctionalGaitAssessmentDocViewer(page1);
     await functionalGaitAssessmentDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
     await page1.close();
-    await functionalGaitAssessmentDocument.notesTextarea.fill('functionalGaitAssessmentNotes');
+    await functionalGaitAssessmentDocument.notesTextarea.fill('Functional Gait Assessment Commentsnotes');
     await documentBase.saveDocument(docName);
     await page.waitForTimeout(5000);
     await documentBase.navDocViewerPage(docName);

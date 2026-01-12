@@ -15,7 +15,6 @@ export class HarrisHip {
             `//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`);
     }
     get notesTextarea(): Locator {
-        const iframe = this.page.frameLocator('iframe').first();
-        return iframe.locator(`//*[text()='Notes']/..//textarea`);
+        return this.page.locator(`//*[text()='Notes']/..//textarea`);
     }
 }

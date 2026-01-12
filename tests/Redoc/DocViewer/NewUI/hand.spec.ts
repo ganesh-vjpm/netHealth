@@ -25,7 +25,7 @@ test('HandDocument Testing', async ({ page }) => {
     const patientLName = RandomUtils.generateLastName();
     const patientFullName = `${patientLName}, ${patientFName}`;
     const primaryTherapist = '1Provider, 1Test';
-    const docName = 'Hand Assessment';
+    const docName = 'Hand';
 
     await page.goto(devConfig.redoc.baseURL)
     await page.waitForTimeout(3000);
