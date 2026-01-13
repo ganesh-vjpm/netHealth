@@ -11,10 +11,10 @@ export class QuickDashOutcomeMeasureDocViewer {
     return this.page.locator('//h3[text()="Older Versions"]');
   }
   get assessmentDetailsTitle(): Locator {
-    return this.page.locator('//h4[text()="Quick Dash Outcome Measure Details"]');
+    return this.page.locator('//h4[text()="QuickDASH Outcome Measure Details"]');
   }
   get notes(): Locator {
-    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='quickDashOutcomeMeasureNotes']`);
+    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='quickDashOutcomeMeasureDocumentNotes']`);
   }
   get openOlderVersionLink(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]/..//div/a');

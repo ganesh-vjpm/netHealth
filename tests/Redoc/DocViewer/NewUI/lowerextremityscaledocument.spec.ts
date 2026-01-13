@@ -8,7 +8,7 @@ import { PatientDashboard } from '../../../../pages/Redoc/PatientDashboard';
 import { StartVisit } from '../../../../pages/Redoc/StartVisit';
 import { DocumentBase } from '../../../../pages/Redoc/DocumentBase';
 import { LowerExtremityScaleDocViewer } from '../../../../pages/Redoc/DocViewer/NewDocViewer/LowerExtremityScaleDocViewer';
-import { LowerExtremityScaleDocument } from '../../../../pages/Redoc/Documents/LowerExtremityScaleDocument';
+import { LowerExtremityFunctionalScale } from '../../../../pages/Redoc/Documents/LowerExtremityScaleDocument';
 import { PatientDelete } from '../../../../pages/Redoc/PatientDelete';
  
 test('LowerExtremityScaleDocument Testing', async ({ page }) => {
@@ -19,7 +19,7 @@ test('LowerExtremityScaleDocument Testing', async ({ page }) => {
   const patientDashboard = new PatientDashboard(page);
   const startVisit = new StartVisit(page);
   const documentBase = new DocumentBase(page);
-  const lowerExtremityScaleDocument = new LowerExtremityScaleDocument(page);
+  const lowerExtremityScaleDocument = new LowerExtremityFunctionalScale(page);
   const patientDelete = new PatientDelete(page);
  
   // Test data generation
@@ -27,7 +27,7 @@ test('LowerExtremityScaleDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Lower Extremity Scale Document';
+  const docName = 'Lower Extremity Functional Scale';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('LowerExtremityScaleDocument Testing', async ({ page }) => {
   const lowerExtremityScaleDocViewer = new LowerExtremityScaleDocViewer(page1);
   await lowerExtremityScaleDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await lowerExtremityScaleDocument.notesTextarea.fill('lowerExtremityScaleDocumentNotes');
+  await lowerExtremityScaleDocument.notesTextarea.fill('lowerExtremityScaleNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

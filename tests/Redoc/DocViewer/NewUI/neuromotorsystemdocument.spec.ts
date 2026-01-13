@@ -7,11 +7,11 @@ import { Search } from '../../../../pages/Redoc/Search';
 import { PatientDashboard } from '../../../../pages/Redoc/PatientDashboard';
 import { StartVisit } from '../../../../pages/Redoc/StartVisit';
 import { DocumentBase } from '../../../../pages/Redoc/DocumentBase';
-import { LymphedemaTreatmentDocViewer } from '../../../../pages/Redoc/DocViewer/NewDocViewer/LymphedemaTreatmentDocViewer';
-import { LymphedemaTreatmentDocument } from '../../../../pages/Redoc/Documents/LymphedemaTreatmentDocument';
+import { NeuromotorSystemDocViewer } from '../../../../pages/Redoc/DocViewer/NewDocViewer/NeuromotorSystemDocViewer';
+import { NeuromotorSystemDocument } from '../../../../pages/Redoc/Documents/NeuromotorSystemDocument';
 import { PatientDelete } from '../../../../pages/Redoc/PatientDelete';
  
-test('LymphedemaTreatmentDocument Testing', async ({ page }) => {
+test('NeuromotorSystemDocument Testing', async ({ page }) => {
   // Initialize Page Objects
   const calendarHome = new CalendarHome(page);
   const addPatient = new AddPatient(page);
@@ -19,7 +19,7 @@ test('LymphedemaTreatmentDocument Testing', async ({ page }) => {
   const patientDashboard = new PatientDashboard(page);
   const startVisit = new StartVisit(page);
   const documentBase = new DocumentBase(page);
-  const lymphedemaTreatmentDocument = new LymphedemaTreatmentDocument(page);
+  const neuromotorSystemDocument = new NeuromotorSystemDocument(page);
   const patientDelete = new PatientDelete(page);
  
   // Test data generation
@@ -27,7 +27,7 @@ test('LymphedemaTreatmentDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Lymphedema Treatment Document';
+  const docName = 'Neuromotor System Document';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -43,18 +43,18 @@ test('LymphedemaTreatmentDocument Testing', async ({ page }) => {
   await page.waitForTimeout(2000);
   await documentBase.navDocViewerPage(docName);
   const [page1] = await Promise.all([page.context().waitForEvent('page')]);
-  const lymphedemaTreatmentDocViewer = new LymphedemaTreatmentDocViewer(page1);
-  await lymphedemaTreatmentDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
+  const neuromotorSystemDocViewer = new NeuromotorSystemDocViewer(page1);
+  await neuromotorSystemDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await lymphedemaTreatmentDocument.notesTextarea.fill('lymphedemaTreatmentDocumentNotes');
+  await neuromotorSystemDocument.notesTextarea.fill('neuromotorSystemDocumentNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);
   const [page2] = await Promise.all([page.context().waitForEvent('page')]);
-  const lymphedemaTreatmentDocViewer1 = new LymphedemaTreatmentDocViewer(page2);
-  await lymphedemaTreatmentDocViewer1.verifyCurrentVersion(patientFullName, primaryTherapist);
-  await lymphedemaTreatmentDocViewer1.openOlderVersion();
-  await lymphedemaTreatmentDocViewer1.verifyOlderVersion(patientFullName, primaryTherapist);
+  const neuromotorSystemDocViewer1 = new NeuromotorSystemDocViewer(page2);
+  await neuromotorSystemDocViewer1.verifyCurrentVersion(patientFullName, primaryTherapist);
+  await neuromotorSystemDocViewer1.openOlderVersion();
+  await neuromotorSystemDocViewer1.verifyOlderVersion(patientFullName, primaryTherapist);
   await page2.close();
   await calendarHome.navSearch();
   await search.patientdashboardnavigation(patientLName, patientFName);

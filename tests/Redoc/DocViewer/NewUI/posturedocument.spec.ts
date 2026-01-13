@@ -8,7 +8,7 @@ import { PatientDashboard } from '../../../../pages/Redoc/PatientDashboard';
 import { StartVisit } from '../../../../pages/Redoc/StartVisit';
 import { DocumentBase } from '../../../../pages/Redoc/DocumentBase';
 import { PostureDocViewer } from '../../../../pages/Redoc/DocViewer/NewDocViewer/PostureDocViewer';
-import { PostureDocument } from '../../../../pages/Redoc/Documents/PostureDocument';
+import { Posture } from '../../../../pages/Redoc/Documents/PostureDocument';
 import { PatientDelete } from '../../../../pages/Redoc/PatientDelete';
  
 test('PostureDocument Testing', async ({ page }) => {
@@ -19,7 +19,7 @@ test('PostureDocument Testing', async ({ page }) => {
   const patientDashboard = new PatientDashboard(page);
   const startVisit = new StartVisit(page);
   const documentBase = new DocumentBase(page);
-  const postureDocument = new PostureDocument(page);
+  const postureDocument = new Posture(page);
   const patientDelete = new PatientDelete(page);
  
   // Test data generation
@@ -27,7 +27,7 @@ test('PostureDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Posture Document';
+  const docName = 'Posture';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);

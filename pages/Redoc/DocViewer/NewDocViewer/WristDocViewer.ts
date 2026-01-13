@@ -14,7 +14,7 @@ export class WristDocViewer {
     return this.page.locator('//h4[text()="Wrist Details"]');
   }
   get notes(): Locator {
-    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='wristNotes']`);
+    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='wristDocumentNotes']`);
   }
   get openOlderVersionLink(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]/..//div/a');

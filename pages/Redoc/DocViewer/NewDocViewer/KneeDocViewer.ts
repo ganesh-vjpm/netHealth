@@ -14,7 +14,7 @@ export class KneeDocViewer {
     return this.page.locator('//h4[text()="Knee Details"]');
   }
   get notes(): Locator {
-    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='kneeNotes']`);
+    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='kneeDocumentNotes']`);
   }
   get openOlderVersionLink(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]/..//div/a');

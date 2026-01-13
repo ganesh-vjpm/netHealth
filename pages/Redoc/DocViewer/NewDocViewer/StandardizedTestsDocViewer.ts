@@ -14,7 +14,7 @@ export class StandardizedTestsDocViewer {
     return this.page.locator('//h4[text()="Standardized Tests Details"]');
   }
   get notes(): Locator {
-    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='standardizedTestsNotes']`);
+    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='standardizedTestsDocumentNotes']`);
   }
   get openOlderVersionLink(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]/..//div/a');

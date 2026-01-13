@@ -1,10 +1,10 @@
 import { Page, Locator, expect } from '@playwright/test';
-export class LymphedemaTreatmentDocument {
+export class SensationDocument {
 
   constructor(private page: Page) { }
 
-  get lymphedemaTreatmentHeading(): Locator {
-    return this.page.getByRole('heading', { name: 'Lymphedema Treatment' });
+  get sensationDocumentHeading(): Locator {
+    return this.page.getByRole('heading', { name: 'Sensation Document' });
   }
   patientName(patientFullName: string): Locator {
     return this.page.locator(

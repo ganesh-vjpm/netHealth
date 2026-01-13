@@ -1,6 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 
-export class LymphedemaTreatmentDocViewer {
+export class MentalStatusDocViewer {
 
   constructor(private page: Page) { }
 
@@ -11,10 +11,10 @@ export class LymphedemaTreatmentDocViewer {
     return this.page.locator('//h3[text()="Older Versions"]');
   }
   get assessmentDetailsTitle(): Locator {
-    return this.page.locator('//h4[text()="Lymphedema Treatment Details"]');
+    return this.page.locator('//h4[text()="Mental Status Document Details"]');
   }
   get notes(): Locator {
-    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='lymphedemaTreatmentNotes']`);
+    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='mentalStatusDocumentNotes']`);
   }
   get openOlderVersionLink(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]/..//div/a');

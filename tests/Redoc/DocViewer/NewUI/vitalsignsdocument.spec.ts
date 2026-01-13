@@ -27,7 +27,7 @@ test('VitalSignsDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Vital Signs Document';
+  const docName = 'Vital Signs';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('VitalSignsDocument Testing', async ({ page }) => {
   const vitalSignsDocViewer = new VitalSignsDocViewer(page1);
   await vitalSignsDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await vitalSignsDocument.notesTextarea.fill('vitalSignsDocumentNotes');
+  await vitalSignsDocument.notesTextarea.fill('vitalSignsNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

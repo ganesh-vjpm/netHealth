@@ -10,7 +10,7 @@ export class VitalSignsDocViewer {
   get olderVersionsHeading(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]');
   }
-  get assessmentDetailsTitle(): Locator {
+  get vitalSignsDetailsTitle(): Locator {
     return this.page.locator('//h4[text()="Vital Signs Details"]');
   }
   get notes(): Locator {
@@ -30,7 +30,7 @@ export class VitalSignsDocViewer {
   async verifyCurrentVersion(patientFullName: string, primaryTherapist: string) {
     await expect(this.currentVersionActive).toBeVisible();
     await expect(this.olderVersionsHeading).toBeVisible();
-    await expect(this.assessmentDetailsTitle).toBeVisible();
+    await expect(this.vitalSignsDetailsTitle).toBeVisible();
     await expect(this.patientName(patientFullName)).toBeVisible();
     await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
     await expect(this.notes).toBeVisible();
@@ -39,7 +39,7 @@ export class VitalSignsDocViewer {
     await this.openOlderVersionLink.click();
   }
   async verifyOlderVersion(patientFullName: string, primaryTherapist: string) {
-    await expect(this.assessmentDetailsTitle).toBeVisible();
+    await expect(this.vitalSignsDetailsTitle).toBeVisible();
     await expect(this.patientName(patientFullName)).toBeVisible();
     await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
     await expect(this.notes).not.toBeVisible();

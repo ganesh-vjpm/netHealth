@@ -14,7 +14,7 @@ export class OTNeuroEvaluationDocViewer {
     return this.page.locator('//h4[text()="OT Neuro Evaluation Details"]');
   }
   get notes(): Locator {
-    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='otNeuroEvaluationNotes']`);
+    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='otNeuroEvaluationDocumentNotes']`);
   }
   get openOlderVersionLink(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]/..//div/a');
