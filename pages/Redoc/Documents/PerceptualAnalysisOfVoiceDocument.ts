@@ -4,7 +4,7 @@ export class PerceptualAnalysisOfVoiceDocument {
   constructor(private page: Page) { }
 
   get perceptualAnalysisOfVoiceDocumentHeading(): Locator {
-    return this.page.getByRole('heading', { name: 'Perceptual Analysis Of Voice Document' });
+    return this.page.getByRole('heading', { name: 'Perceptual Analysis Of Voice' });
   }
   patientName(patientFullName: string): Locator {
     return this.page.locator(
@@ -15,7 +15,6 @@ export class PerceptualAnalysisOfVoiceDocument {
       `//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`);
   }
   get notesTextarea(): Locator {
-    const iframe = this.page.frameLocator('iframe').first();
-    return iframe.locator(`//*[text()='Notes']/..//textarea`);
+    return this.page.locator(`//*[text()='Notes']/..//textarea`);
   }
 }

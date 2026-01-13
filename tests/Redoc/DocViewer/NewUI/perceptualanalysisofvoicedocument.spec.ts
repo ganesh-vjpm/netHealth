@@ -27,7 +27,7 @@ test('PerceptualAnalysisOfVoiceDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Perceptual Analysis Of Voice Document';
+  const docName = 'Perceptual Analysis of Voice';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('PerceptualAnalysisOfVoiceDocument Testing', async ({ page }) => {
   const perceptualAnalysisOfVoiceDocViewer = new PerceptualAnalysisOfVoiceDocViewer(page1);
   await perceptualAnalysisOfVoiceDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await perceptualAnalysisOfVoiceDocument.notesTextarea.fill('perceptualAnalysisOfVoiceDocumentNotes');
+  await perceptualAnalysisOfVoiceDocument.notesTextarea.fill('perceptualAnalysisOfVoiceNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

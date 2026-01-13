@@ -27,7 +27,7 @@ test('PTOrthoEvaluationDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'PT Ortho Evaluation Document';
+  const docName = 'PT Ortho Evaluation';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('PTOrthoEvaluationDocument Testing', async ({ page }) => {
   const ptOrthoEvaluationDocViewer = new PTOrthoEvaluationDocViewer(page1);
   await ptOrthoEvaluationDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await ptOrthoEvaluationDocument.notesTextarea.fill('ptOrthoEvaluationDocumentNotes');
+  await ptOrthoEvaluationDocument.notesTextarea.fill('ptOrthoEvaluationNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

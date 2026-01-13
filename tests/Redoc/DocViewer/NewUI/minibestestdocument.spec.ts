@@ -27,7 +27,7 @@ test('MiniBESTestDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Mini-BESTest Document';
+  const docName = 'Mini BESTest';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('MiniBESTestDocument Testing', async ({ page }) => {
   const miniBESTestDocViewer = new MiniBESTestDocViewer(page1);
   await miniBESTestDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await miniBESTestDocument.notesTextarea.fill('miniBESTestDocumentNotes');
+  await miniBESTestDocument.miniBESTestNotes().fill('miniBESTestNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

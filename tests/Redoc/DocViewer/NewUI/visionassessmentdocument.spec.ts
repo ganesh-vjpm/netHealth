@@ -10,53 +10,53 @@ import { DocumentBase } from '../../../../pages/Redoc/DocumentBase';
 import { VisionAssessmentDocViewer } from '../../../../pages/Redoc/DocViewer/NewDocViewer/VisionAssessmentDocViewer';
 import { VisionAssessmentDocument } from '../../../../pages/Redoc/Documents/VisionAssessmentDocument';
 import { PatientDelete } from '../../../../pages/Redoc/PatientDelete';
- 
+
 test('VisionAssessmentDocument Testing', async ({ page }) => {
-  // Initialize Page Objects
-  const calendarHome = new CalendarHome(page);
-  const addPatient = new AddPatient(page);
-  const search = new Search(page);
-  const patientDashboard = new PatientDashboard(page);
-  const startVisit = new StartVisit(page);
-  const documentBase = new DocumentBase(page);
-  const visionAssessmentDocument = new VisionAssessmentDocument(page);
-  const patientDelete = new PatientDelete(page);
- 
-  // Test data generation
-  const patientFName = RandomUtils.generateFirstName();
-  const patientLName = RandomUtils.generateLastName();
-  const patientFullName = `${patientLName}, ${patientFName}`;
-  const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Vision Assessment Document';
- 
-  await page.goto(devConfig.redoc.baseURL)
-  await page.waitForTimeout(3000);
-  await calendarHome.navAddPatient();
-  await addPatient.patientCreation(patientFName, patientLName);
-  await calendarHome.navSearch();
-  await search.patientdashboardnavigation(patientLName, patientFName);
-  await patientDashboard.navStartVisit();
-  await startVisit.startVisit(patientFullName, primaryTherapist);
-  await documentBase.navDocumentWorkflowPage(docName);
-  await page.waitForTimeout(3000);
-  await documentBase.saveDocument(docName);
-  await page.waitForTimeout(2000);
-  await documentBase.navDocViewerPage(docName);
-  const [page1] = await Promise.all([page.context().waitForEvent('page')]);
-  const visionAssessmentDocViewer = new VisionAssessmentDocViewer(page1);
-  await visionAssessmentDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
-  await page1.close();
-  await visionAssessmentDocument.notesTextarea.fill('visionAssessmentDocumentNotes');
-  await documentBase.saveDocument(docName);
-  await page.waitForTimeout(5000);
-  await documentBase.navDocViewerPage(docName);
-  const [page2] = await Promise.all([page.context().waitForEvent('page')]);
-  const visionAssessmentDocViewer1 = new VisionAssessmentDocViewer(page2);
-  await visionAssessmentDocViewer1.verifyCurrentVersion(patientFullName, primaryTherapist);
-  await visionAssessmentDocViewer1.openOlderVersion();
-  await visionAssessmentDocViewer1.verifyOlderVersion(patientFullName, primaryTherapist);
-  await page2.close();
-  await calendarHome.navSearch();
-  await search.patientdashboardnavigation(patientLName, patientFName);
-  await patientDelete.deletePatient();
+    // Initialize Page Objects
+    const calendarHome = new CalendarHome(page);
+    const addPatient = new AddPatient(page);
+    const search = new Search(page);
+    const patientDashboard = new PatientDashboard(page);
+    const startVisit = new StartVisit(page);
+    const documentBase = new DocumentBase(page);
+    const visionAssessmentDocument = new VisionAssessmentDocument(page);
+    const patientDelete = new PatientDelete(page);
+
+    // Test data generation
+    const patientFName = RandomUtils.generateFirstName();
+    const patientLName = RandomUtils.generateLastName();
+    const patientFullName = `${patientLName}, ${patientFName}`;
+    const primaryTherapist = '1Provider, 1Test';
+    const docName = 'Vision Assessment';
+
+    await page.goto(devConfig.redoc.baseURL)
+    await page.waitForTimeout(3000);
+    await calendarHome.navAddPatient();
+    await addPatient.patientCreation(patientFName, patientLName);
+    await calendarHome.navSearch();
+    await search.patientdashboardnavigation(patientLName, patientFName);
+    await patientDashboard.navStartVisit();
+    await startVisit.startVisit(patientFullName, primaryTherapist);
+    await documentBase.navDocumentWorkflowPage(docName);
+    await page.waitForTimeout(3000);
+    await documentBase.saveDocument(docName);
+    await page.waitForTimeout(2000);
+    await documentBase.navDocViewerPage(docName);
+    const [page1] = await Promise.all([page.context().waitForEvent('page')]);
+    const visionAssessmentDocViewer = new VisionAssessmentDocViewer(page1);
+    await visionAssessmentDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
+    await page1.close();
+    await visionAssessmentDocument.notesTextarea.fill('visionAssessmentDocumentNotes');
+    await documentBase.saveDocument(docName);
+    await page.waitForTimeout(5000);
+    await documentBase.navDocViewerPage(docName);
+    const [page2] = await Promise.all([page.context().waitForEvent('page')]);
+    const visionAssessmentDocViewer1 = new VisionAssessmentDocViewer(page2);
+    await visionAssessmentDocViewer1.verifyCurrentVersion(patientFullName, primaryTherapist);
+    await visionAssessmentDocViewer1.openOlderVersion();
+    await visionAssessmentDocViewer1.verifyOlderVersion(patientFullName, primaryTherapist);
+    await page2.close();
+    await calendarHome.navSearch();
+    await search.patientdashboardnavigation(patientLName, patientFName);
+    await patientDelete.deletePatient();
 });

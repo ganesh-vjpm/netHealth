@@ -27,7 +27,7 @@ test('PhysicalFindingDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Physical Finding Document';
+  const docName = 'Physical Findings (VOICE)';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('PhysicalFindingDocument Testing', async ({ page }) => {
   const physicalFindingDocViewer = new PhysicalFindingDocViewer(page1);
   await physicalFindingDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await physicalFindingDocument.notesTextarea.fill('physicalFindingDocumentNotes');
+  await physicalFindingDocument.notesTextarea.fill('physicalFindingNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

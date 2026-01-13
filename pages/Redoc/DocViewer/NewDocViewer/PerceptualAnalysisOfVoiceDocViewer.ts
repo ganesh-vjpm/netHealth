@@ -10,11 +10,11 @@ export class PerceptualAnalysisOfVoiceDocViewer {
   get olderVersionsHeading(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]');
   }
-  get assessmentDetailsTitle(): Locator {
-    return this.page.locator('//h4[text()="Perceptual Analysis Of Voice Document Details"]');
+  get perceptualAnalysisOfVoiceTitle(): Locator {
+    return this.page.locator('//h4[text()="Perceptual Analysis of Voice Details"]');
   }
   get notes(): Locator {
-    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='perceptualAnalysisOfVoiceDocumentNotes']`);
+    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='perceptualAnalysisOfVoiceNotes']`);
   }
   get openOlderVersionLink(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]/..//div/a');
@@ -30,7 +30,7 @@ export class PerceptualAnalysisOfVoiceDocViewer {
   async verifyCurrentVersion(patientFullName: string, primaryTherapist: string) {
     await expect(this.currentVersionActive).toBeVisible();
     await expect(this.olderVersionsHeading).toBeVisible();
-    await expect(this.assessmentDetailsTitle).toBeVisible();
+    await expect(this.perceptualAnalysisOfVoiceTitle).toBeVisible();
     await expect(this.patientName(patientFullName)).toBeVisible();
     await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
     await expect(this.notes).toBeVisible();
@@ -39,7 +39,7 @@ export class PerceptualAnalysisOfVoiceDocViewer {
     await this.openOlderVersionLink.click();
   }
   async verifyOlderVersion(patientFullName: string, primaryTherapist: string) {
-    await expect(this.assessmentDetailsTitle).toBeVisible();
+    await expect(this.perceptualAnalysisOfVoiceTitle).toBeVisible();
     await expect(this.patientName(patientFullName)).toBeVisible();
     await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
     await expect(this.notes).not.toBeVisible();

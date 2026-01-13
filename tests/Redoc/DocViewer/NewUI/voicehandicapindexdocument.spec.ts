@@ -27,7 +27,7 @@ test('VoiceHandicapIndexDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Voice Handicap Index Document';
+  const docName = 'Voice Handicap Index';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('VoiceHandicapIndexDocument Testing', async ({ page }) => {
   const voiceHandicapIndexDocViewer = new VoiceHandicapIndexDocViewer(page1);
   await voiceHandicapIndexDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await voiceHandicapIndexDocument.notesTextarea.fill('voiceHandicapIndexDocumentNotes');
+  await voiceHandicapIndexDocument.notesTextarea.fill('voiceHandicapIndexNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);
