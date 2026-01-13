@@ -27,7 +27,7 @@ test('SplintEvaluationDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Splint Evaluation Document';
+  const docName = 'Splint Evaluation';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('SplintEvaluationDocument Testing', async ({ page }) => {
   const splintEvaluationDocViewer = new SplintEvaluationDocViewer(page1);
   await splintEvaluationDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await splintEvaluationDocument.notesTextarea.fill('splintEvaluationDocumentNotes');
+  await splintEvaluationDocument.notesTextarea.fill('splintEvaluationNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

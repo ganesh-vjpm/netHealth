@@ -27,7 +27,7 @@ test('LysholmKneeScoreDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Lysholm Knee Score Document';
+  const docName = 'Lysholm Knee Scale';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);

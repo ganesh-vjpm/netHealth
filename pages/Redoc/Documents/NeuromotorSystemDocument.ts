@@ -4,7 +4,7 @@ export class NeuromotorSystemDocument {
   constructor(private page: Page) { }
 
   get neuromotorSystemDocumentHeading(): Locator {
-    return this.page.getByRole('heading', { name: 'Neuromotor System Document' });
+    return this.page.getByRole('heading', { name: 'Neuromotor System' });
   }
   patientName(patientFullName: string): Locator {
     return this.page.locator(
@@ -15,7 +15,6 @@ export class NeuromotorSystemDocument {
       `//strong[text()='Primary Therapist']/../..//span[contains(text(),'${primaryTherapist}')]`);
   }
   get notesTextarea(): Locator {
-    const iframe = this.page.frameLocator('iframe').first();
-    return iframe.locator(`//*[text()='Notes']/..//textarea`);
+    return this.page.locator(`//*[text()='Notes']/..//textarea`);
   }
 }

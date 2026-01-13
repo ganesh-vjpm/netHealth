@@ -10,11 +10,11 @@ export class TinettiBalanceAssessmentDocViewer {
   get olderVersionsHeading(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]');
   }
-  get assessmentDetailsTitle(): Locator {
-    return this.page.locator('//h4[text()="Tinetti Balance Assessment Document Details"]');
+  get tinettiBalanceAssessmentDetailsTitle(): Locator {
+    return this.page.locator('//h4[text()="Tinetti Balance Assessment Tool Details"]');
   }
   get notes(): Locator {
-    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='tinettiBalanceAssessmentDocumentNotes']`);
+    return this.page.locator(`//h4[text()='Notes']/../../..//div[@id='Notes']//div[text()='tinettiBalanceAssessmentToolNotes']`);
   }
   get openOlderVersionLink(): Locator {
     return this.page.locator('//h3[text()="Older Versions"]/..//div/a');
@@ -30,7 +30,7 @@ export class TinettiBalanceAssessmentDocViewer {
   async verifyCurrentVersion(patientFullName: string, primaryTherapist: string) {
     await expect(this.currentVersionActive).toBeVisible();
     await expect(this.olderVersionsHeading).toBeVisible();
-    await expect(this.assessmentDetailsTitle).toBeVisible();
+    await expect(this.tinettiBalanceAssessmentDetailsTitle).toBeVisible();
     await expect(this.patientName(patientFullName)).toBeVisible();
     await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
     await expect(this.notes).toBeVisible();
@@ -39,7 +39,7 @@ export class TinettiBalanceAssessmentDocViewer {
     await this.openOlderVersionLink.click();
   }
   async verifyOlderVersion(patientFullName: string, primaryTherapist: string) {
-    await expect(this.assessmentDetailsTitle).toBeVisible();
+    await expect(this.tinettiBalanceAssessmentDetailsTitle).toBeVisible();
     await expect(this.patientName(patientFullName)).toBeVisible();
     await expect(this.primaryTherapist(primaryTherapist)).toBeVisible();
     await expect(this.notes).not.toBeVisible();

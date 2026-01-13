@@ -27,7 +27,7 @@ test('NeuromotorSystemDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Neuromotor System Document';
+  const docName = 'Neuromotor System';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('NeuromotorSystemDocument Testing', async ({ page }) => {
   const neuromotorSystemDocViewer = new NeuromotorSystemDocViewer(page1);
   await neuromotorSystemDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await neuromotorSystemDocument.notesTextarea.fill('neuromotorSystemDocumentNotes');
+  await neuromotorSystemDocument.notesTextarea.fill('neuromotorSystemNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

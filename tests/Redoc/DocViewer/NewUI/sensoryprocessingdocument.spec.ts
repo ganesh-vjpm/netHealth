@@ -27,7 +27,7 @@ test('SensoryProcessingDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Sensory Processing Document';
+  const docName = 'Sensory Processing';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('SensoryProcessingDocument Testing', async ({ page }) => {
   const sensoryProcessingDocViewer = new SensoryProcessingDocViewer(page1);
   await sensoryProcessingDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await sensoryProcessingDocument.notesTextarea.fill('sensoryProcessingDocumentNotes');
+  await sensoryProcessingDocument.notesTextarea.fill('sensoryProcessingNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);

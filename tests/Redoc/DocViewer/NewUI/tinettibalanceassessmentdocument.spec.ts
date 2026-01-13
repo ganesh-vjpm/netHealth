@@ -27,7 +27,7 @@ test('TinettiBalanceAssessmentDocument Testing', async ({ page }) => {
   const patientLName = RandomUtils.generateLastName();
   const patientFullName = `${patientLName}, ${patientFName}`;
   const primaryTherapist = '1Provider, 1Test';
-  const docName = 'Tinetti Balance Assessment Document';
+  const docName = 'Tinetti Balance Assessment Tool';
  
   await page.goto(devConfig.redoc.baseURL)
   await page.waitForTimeout(3000);
@@ -46,7 +46,7 @@ test('TinettiBalanceAssessmentDocument Testing', async ({ page }) => {
   const tinettiBalanceAssessmentDocViewer = new TinettiBalanceAssessmentDocViewer(page1);
   await tinettiBalanceAssessmentDocViewer.verifyOlderVersion(patientFullName, primaryTherapist);
   await page1.close();
-  await tinettiBalanceAssessmentDocument.notesTextarea.fill('tinettiBalanceAssessmentDocumentNotes');
+  await tinettiBalanceAssessmentDocument.notesTextarea.fill('tinettiBalanceAssessmentToolNotes');
   await documentBase.saveDocument(docName);
   await page.waitForTimeout(5000);
   await documentBase.navDocViewerPage(docName);
