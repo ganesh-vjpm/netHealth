@@ -1,8 +1,7 @@
 import { test as base, Page } from '@playwright/test';
 import { LoginPage } from '../pages/login.page';
 import { Redoc } from '../pages/redoc';
-import { ElbowForearmPage } from '../pages/docViewer/documents/ElbowForearmPage';
-import { AllergyListPage } from '../pages/docViewer/documents/AllergyListPage';
+
 
 type AuthFixtures = {
   authenticatedPage: Page;
@@ -14,8 +13,6 @@ type AuthFixtures = {
 type PageObjectFixtures = {
   loginPage: LoginPage;
   redocPage: Redoc;
-  elbowForearmPage: ElbowForearmPage;
-  allergyListPage: AllergyListPage;
 };
 
 export const test = base.extend<AuthFixtures & PageObjectFixtures>({

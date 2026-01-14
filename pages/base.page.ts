@@ -85,4 +85,94 @@ async enterDateField(locator: Locator, text: string) {
     await locator.blur();
 }
 
+async findAndSelectDropdownValue(value : string) {
+  const lastElement = "//div[contains(@class,'menuable__content__active')]/div/div/div/div";
+  const xpathValue = `//div[contains(@class,'fixed menuable__content__active')]/div/div/div/div[contains(text(),'${value}')]/../..`;
+  while (true) {
+    const lenCount = await this.page.locator(`xpath=${lastElement}`).count();
+    const elementCount = await this.page.locator(`xpath=${xpathValue}`).count();
+    if (elementCount === 1) {
+      await this.page.locator(`xpath=${xpathValue}`).scrollIntoViewIfNeeded();
+      break;
+    } else {
+      await this.page.locator(`xpath=(${lastElement})[${lenCount}]`).scrollIntoViewIfNeeded();
+      await this.page.waitForTimeout(300);
+      const lenAfter = await this.page.locator(`xpath=${lastElement}`).count();
+      if (lenCount === lenAfter) {
+        if (elementCount !== 1) {
+          console.info(`Dropdown element not found with value: ${value}`);
+          return false;
+        }
+        break;
+      }  
+    }
+  }
+  await this.page.locator(`xpath=${xpathValue}`).click();
+  console.info(`Dropdown option clicked with value: ${value}`);
+}
+
+  /**
+   * Wait for network to be idle (no network activity for 500ms)
+   * Replaces arbitrary waitForTimeout calls after network operations
+   */
+  async waitForNetworkIdle(timeout: number = 10000): Promise<void> {
+    await this.page.waitForLoadState('networkidle', { timeout });
+  }
+
+  /**
+   * Wait for a specific API response
+   * Use this when you need to ensure a backend operation completes
+   */
+  async waitForApiResponse(urlPattern: string | RegExp, timeout: number = 15000): Promise<void> {
+    await this.page.waitForResponse(
+      resp => {
+        const url = resp.url();
+        const matches = typeof urlPattern === 'string'
+          ? url.includes(urlPattern)
+          : urlPattern.test(url);
+        return matches && resp.status() === 200;
+      },
+      { timeout }
+    );
+  }
+
+  /**
+   * Wait for element to appear then disappear (for notifications/toasts)
+   * Replaces waitForTimeout after status messages
+   */
+  async waitForTransientElement(locator: Locator, appearTimeout: number = 10000, disappearTimeout: number = 5000): Promise<void> {
+    await locator.waitFor({ state: 'visible', timeout: appearTimeout });
+    await locator.waitFor({ state: 'hidden', timeout: disappearTimeout });
+  }
+
+  /**
+   * Wait for DOM to be stable (no changes for a short period)
+   * Use this when waiting for dynamic content to finish loading
+   */
+  async waitForDOMStable(timeout: number = 5000): Promise<void> {
+    await this.page.waitForLoadState('domcontentloaded');
+    // Wait for no DOM mutations for 200ms
+    await this.page.evaluate(() => {
+      return new Promise<void>(resolve => {
+        let timer: number;
+        const observer = new MutationObserver(() => {
+          clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            observer.disconnect();
+            resolve();
+          }, 200);
+        });
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          attributes: true
+        });
+        timer = window.setTimeout(() => {
+          observer.disconnect();
+          resolve();
+        }, 200);
+      });
+    });
+  }
+ 
 }
