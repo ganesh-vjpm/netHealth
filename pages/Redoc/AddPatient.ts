@@ -1,12 +1,24 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from '../base.page';
- 
+
 export class AddPatient extends BasePage {
   constructor(page: Page) {
     super(page);
   }
-  
-get addPatientHeader() {
+
+  // ============================================
+  // ABSTRACT METHOD IMPLEMENTATIONS
+  // ============================================
+
+  get urlPattern(): RegExp {
+    return /\/AddPatient|\/Patient\/Add/;
+  }
+
+  async isLoaded(): Promise<boolean> {
+    return await this.addPatientHeader.isVisible().catch(() => false);
+  }
+
+  get addPatientHeader() {
     return this.page.getByRole('heading', { name: 'Add Patient' });
   }
   get firstname() {

@@ -1,11 +1,24 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from '../base.page';
- 
+
 export class DocumentBase extends BasePage {
   constructor(page: Page) {
     super(page);
   }
-   get documentWorkflowHeader() {
+
+  // ============================================
+  // ABSTRACT METHOD IMPLEMENTATIONS
+  // ============================================
+
+  get urlPattern(): RegExp {
+    return /\/Document|\/Visit/;
+  }
+
+  async isLoaded(): Promise<boolean> {
+    return await this.documentWorkflowHeader.isVisible().catch(() => false);
+  }
+
+  get documentWorkflowHeader() {
     return this.page.locator('h4').filter({ hasText: 'Document Workflow' });
   }
   getDocumentByName(documentName: string) {

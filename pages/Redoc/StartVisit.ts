@@ -5,6 +5,19 @@ export class StartVisit extends BasePage {
   constructor(page: Page) {
     super(page);
   }
+
+  // ============================================
+  // ABSTRACT METHOD IMPLEMENTATIONS
+  // ============================================
+
+  get urlPattern(): RegExp {
+    return /\/StartVisit|\/Visit\/Start/;
+  }
+
+  async isLoaded(): Promise<boolean> {
+    return await this.startVisitHeader.isVisible().catch(() => false);
+  }
+
   get startVisitHeader() {
     return this.page.getByRole('heading', { name: 'Start Visit' });
   }
