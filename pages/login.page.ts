@@ -15,12 +15,24 @@ export class LoginPage extends BasePage {
     return this.page.getByRole('button', { name: 'Login' });
   }
 
-  private get errorMessage() {
+  private get loginErrorMessage() {
     return this.page.getByRole('alert');
   }
 
   constructor(page: Page) {
     super(page);
+  }
+
+  // ============================================
+  // ABSTRACT METHOD IMPLEMENTATIONS
+  // ============================================
+
+  get urlPattern(): RegExp {
+    return /\/login/;
+  }
+
+  async isLoaded(): Promise<boolean> {
+    return await this.loginButton.isVisible().catch(() => false);
   }
 
   /**
@@ -45,7 +57,7 @@ export class LoginPage extends BasePage {
    * Verify login error message
    */
   async verifyErrorMessage(expectedMessage: string) {
-    const actualMessage = await this.getTextContent(this.errorMessage);
+    const actualMessage = await this.getTextContent(this.loginErrorMessage);
     return actualMessage.includes(expectedMessage);
   }
 
